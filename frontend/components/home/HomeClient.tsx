@@ -6,12 +6,15 @@ import {
   Award,
   BookOpen,
   Briefcase,
+  Building2,
   CheckCircle2,
   Compass,
   ExternalLink,
   GraduationCap,
+  Laptop,
   Layers,
   Quote,
+  ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -557,39 +560,123 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* TIMEPE ACCOUNTING SERVICES & SOFTWARE SPOTLIGHT */}
-      <section className="py-12 md:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+      {/* FOUNDER OF TIMEPE ACCOUNTING SERVICES & SOFTWARE */}
+      <section className="py-12 md:py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <FadeUp className="rounded-3xl bg-[#0B192C] text-white p-6 sm:p-10 lg:p-12 border border-[#1B365D] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102542] border border-[#C9A45C]/30 text-[10px] sm:text-[11px] font-manrope uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C9A45C] font-semibold">
-                <span>Founded Venture</span>
-                <span className="w-1 h-1 rounded-full bg-[#C9A45C]" />
-                <span>Surat, Gujarat</span>
+          <FadeUp className="relative overflow-hidden rounded-3xl bg-[#0B192C] text-white p-5 sm:p-8 lg:p-12 border border-[#1B365D] shadow-xl">
+            <div
+              aria-hidden="true"
+              className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(201,164,92,0.14),transparent_65%)] pointer-events-none"
+            />
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-12 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-[#102542] border border-[#C9A45C]/30 text-[10px] sm:text-[11px] font-manrope uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#C9A45C] font-semibold">
+                  <Building2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Founder Spotlight</span>
+                  <span className="w-1 h-1 rounded-full bg-[#C9A45C]" />
+                  <span>Surat, Gujarat</span>
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  {photoUrl ? (
+                    <img
+                      src={photoUrl}
+                      alt={fullName}
+                      className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover object-top border-2 border-[#C9A45C]/70 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#102542] border-2 border-[#C9A45C]/60 flex items-center justify-center font-editorial font-bold text-[#C9A45C] text-lg shrink-0">
+                      N
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-editorial text-base sm:text-lg font-bold text-white truncate">
+                      {fullName}
+                    </p>
+                    <p className="text-xs sm:text-sm font-medium text-[#C9A45C] truncate">
+                      Founder &amp; Managing Director — TimePe Accounting Services
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h2 className="font-editorial text-2xl sm:text-3xl lg:text-[2.15rem] font-bold text-white leading-snug">
+                    TimePe Accounting Services &amp; TimePe Accounting Software
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Founded from 13+ years of real-world Surat accounting highs, lows, and SME advisory—built so growing business owners never have to choose between disciplined books, timely GST compliance, and easy-to-use accounting software.
+                  </p>
+                </div>
+
+                <blockquote className="rounded-xl bg-[#102542]/75 border-l-3 border-[#C9A45C] px-4 py-3 text-xs sm:text-sm italic text-slate-200 leading-relaxed">
+                  “When accounting is simple, transparent, and consistent every week, business owners gain the confidence to focus on growth.”
+                </blockquote>
+
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                  <a
+                    href="https://timepeservice.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md"
+                  >
+                    <span>Visit TimePe Software</span>
+                    <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
+                  <Link
+                    href="/contact?type=Accounting+%26+Finance+Advisory"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#102542] border border-[#1B365D] text-sm font-medium text-white hover:border-[#C9A45C] transition"
+                  >
+                    <span>Book Consultation</span>
+                  </Link>
+                  <Link
+                    href="/projects"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-[#C9A45C] hover:text-white transition"
+                  >
+                    <span>View Case Study</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
-              <h2 className="font-editorial text-xl sm:text-3xl font-bold text-white leading-snug">
-                TimePe Accounting Services &amp; TimePe Accounting Software
-              </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
-                Built from 13+ years of real-world accounting highs, lows, and SME advisory experience—delivering structured bookkeeping, GST &amp; TDS compliance, and simple cloud-ready accounting software designed for growing businesses.
-              </p>
-            </div>
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:justify-end gap-3">
-              <a
-                href="https://timepeservice.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md"
-              >
-                <span>Visit TimePe Software</span>
-                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </a>
-              <Link
-                href="/projects"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#102542] border border-[#1B365D] text-sm font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
-              >
-                <span>View Case Study</span>
-              </Link>
+
+              <div className="lg:col-span-5 space-y-3.5">
+                {[
+                  {
+                    icon: Award,
+                    title: "13+ Years Field Discipline",
+                    text: "Built from real Surat audit, ledger, and SME taxation execution—not textbook theory.",
+                  },
+                  {
+                    icon: ShieldCheck,
+                    title: "Zero-Surprise Compliance",
+                    text: "Weekly reconciliations, clean ITC tracking, and calm reporting before every deadline.",
+                  },
+                  {
+                    icon: Laptop,
+                    title: "Simple SME Software (timepeservice.com)",
+                    text: "Practical billing, ledger clarity, and cloud-ready accounting built for business owners.",
+                  },
+                ].map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div
+                      key={pillar.title}
+                      className="rounded-2xl bg-[#102542]/80 border border-[#1B365D] p-4 sm:p-5 flex items-start gap-3.5"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-[#0B192C] border border-[#C9A45C]/30 text-[#C9A45C] flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-editorial text-base font-bold text-white">
+                          {pillar.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                          {pillar.text}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </FadeUp>
 

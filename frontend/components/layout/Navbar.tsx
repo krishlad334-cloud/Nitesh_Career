@@ -86,7 +86,7 @@ export function Navbar({
             : "bg-white/88 border-white/60 shadow-[0_8px_30px_rgba(11,25,44,0.12)]"
         }`}
       >
-        <div className="relative min-h-[64px] sm:min-h-[68px] py-2 flex items-center justify-between gap-2.5 sm:gap-4 xl:gap-6">
+        <div className="relative min-h-[64px] sm:min-h-[68px] py-2 flex items-center justify-between gap-2.5 sm:gap-4">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-none">
             {logoUrl ? (
               <img
@@ -99,11 +99,11 @@ export function Navbar({
                 {initials || "NM"}
               </div>
             )}
-            <div className="leading-tight min-w-0 flex-1 xl:flex-initial overflow-hidden">
+            <div className="leading-tight min-w-0 flex-1 xl:flex-initial">
               <span className="block font-editorial font-bold text-sm sm:text-lg text-[#0B192C] group-hover:text-[#9F7A34] transition-colors truncate">
                 {siteName}
               </span>
-              <span className="block text-[9px] sm:text-[11px] font-manrope uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#64748B] truncate sm:max-w-[260px]">
+              <span className="block text-[9.5px] sm:text-[10.5px] font-manrope uppercase tracking-[0.06em] sm:tracking-[0.09em] text-[#64748B] leading-snug sm:whitespace-nowrap">
                 {tagline}
               </span>
             </div>
