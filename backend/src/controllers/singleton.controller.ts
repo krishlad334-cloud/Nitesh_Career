@@ -51,7 +51,7 @@ function createSingletonHandlers<T>(
 
 export const profileHandlers = createSingletonHandlers(Profile, 'Profile', () => ({
   fullName: 'Nitesh Malviya',
-  designation: 'Founder, TimePe Accounting Services',
+  designation: 'Founder of TimePe Accounting Services',
   tagline: 'Experience Builds Knowledge. Knowledge Builds Better Decisions.',
   shortIntroduction:
     'Accounting & finance professional with 13+ years of experience and Founder of TimePe Accounting Services (Surat, Gujarat).',
@@ -105,7 +105,7 @@ export const aboutHandlers = createSingletonHandlers(AboutContent, 'AboutContent
 
 export const settingsHandlers = createSingletonHandlers(WebsiteSettings, 'WebsiteSettings', () => ({
   siteName: 'Nitesh Malviya',
-  siteTagline: 'Founder, TimePe Accounting Services',
+  siteTagline: 'Founder of TimePe Accounting Services',
   stickyNavbar: true,
   showProjectsNav: true,
   footerBio:
@@ -116,7 +116,7 @@ export const settingsHandlers = createSingletonHandlers(WebsiteSettings, 'Websit
 }));
 
 export const seoHandlers = createSingletonHandlers(SEOSettings, 'SEOSettings', () => ({
-  globalTitle: 'Nitesh Malviya | Founder, TimePe Accounting Services',
+  globalTitle: 'Nitesh Malviya | Founder of TimePe Accounting Services',
   globalDescription:
     'Official personal branding and portfolio platform of Nitesh Malviya — Founder of TimePe Accounting Services with 13+ years of experience.',
   globalKeywords: ['Nitesh Malviya', 'TimePe Accounting Services', 'Accounting', 'Finance', 'GST', 'Taxation', 'Portfolio'],

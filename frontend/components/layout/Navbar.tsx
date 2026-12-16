@@ -54,7 +54,7 @@ export function Navbar({
 
   const profileName = profile?.fullName === "Nitesh Marwaria" ? "Nitesh Malviya" : profile?.fullName;
   const siteName = profileName || settings?.siteName || "Nitesh Malviya";
-  const tagline = profile?.designation || settings?.siteTagline || "Founder, TimePe Accounting Services";
+  const tagline = profile?.designation || settings?.siteTagline || "Founder of TimePe Accounting Services";
   const logoUrl = settings?.logoUrl ? resolveAssetUrl(settings.logoUrl) : "";
   const isSticky = settings?.stickyNavbar !== false;
   const showProjects = settings?.showProjectsNav !== false;

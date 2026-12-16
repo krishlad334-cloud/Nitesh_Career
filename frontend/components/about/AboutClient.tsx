@@ -64,7 +64,7 @@ export function AboutClient({
                   </div>
                   <p className="font-editorial text-xl font-bold text-white">{fullName}</p>
                   <p className="text-xs font-manrope uppercase tracking-[0.18em] text-[#C9A45C] mt-1">
-                    {profile?.designation || "Founder, TimePe Accounting Services"}
+                    {profile?.designation || "Founder of TimePe Accounting Services"}
                   </p>
                 </div>
               )}

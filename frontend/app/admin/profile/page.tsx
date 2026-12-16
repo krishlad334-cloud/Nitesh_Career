@@ -128,12 +128,12 @@ export default function AdminProfilePage() {
                     required
                     value={form.designation}
                     onChange={(e) => setForm({ ...form, designation: e.target.value })}
-                    placeholder="e.g. Founder, TimePe Accounting Services"
+                    placeholder="e.g. Founder of TimePe Accounting Services"
                     className={INPUT_CLASS}
                   />
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {[
-                      "Founder, TimePe Accounting Services",
+                      "Founder of TimePe Accounting Services",
                       "Founder & Principal Advisor — TimePe",
                       "Accounting & Finance Professional",
                     ].map((preset) => (

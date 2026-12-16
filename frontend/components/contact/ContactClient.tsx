@@ -116,7 +116,7 @@ export function ContactClient({
                   {profile?.fullName || "Nitesh Malviya"}
                 </h2>
                 <p className="text-sm text-slate-300 mt-1">
-                  {profile?.designation || "Founder, TimePe Accounting Services"}
+                  {profile?.designation || "Founder of TimePe Accounting Services"}
                 </p>
               </div>
 

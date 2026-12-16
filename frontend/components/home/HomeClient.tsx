@@ -64,7 +64,7 @@ export function HomeClient({
   resume,
 }: HomeClientProps) {
   const fullName = profile?.fullName || "Nitesh Malviya";
-  const designation = profile?.designation || "Founder, TimePe Accounting Services";
+  const designation = profile?.designation || "Founder of TimePe Accounting Services";
   const experienceYears = profile?.experienceYears || "13+ Years";
   const photoUrl = profile?.profilePhotoUrl
     ? resolveAssetUrl(profile.profilePhotoUrl)
@@ -237,7 +237,7 @@ export function HomeClient({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs text-[#C9A45C] hover:text-white transition truncate max-w-full"
                       >
-                        <span className="truncate">Founder, TimePe Accounting Services</span>
+                        <span className="truncate">Founder of TimePe Accounting Services</span>
                         <ExternalLink className="w-3 h-3 shrink-0" />
                       </a>
                     </div>

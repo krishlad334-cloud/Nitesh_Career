@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Nitesh Malviya — Founder, TimePe Accounting Services | Accounting & Finance Professional";
+  "Nitesh Malviya — Founder of TimePe Accounting Services | Accounting & Finance Professional";
 export const size = {
   width: 1200,
   height: 630,
@@ -73,7 +73,7 @@ export default function OpenGraphImage() {
                   marginTop: 4,
                 }}
               >
-                Founder, TimePe Accounting Services
+                Founder of TimePe Accounting Services
               </span>
             </div>
           </div>

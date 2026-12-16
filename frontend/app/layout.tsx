@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nitesh Malviya | Founder, TimePe Accounting Services",
+    default: "Nitesh Malviya | Founder of TimePe Accounting Services",
     template: "%s | Nitesh Malviya",
   },
   description:
@@ -23,13 +23,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "Nitesh Malviya",
-    title: "Nitesh Malviya | Founder, TimePe Accounting Services",
+    title: "Nitesh Malviya | Founder of TimePe Accounting Services",
     description:
       "Experience Builds Knowledge. Knowledge Builds Better Decisions. Founder of TimePe Accounting Services — explore career journey, expertise, achievements, and insights.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nitesh Malviya | Founder, TimePe Accounting Services",
+    title: "Nitesh Malviya | Founder of TimePe Accounting Services",
     description:
       "Founder of TimePe Accounting Services — Experience Builds Knowledge. Knowledge Builds Better Decisions.",
   },

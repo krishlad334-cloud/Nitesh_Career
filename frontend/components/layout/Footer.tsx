@@ -22,7 +22,7 @@ export function Footer({
   const currentYear = new Date().getFullYear();
   const fullName = profile?.fullName || settings?.siteName || "Nitesh Malviya";
   const designation =
-    profile?.designation || settings?.siteTagline || "Founder, TimePe Accounting Services";
+    profile?.designation || settings?.siteTagline || "Founder of TimePe Accounting Services";
   const bio =
     settings?.footerBio ||
     profile?.shortIntroduction ||

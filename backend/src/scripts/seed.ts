@@ -48,7 +48,7 @@ const seed = async () => {
   if ((await Profile.countDocuments()) === 0) {
     await Profile.create({
       fullName: 'Nitesh Malviya',
-      designation: 'Founder, TimePe Accounting Services',
+      designation: 'Founder of TimePe Accounting Services',
       tagline: 'Experience Builds Knowledge. Knowledge Builds Better Decisions.',
       shortIntroduction:
         'Accounting & finance professional with 13+ years of experience and Founder of TimePe Accounting Services (Surat, Gujarat), helping businesses stay audit-ready and financially clear.',
@@ -140,7 +140,7 @@ const seed = async () => {
         },
         {
           year: 'Present',
-          title: 'Founder, TimePe Accounting Services',
+          title: 'Founder of TimePe Accounting Services',
           summary: 'Leading TimePe Accounting Services and TimePe Accounting Software (timepeservice.com) to serve growing businesses across GST, taxation, and reporting.',
         },
       ],
@@ -686,7 +686,7 @@ const seed = async () => {
   if ((await WebsiteSettings.countDocuments()) === 0) {
     await WebsiteSettings.create({
       siteName: 'Nitesh Malviya',
-      siteTagline: 'Founder, TimePe Accounting Services',
+      siteTagline: 'Founder of TimePe Accounting Services',
       stickyNavbar: true,
       showProjectsNav: true,
       footerBio:
@@ -714,7 +714,7 @@ const seed = async () => {
 
   if ((await SEOSettings.countDocuments()) === 0) {
     await SEOSettings.create({
-      globalTitle: 'Nitesh Malviya | Founder, TimePe Accounting Services',
+      globalTitle: 'Nitesh Malviya | Founder of TimePe Accounting Services',
       globalDescription:
         'Official personal branding and portfolio website of Nitesh Malviya — Founder of TimePe Accounting Services with 13+ years of experience in accounting, GST, finance, and business operations.',
       globalKeywords: [
