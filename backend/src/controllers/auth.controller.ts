@@ -51,6 +51,7 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
   return sendResponse(res, {
     message: 'Login successful',
     data: {
+      token,
       admin: {
         id: admin._id,
         name: admin.name,

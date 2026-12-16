@@ -5,11 +5,14 @@ import {
   BookOpen,
   Briefcase,
   Compass,
+  FileCheck2,
   FileEdit,
   GraduationCap,
   Layers,
   Mail,
   MessageSquareQuote,
+  Plus,
+  User,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -63,11 +66,58 @@ export default function AdminDashboardPage() {
       description="Live summary of portfolio content, enquiries, and recent publishing activity."
     >
       {loading ? (
-        <div className="p-10 text-center text-sm text-[#64748B]">
-          Loading dashboard metrics...
+        <div className="space-y-6">
+          <div className="h-24 rounded-2xl bg-white border border-[#E7E4DC] animate-pulse" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="h-24 rounded-2xl bg-white border border-[#E7E4DC] animate-pulse" />
+            ))}
+          </div>
         </div>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-7">
+          {/* Quick Actions Banner */}
+          <div className="rounded-2xl bg-[#0B192C] text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+            <div>
+              <p className="text-[11px] font-manrope uppercase tracking-[0.18em] text-[#C9A45C] font-semibold">
+                Quick Actions
+              </p>
+              <h2 className="font-editorial text-xl font-bold mt-0.5">
+                Manage your portfolio & insights
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/admin/blogs/new"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B8924A] text-white text-xs font-semibold hover:bg-[#9F7A34] transition"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Write Article</span>
+              </Link>
+              <Link
+                href="/admin/profile"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+              >
+                <User className="w-3.5 h-3.5 text-[#C9A45C]" />
+                <span>Edit Profile</span>
+              </Link>
+              <Link
+                href="/admin/resume"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+              >
+                <FileCheck2 className="w-3.5 h-3.5 text-[#C9A45C]" />
+                <span>Resume</span>
+              </Link>
+              <Link
+                href="/admin/messages"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C9A45C]" />
+                <span>Inbox ({counts?.unreadMessages ?? 0})</span>
+              </Link>
+            </div>
+          </div>
+
           {/* Stat Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
             {statCards.map((card) => {
@@ -76,18 +126,22 @@ export default function AdminDashboardPage() {
                 <Link
                   key={card.label}
                   href={card.href}
-                  className={`rounded-xl border p-4 transition hover:border-[#B8924A] ${
+                  className={`group rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-[#B8924A] ${
                     card.highlight
                       ? "bg-[#0B192C] text-white border-[#0B192C]"
                       : "bg-white border-[#E7E4DC]"
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <Icon
-                      className={`w-4 h-4 ${
-                        card.highlight ? "text-[#C9A45C]" : "text-[#B8924A]"
+                  <div className="flex items-center justify-between mb-3">
+                    <div
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                        card.highlight
+                          ? "bg-[#102542] text-[#C9A45C]"
+                          : "bg-[#F6EFE0] text-[#9F7A34] group-hover:bg-[#0B192C] group-hover:text-[#C9A45C] transition-colors"
                       }`}
-                    />
+                    >
+                      <Icon className="w-4 h-4" />
+                    </div>
                   </div>
                   <p className="font-editorial text-2xl font-bold">{card.value}</p>
                   <p

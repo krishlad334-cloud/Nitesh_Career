@@ -140,3 +140,21 @@ body {
   max-width: 100%;
   height: auto;
 }
+
+/* Sleek dark sidebar scrollbar for Admin Console */
+.admin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(201, 164, 92, 0.28);
+  border-radius: 9999px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 164, 92, 0.5);
+}

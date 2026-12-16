@@ -18,9 +18,16 @@ app.use(
   })
 );
 
-const allowedOrigins = env.FRONTEND_URL.split(',')
-  .map((origin) => origin.trim().replace(/\/+$/, ''))
-  .filter(Boolean);
+const defaultDevOrigins = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+
+const allowedOrigins = Array.from(
+  new Set([
+    ...defaultDevOrigins,
+    ...env.FRONTEND_URL.split(',')
+      .map((origin) => origin.trim().replace(/\/+$/, ''))
+      .filter(Boolean),
+  ])
+);
 
 app.use(
   cors({

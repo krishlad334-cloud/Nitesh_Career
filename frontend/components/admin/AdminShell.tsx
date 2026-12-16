@@ -1,15 +1,15 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   Award,
   BookOpen,
   Briefcase,
+  ChevronRight,
   Compass,
-  ExternalLink,
   FileCheck2,
   FileText,
   FolderKanban,
-  Globe,
   GraduationCap,
   HeartHandshake,
   Home,
@@ -31,34 +31,60 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { clearAdminToken } from "@/lib/api";
 import { authService } from "@/services";
 import type { AdminUser } from "@/types";
 
-const SIDEBAR_ITEMS = [
-  { label: "Dashboard Overview", href: "/admin", icon: LayoutDashboard },
-  { label: "Profile Management", href: "/admin/profile", icon: User },
-  { label: "Home Page Management", href: "/admin/home", icon: Home },
-  { label: "About Me Management", href: "/admin/about", icon: HeartHandshake },
-  { label: "Career Journey", href: "/admin/career", icon: Compass },
-  { label: "Education Management", href: "/admin/education", icon: GraduationCap },
-  { label: "Skills & Expertise", href: "/admin/skills", icon: Layers },
-  { label: "Professional Experience", href: "/admin/experience", icon: Briefcase },
-  { label: "Achievements & Milestones", href: "/admin/achievements", icon: Award },
-  { label: "Blog Management", href: "/admin/blogs", icon: BookOpen },
-  { label: "Life Lessons & Philosophy", href: "/admin/life-lessons", icon: Lightbulb },
-  { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
-  { label: "Contact Messages", href: "/admin/messages", icon: Mail },
-  { label: "Projects & Case Studies", href: "/admin/projects", icon: FolderKanban },
-  { label: "Resume Management", href: "/admin/resume", icon: FileCheck2 },
-  { label: "Media Library", href: "/admin/media", icon: ImageIcon },
-  { label: "Newsletter Subscribers", href: "/admin/newsletter", icon: Users },
-  { label: "SEO Management", href: "/admin/seo", icon: Search },
-  { label: "Social Links", href: "/admin/social-links", icon: Share2 },
-  { label: "Footer Management", href: "/admin/footer", icon: FileText },
-  { label: "Website Settings", href: "/admin/settings", icon: Settings },
-  { label: "Admin Account Settings", href: "/admin/account", icon: ShieldCheck },
+const SIDEBAR_GROUPS = [
+  {
+    group: "Overview",
+    items: [
+      { label: "Dashboard Overview", href: "/admin", icon: LayoutDashboard },
+    ],
+  },
+  {
+    group: "Identity & Pages",
+    items: [
+      { label: "Profile Management", href: "/admin/profile", icon: User },
+      { label: "Home Page Management", href: "/admin/home", icon: Home },
+      { label: "About Me Management", href: "/admin/about", icon: HeartHandshake },
+      { label: "Resume Management", href: "/admin/resume", icon: FileCheck2 },
+    ],
+  },
+  {
+    group: "Credentials & Work",
+    items: [
+      { label: "Career Journey", href: "/admin/career", icon: Compass },
+      { label: "Education Management", href: "/admin/education", icon: GraduationCap },
+      { label: "Skills & Expertise", href: "/admin/skills", icon: Layers },
+      { label: "Professional Experience", href: "/admin/experience", icon: Briefcase },
+      { label: "Achievements & Milestones", href: "/admin/achievements", icon: Award },
+      { label: "Projects & Case Studies", href: "/admin/projects", icon: FolderKanban },
+    ],
+  },
+  {
+    group: "Publishing & Inbox",
+    items: [
+      { label: "Blog Management", href: "/admin/blogs", icon: BookOpen },
+      { label: "Life Lessons & Philosophy", href: "/admin/life-lessons", icon: Lightbulb },
+      { label: "Testimonials", href: "/admin/testimonials", icon: MessageSquareQuote },
+      { label: "Contact Messages", href: "/admin/messages", icon: Mail },
+      { label: "Newsletter Subscribers", href: "/admin/newsletter", icon: Users },
+      { label: "Media Library", href: "/admin/media", icon: ImageIcon },
+    ],
+  },
+  {
+    group: "Site & Security",
+    items: [
+      { label: "SEO Management", href: "/admin/seo", icon: Search },
+      { label: "Social Links", href: "/admin/social-links", icon: Share2 },
+      { label: "Footer Management", href: "/admin/footer", icon: FileText },
+      { label: "Website Settings", href: "/admin/settings", icon: Settings },
+      { label: "Admin Account Settings", href: "/admin/account", icon: ShieldCheck },
+    ],
+  },
 ];
 
 export function AdminShell({
@@ -75,6 +101,7 @@ export function AdminShell({
   const [admin, setAdmin] = useState<AdminUser | null>(null);
   const [checking, setChecking] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuQuery, setMenuQuery] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -87,6 +114,7 @@ export function AdminShell({
       })
       .catch(() => {
         if (!active) return;
+        clearAdminToken();
         router.replace("/admin/login");
       });
     return () => {
@@ -97,18 +125,29 @@ export function AdminShell({
   const handleLogout = async () => {
     try {
       await authService.logout();
+      clearAdminToken();
       toast.success("Logged out");
       router.replace("/admin/login");
     } catch {
+      clearAdminToken();
       router.replace("/admin/login");
     }
   };
+
+  const filteredGroups = useMemo(() => {
+    const q = menuQuery.trim().toLowerCase();
+    if (!q) return SIDEBAR_GROUPS;
+    return SIDEBAR_GROUPS.map((grp) => ({
+      ...grp,
+      items: grp.items.filter((item) => item.label.toLowerCase().includes(q)),
+    })).filter((grp) => grp.items.length > 0);
+  }, [menuQuery]);
 
   if (checking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6]">
         <div className="text-center space-y-3">
-          <div className="w-9 h-9 rounded-full border-2 border-[#E7E4DC] border-t-[#0B192C] animate-spin mx-auto" />
+          <div className="w-10 h-10 rounded-full border-2 border-[#E7E4DC] border-t-[#0B192C] animate-spin mx-auto" />
           <p className="text-xs font-manrope uppercase tracking-[0.2em] text-[#64748B]">
             Verifying Admin Session...
           </p>
@@ -117,61 +156,124 @@ export function AdminShell({
     );
   }
 
+  const adminInitials = (admin?.name || "NM")
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#0B192C] text-slate-200">
-      <div className="p-5 border-b border-[#1B365D] flex items-center justify-between">
-        <div>
-          <p className="font-editorial text-lg font-bold text-white">
-            Admin Console
-          </p>
-          <p className="text-[11px] font-manrope uppercase tracking-[0.16em] text-[#C9A45C]">
-            Nitesh Malviya CMS
-          </p>
-        </div>
+    <div className="flex flex-col h-full bg-[#0B192C] text-slate-200 border-r border-[#162C4A]">
+      {/* Brand Header */}
+      <div className="px-5 py-4 border-b border-[#1B365D] flex items-center justify-between gap-3 shrink-0">
+        <Link href="/admin" className="flex items-center gap-3 min-w-0 group">
+          <div className="w-9 h-9 rounded-xl bg-[#102542] border border-[#C9A45C]/40 text-[#C9A45C] flex items-center justify-center font-bold text-xs tracking-wider shrink-0">
+            {adminInitials}
+          </div>
+          <div className="min-w-0">
+            <p className="font-editorial text-sm font-bold text-white truncate group-hover:text-[#C9A45C] transition-colors">
+              Admin Console
+            </p>
+            <p className="text-[10px] font-manrope uppercase tracking-[0.16em] text-[#C9A45C] truncate">
+              Nitesh Malviya CMS
+            </p>
+          </div>
+        </Link>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="lg:hidden p-1 rounded text-slate-300 hover:text-white"
+          className="lg:hidden p-1.5 rounded-lg text-slate-300 hover:bg-[#102542] hover:text-white cursor-pointer"
+          aria-label="Close menu"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-        {SIDEBAR_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active =
-            item.href === "/admin"
-              ? pathname === "/admin"
-              : pathname.startsWith(item.href);
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium transition ${
-                active
-                  ? "bg-[#B8924A] text-white font-semibold"
-                  : "text-slate-300 hover:bg-[#102542] hover:text-white"
-              }`}
+      {/* Quick Filter */}
+      <div className="px-3.5 pt-3 pb-2 shrink-0">
+        <div className="relative">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={menuQuery}
+            onChange={(e) => setMenuQuery(e.target.value)}
+            placeholder="Quick find module..."
+            className="w-full pl-8 pr-7 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C9A45C] transition"
+          />
+          {menuQuery && (
+            <button
+              type="button"
+              onClick={() => setMenuQuery("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+              aria-label="Clear filter"
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span className="truncate">{item.label}</span>
-            </Link>
-          );
-        })}
+              <X className="w-3 h-3" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Grouped Navigation */}
+      <nav className="flex-1 overflow-y-auto admin-scrollbar px-3 py-2 space-y-5">
+        {filteredGroups.map((section) => (
+          <div key={section.group}>
+            <p className="px-3 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-slate-400">
+              {section.group}
+            </p>
+            <div className="space-y-0.5">
+              {section.items.map((item) => {
+                const Icon = item.icon;
+                const active =
+                  item.href === "/admin"
+                    ? pathname === "/admin"
+                    : pathname.startsWith(item.href);
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`group flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all ${
+                      active
+                        ? "bg-[#B8924A] text-white font-semibold shadow-sm"
+                        : "text-slate-300 hover:bg-[#102542] hover:text-white"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon
+                        className={`w-4 h-4 shrink-0 ${
+                          active
+                            ? "text-white"
+                            : "text-slate-400 group-hover:text-[#C9A45C]"
+                        }`}
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {active && <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-90" />}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
-      <div className="p-4 border-t border-[#1B365D] space-y-2.5">
-        <div className="text-xs">
-          <p className="font-semibold text-white truncate">{admin?.name}</p>
-          <p className="text-slate-400 truncate">{admin?.email}</p>
+      {/* Admin User Footer */}
+      <div className="p-3.5 border-t border-[#1B365D] bg-[#081221]/60 space-y-2.5 shrink-0">
+        <div className="flex items-center gap-2.5 px-1">
+          <div className="w-8 h-8 rounded-full bg-[#102542] border border-[#C9A45C]/40 text-[#C9A45C] flex items-center justify-center text-xs font-bold shrink-0">
+            {adminInitials}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold text-white truncate">{admin?.name}</p>
+            <p className="text-[11px] text-slate-400 truncate">{admin?.email}</p>
+          </div>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-red-400 hover:text-red-300 transition cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-red-400/70 hover:text-red-300 hover:bg-red-950/30 transition cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Sign Out</span>
@@ -181,61 +283,75 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#FAF9F6]">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-68 shrink-0 sticky top-0 h-screen">
+    <div className="min-h-screen flex bg-[#F6F5F0]">
+      {/* Desktop Sidebar (fixed full viewport height) */}
+      <aside className="hidden lg:block fixed inset-y-0 left-0 z-40 w-72">
         {sidebarContent}
       </aside>
 
       {/* Mobile Sidebar Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileOpen(false)}
         >
-          <div
-            className="w-72 h-full"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="w-72 h-full" onClick={(e) => e.stopPropagation()}>
             {sidebarContent}
           </div>
         </div>
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E7E4DC] px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-lg border border-[#E7E4DC] text-[#0B192C]"
-              aria-label="Open admin menu"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="min-w-0">
-              <h1 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B192C] truncate">
-                {title}
-              </h1>
-              {description && (
-                <p className="text-xs text-[#64748B] truncate">{description}</p>
-              )}
+      <div className="flex-1 min-w-0 flex flex-col lg:pl-72">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E4DC] px-4 sm:px-6 lg:px-8 py-3.5 shadow-[0_2px_10px_rgba(11,25,44,0.03)]">
+          <div className="w-full max-w-[1320px] mx-auto flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                className="lg:hidden p-2 rounded-xl border border-[#E7E4DC] bg-[#FAF9F6] text-[#0B192C] hover:border-[#B8924A] cursor-pointer shrink-0"
+                aria-label="Open admin menu"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <span
+                aria-hidden="true"
+                className="hidden sm:block w-1 h-10 rounded-full bg-gradient-to-b from-[#C9A45C] to-[#9F7A34] shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 text-[10px] font-manrope uppercase tracking-[0.18em] text-[#9F7A34] font-semibold">
+                  <span>Admin Workspace</span>
+                  {pathname !== "/admin" && (
+                    <>
+                      <span className="text-[#CBD5E1]">•</span>
+                      <span className="truncate text-[#64748B]">{title}</span>
+                    </>
+                  )}
+                </div>
+                <h1 className="font-editorial text-lg sm:text-xl font-bold text-[#0B192C] truncate leading-snug">
+                  {title}
+                </h1>
+                {description && (
+                  <p className="text-xs text-[#64748B] truncate hidden sm:block">
+                    {description}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-
-          <Link
-            href="/"
-            target="_blank"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-xs font-semibold text-[#0B192C] hover:border-[#B8924A] shrink-0"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#B8924A]" />
-            <span>View Public Site</span>
-            <ExternalLink className="w-3 h-3" />
-          </Link>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[1320px] mx-auto"
+          >
+            {children}
+          </motion.div>
+        </main>
       </div>
     </div>
   );

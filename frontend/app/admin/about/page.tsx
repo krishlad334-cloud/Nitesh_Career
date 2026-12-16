@@ -58,7 +58,7 @@ export default function AdminAboutPage() {
       {loading || !form ? (
         <div className="p-8 text-sm text-[#64748B]">Loading About Me content...</div>
       ) : (
-        <form onSubmit={handleSave} className="max-w-4xl space-y-6">
+        <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
           <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
@@ -277,14 +277,19 @@ export default function AdminAboutPage() {
             ))}
           </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 cursor-pointer"
-          >
-            <Save className="w-4 h-4" />
-            <span>{saving ? "Saving..." : "Save About Me"}</span>
-          </button>
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E7E4DC] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+            <p className="text-xs text-[#64748B] hidden sm:block">
+              Updates your About Me page narrative and milestones immediately.
+            </p>
+            <button
+              type="submit"
+              disabled={saving}
+              className="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 transition shadow-xs cursor-pointer"
+            >
+              <Save className="w-4 h-4 text-[#C9A45C]" />
+              <span>{saving ? "Saving..." : "Save About Me"}</span>
+            </button>
+          </div>
         </form>
       )}
     </AdminShell>

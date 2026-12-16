@@ -11,12 +11,49 @@ export const API_BASE_URL = (
 
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
+const ADMIN_TOKEN_KEY = "nm_admin_token";
+
+export function getAdminToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(ADMIN_TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setAdminToken(token?: string | null): void {
+  if (typeof window === "undefined" || !token) return;
+  try {
+    window.localStorage.setItem(ADMIN_TOKEN_KEY, token);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearAdminToken(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(ADMIN_TOKEN_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export const apiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: typeof window !== "undefined" ? "/api-proxy" : API_BASE_URL,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+apiClient.interceptors.request.use((config) => {
+  const token = getAdminToken();
+  if (token && !config.headers.Authorization) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export function resolveAssetUrl(url?: string | null): string {

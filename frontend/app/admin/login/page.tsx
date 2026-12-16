@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { toast } from "sonner";
+import { setAdminToken } from "@/lib/api";
 import { authService } from "@/services";
 
 export default function AdminLoginPage() {
@@ -17,7 +18,8 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await authService.login({ email: email.trim(), password });
+      const res = await authService.login({ email: email.trim(), password });
+      setAdminToken(res.data?.data?.token);
       toast.success("Welcome back to Admin Dashboard");
       router.replace("/admin");
     } catch (err: unknown) {

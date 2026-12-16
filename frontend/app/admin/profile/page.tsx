@@ -1,12 +1,26 @@
 "use client";
 
-import { Plus, Save, Trash2 } from "lucide-react";
+import {
+  Award,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+  Save,
+  Trash2,
+  User,
+} from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { MediaUploadButton } from "@/components/admin/MediaUploadButton";
+import { resolveAssetUrl } from "@/lib/api";
 import { singletonService } from "@/services";
 import type { Profile } from "@/types";
+
+const INPUT_CLASS =
+  "w-full px-3.5 py-2.5 rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] text-sm text-[#0B192C] placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#B8924A] focus:ring-2 focus:ring-[#B8924A]/15 transition";
 
 export default function AdminProfilePage() {
   const [form, setForm] = useState<Profile>({
@@ -51,239 +65,390 @@ export default function AdminProfilePage() {
     }
   };
 
+  const previewPhoto = form.profilePhotoUrl
+    ? resolveAssetUrl(form.profilePhotoUrl)
+    : "/images/nitesh-malviya.png";
+
+  const initials = (form.fullName || "NM")
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
     <AdminShell
       title="Profile Management"
       description="Manage identity, portrait photograph, contact details, and verified statistics."
     >
       {loading ? (
-        <div className="p-8 text-sm text-[#64748B]">Loading profile...</div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8 h-96 rounded-2xl bg-white border border-[#E7E4DC] animate-pulse" />
+          <div className="lg:col-span-4 h-80 rounded-2xl bg-white border border-[#E7E4DC] animate-pulse" />
+        </div>
       ) : (
-        <form onSubmit={handleSave} className="max-w-4xl space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
-            <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
-              Core Identity
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Form Columns */}
+          <div className="lg:col-span-8 space-y-6">
+            {/* Core Identity */}
+            <section className="rounded-2xl bg-white border border-[#E7E4DC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#F1EDE3]">
+                <div className="w-9 h-9 rounded-xl bg-[#F6EFE0] text-[#9F7A34] flex items-center justify-center">
+                  <User className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="font-editorial text-lg font-bold text-[#0B192C]">
+                    Core Identity
+                  </h2>
+                  <p className="text-xs text-[#64748B]">
+                    Displayed in the header, Hero section, footer, and resume PDF.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.fullName}
+                    onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Professional Designation *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.designation}
+                    onChange={(e) => setForm({ ...form, designation: e.target.value })}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Experience Badge
+                  </label>
+                  <input
+                    type="text"
+                    value={form.experienceYears}
+                    onChange={(e) => setForm({ ...form, experienceYears: e.target.value })}
+                    placeholder="e.g., 13+ Years"
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Location
+                  </label>
+                  <input
+                    type="text"
+                    value={form.location}
+                    onChange={(e) => setForm({ ...form, location: e.target.value })}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+
               <div>
-                <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                  Full Name *
+                <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                  Professional Tagline
                 </label>
                 <input
                   type="text"
-                  required
-                  value={form.fullName}
-                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  value={form.tagline}
+                  onChange={(e) => setForm({ ...form, tagline: e.target.value })}
+                  className={INPUT_CLASS}
                 />
               </div>
+
               <div>
-                <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                  Professional Designation *
+                <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                  Short Professional Introduction
+                </label>
+                <textarea
+                  rows={3}
+                  value={form.shortIntroduction}
+                  onChange={(e) => setForm({ ...form, shortIntroduction: e.target.value })}
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                  Profile Photograph
+                </label>
+                <MediaUploadButton
+                  value={form.profilePhotoUrl}
+                  onChange={(url) => setForm({ ...form, profilePhotoUrl: url })}
+                  folder="profile"
+                  category="profile"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                />
+              </div>
+            </section>
+
+            {/* Contact Details */}
+            <section className="rounded-2xl bg-white border border-[#E7E4DC] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#F1EDE3]">
+                <div className="w-9 h-9 rounded-xl bg-[#F6EFE0] text-[#9F7A34] flex items-center justify-center">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="font-editorial text-lg font-bold text-[#0B192C]">
+                    Contact Details
+                  </h2>
+                  <p className="text-xs text-[#64748B]">
+                    Public contact details displayed on the Contact page and Footer.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Professional Email
+                  </label>
+                  <input
+                    type="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                    Phone Number
+                  </label>
+                  <input
+                    type="text"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className={INPUT_CLASS}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                  Office Address (Optional)
                 </label>
                 <input
                   type="text"
-                  required
-                  value={form.designation}
-                  onChange={(e) => setForm({ ...form, designation: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  value={form.officeAddress}
+                  onChange={(e) => setForm({ ...form, officeAddress: e.target.value })}
+                  className={INPUT_CLASS}
                 />
               </div>
-            </div>
+            </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                  Experience Badge
-                </label>
-                <input
-                  type="text"
-                  value={form.experienceYears}
-                  onChange={(e) => setForm({ ...form, experienceYears: e.target.value })}
-                  placeholder="e.g., 13+ Years"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                  Location
-                </label>
-                <input
-                  type="text"
-                  value={form.location}
-                  onChange={(e) => setForm({ ...form, location: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                Professional Tagline
-              </label>
-              <input
-                type="text"
-                value={form.tagline}
-                onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                Short Professional Introduction
-              </label>
-              <textarea
-                rows={3}
-                value={form.shortIntroduction}
-                onChange={(e) => setForm({ ...form, shortIntroduction: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold uppercase text-[#334155] mb-1.5">
-                Profile Photograph
-              </label>
-              <MediaUploadButton
-                value={form.profilePhotoUrl}
-                onChange={(url) => setForm({ ...form, profilePhotoUrl: url })}
-                folder="profile"
-                category="profile"
-                accept="image/jpeg,image/png,image/webp,image/avif"
-              />
-            </div>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
-            <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
-              Contact Details
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                  Professional Email
-                </label>
-                <input
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                  Phone Number
-                </label>
-                <input
-                  type="text"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
-                Office Address (Optional)
-              </label>
-              <input
-                type="text"
-                value={form.officeAddress}
-                onChange={(e) => setForm({ ...form, officeAddress: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
-              />
-            </div>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
-                  Verified Experience Statistics
-                </h2>
-                <p className="text-xs text-[#64748B]">
-                  Only display verified numbers approved by the owner.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  setForm({
-                    ...form,
-                    verifiedStats: [
-                      ...(form.verifiedStats || []),
-                      { label: "", value: "", helperText: "" },
-                    ],
-                  })
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-semibold text-[#0B192C] cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Stat</span>
-              </button>
-            </div>
-
-            {(form.verifiedStats || []).map((stat, idx) => (
-              <div
-                key={idx}
-                className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 rounded-xl bg-[#FAF9F6] border border-[#E7E4DC]"
-              >
-                <input
-                  type="text"
-                  placeholder="Label (e.g., Years of Experience)"
-                  value={stat.label}
-                  onChange={(e) => {
-                    const next = [...form.verifiedStats];
-                    next[idx] = { ...stat, label: e.target.value };
-                    setForm({ ...form, verifiedStats: next });
-                  }}
-                  className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
-                />
-                <input
-                  type="text"
-                  placeholder="Value (e.g., 13+ Years)"
-                  value={stat.value}
-                  onChange={(e) => {
-                    const next = [...form.verifiedStats];
-                    next[idx] = { ...stat, value: e.target.value };
-                    setForm({ ...form, verifiedStats: next });
-                  }}
-                  className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
-                />
-                <input
-                  type="text"
-                  placeholder="Helper note"
-                  value={stat.helperText || ""}
-                  onChange={(e) => {
-                    const next = [...form.verifiedStats];
-                    next[idx] = { ...stat, helperText: e.target.value };
-                    setForm({ ...form, verifiedStats: next });
-                  }}
-                  className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
-                />
+            {/* Verified Stats */}
+            <section className="rounded-2xl bg-white border border-[#E7E4DC] p-6 sm:p-7 shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F1EDE3]">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-[#F6EFE0] text-[#9F7A34] flex items-center justify-center">
+                    <Award className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h2 className="font-editorial text-lg font-bold text-[#0B192C]">
+                      Verified Experience Statistics
+                    </h2>
+                    <p className="text-xs text-[#64748B]">
+                      Only display verified numbers approved by the owner.
+                    </p>
+                  </div>
+                </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    const next = form.verifiedStats.filter((_, i) => i !== idx);
-                    setForm({ ...form, verifiedStats: next });
-                  }}
-                  className="sm:col-span-1 p-2 text-red-600 hover:bg-red-50 rounded-lg flex items-center justify-center cursor-pointer"
+                  onClick={() =>
+                    setForm({
+                      ...form,
+                      verifiedStats: [
+                        ...(form.verifiedStats || []),
+                        { label: "", value: "", helperText: "" },
+                      ],
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E7E4DC] bg-[#FAF9F6] text-xs font-semibold text-[#0B192C] hover:border-[#B8924A] transition cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Stat</span>
                 </button>
               </div>
-            ))}
+
+              {(form.verifiedStats || []).length === 0 ? (
+                <p className="text-xs text-[#64748B] py-4 text-center border border-dashed border-[#E7E4DC] rounded-xl">
+                  No statistics added yet. Click &ldquo;Add Stat&rdquo; to create one.
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {(form.verifiedStats || []).map((stat, idx) => (
+                    <div
+                      key={idx}
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3.5 rounded-xl bg-[#FAF9F6] border border-[#E7E4DC]"
+                    >
+                      <input
+                        type="text"
+                        placeholder="Label (e.g., Years of Experience)"
+                        value={stat.label}
+                        onChange={(e) => {
+                          const next = [...form.verifiedStats];
+                          next[idx] = { ...stat, label: e.target.value };
+                          setForm({ ...form, verifiedStats: next });
+                        }}
+                        className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E2DFD5] bg-white text-sm focus:outline-none focus:border-[#B8924A]"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Value (e.g., 13+ Years)"
+                        value={stat.value}
+                        onChange={(e) => {
+                          const next = [...form.verifiedStats];
+                          next[idx] = { ...stat, value: e.target.value };
+                          setForm({ ...form, verifiedStats: next });
+                        }}
+                        className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E2DFD5] bg-white text-sm focus:outline-none focus:border-[#B8924A]"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Helper note"
+                        value={stat.helperText || ""}
+                        onChange={(e) => {
+                          const next = [...form.verifiedStats];
+                          next[idx] = { ...stat, helperText: e.target.value };
+                          setForm({ ...form, verifiedStats: next });
+                        }}
+                        className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E2DFD5] bg-white text-sm focus:outline-none focus:border-[#B8924A]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = form.verifiedStats.filter((_, i) => i !== idx);
+                          setForm({ ...form, verifiedStats: next });
+                        }}
+                        aria-label="Remove stat"
+                        className="sm:col-span-1 p-2 text-red-600 hover:bg-red-50 rounded-lg flex items-center justify-center cursor-pointer transition"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* Sticky Bottom Action Bar */}
+            <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E7E4DC] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+              <p className="text-xs text-[#64748B] hidden sm:block">
+                Changes update the live public portfolio immediately upon saving.
+              </p>
+              <button
+                type="submit"
+                disabled={saving}
+                className="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 transition shadow-xs cursor-pointer"
+              >
+                <Save className="w-4 h-4 text-[#C9A45C]" />
+                <span>{saving ? "Saving..." : "Save Profile Changes"}</span>
+              </button>
+            </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 cursor-pointer"
-          >
-            <Save className="w-4 h-4" />
-            <span>{saving ? "Saving..." : "Save Profile Changes"}</span>
-          </button>
+          {/* Right Live Preview Sidebar */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+            <div className="rounded-2xl bg-[#0B192C] text-white overflow-hidden border border-[#1B365D] shadow-xl">
+              <div className="px-5 py-3 border-b border-[#1B365D] flex items-center justify-between">
+                <span className="text-[11px] font-manrope uppercase tracking-[0.18em] text-[#C9A45C] font-semibold">
+                  Live Card Preview
+                </span>
+                {form.experienceYears && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#C9A45C]/15 border border-[#C9A45C]/40 text-[11px] font-medium text-[#C9A45C]">
+                    {form.experienceYears}
+                  </span>
+                )}
+              </div>
+
+              <div className="p-6 text-center space-y-4">
+                {previewPhoto ? (
+                  <img
+                    src={previewPhoto}
+                    alt={form.fullName || "Profile portrait"}
+                    className="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-[#C9A45C]/60 shadow-md"
+                  />
+                ) : (
+                  <div className="w-24 h-24 rounded-2xl bg-[#102542] border-2 border-[#C9A45C]/50 flex items-center justify-center text-2xl font-bold text-[#C9A45C] mx-auto">
+                    {initials}
+                  </div>
+                )}
+
+                <div>
+                  <h3 className="font-editorial text-xl font-bold text-white">
+                    {form.fullName || "Nitesh Malviya"}
+                  </h3>
+                  <p className="text-xs font-manrope uppercase tracking-[0.15em] text-[#C9A45C] mt-1">
+                    {form.designation || "Accounting & Finance Professional"}
+                  </p>
+                </div>
+
+                {form.shortIntroduction && (
+                  <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                    {form.shortIntroduction}
+                  </p>
+                )}
+
+                <div className="pt-3 border-t border-[#1B365D] space-y-2 text-left text-xs text-slate-300">
+                  {form.email && (
+                    <div className="flex items-center gap-2">
+                      <Mail className="w-3.5 h-3.5 text-[#C9A45C] shrink-0" />
+                      <span className="truncate">{form.email}</span>
+                    </div>
+                  )}
+                  {form.phone && (
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-3.5 h-3.5 text-[#C9A45C] shrink-0" />
+                      <span className="truncate">{form.phone}</span>
+                    </div>
+                  )}
+                  {form.location && (
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-[#C9A45C] shrink-0" />
+                      <span className="truncate">{form.location}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {form.verifiedStats && form.verifiedStats.length > 0 && (
+              <div className="rounded-2xl bg-white border border-[#E7E4DC] p-5 space-y-3 shadow-xs">
+                <p className="text-[11px] font-manrope uppercase tracking-[0.18em] text-[#9F7A34] font-semibold">
+                  Stats Preview ({form.verifiedStats.length})
+                </p>
+                {form.verifiedStats.map((stat, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] p-3 flex items-start justify-between gap-2"
+                  >
+                    <div>
+                      <p className="text-[11px] text-[#64748B]">{stat.label || "Stat Label"}</p>
+                      <p className="text-sm font-bold text-[#0B192C]">
+                        {stat.value || "—"}
+                      </p>
+                    </div>
+                    <CheckCircle2 className="w-4 h-4 text-[#B8924A] shrink-0 mt-0.5" />
+                  </div>
+                ))}
+              </div>
+            )}
+          </aside>
         </form>
       )}
     </AdminShell>

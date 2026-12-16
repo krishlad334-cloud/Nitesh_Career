@@ -26,7 +26,10 @@ import type {
 
 export const authService = {
   login: (payload: { email: string; password: string }) =>
-    apiClient.post<ApiResponse<{ admin: AdminUser }>>("/auth/login", payload),
+    apiClient.post<ApiResponse<{ token?: string; admin: AdminUser }>>(
+      "/auth/login",
+      payload
+    ),
   logout: () => apiClient.post<ApiResponse<null>>("/auth/logout"),
   me: () => apiClient.get<ApiResponse<AdminUser>>("/auth/me"),
   changePassword: (payload: { currentPassword: string; newPassword: string }) =>
