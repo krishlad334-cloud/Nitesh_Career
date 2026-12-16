@@ -26,8 +26,8 @@ import {
 const seed = async () => {
   await connectDatabase();
 
-  const adminEmail = (env.ADMIN_EMAIL || 'admin@niteshmalviya.com').toLowerCase();
-  const adminPassword = env.ADMIN_PASSWORD || 'Admin@123456';
+  const adminEmail = (env.ADMIN_EMAIL || 'acneo51@gmail.com').toLowerCase();
+  const adminPassword = env.ADMIN_PASSWORD || 'Admin@123';
   const adminName = env.ADMIN_NAME || 'Nitesh Malviya';
 
   const existingAdmin = await Admin.findOne({ email: adminEmail });

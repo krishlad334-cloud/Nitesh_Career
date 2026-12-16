@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#0B192C] px-4 py-12">
-      <div className="max-w-md w-full rounded-2xl bg-white border border-[#E2E8F0] p-8 shadow-2xl">
+      <div className="max-w-md w-full rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-8 shadow-2xl">
         <div className="text-center mb-8">
           <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center mx-auto mb-4">
             <ShieldCheck className="w-6 h-6" />
@@ -57,8 +57,8 @@ export default function AdminLoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@example.com"
-              className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+              placeholder="acneo51@gmail.com"
+              className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
             />
           </div>
 
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+              className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
             />
           </div>
 
