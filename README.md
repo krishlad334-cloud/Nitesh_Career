@@ -159,7 +159,7 @@ npm start
 ### Frontend on Vercel
 1. Import the project in Vercel with **Root Directory** set to `frontend`.
 2. Add environment variables:
-   - `NEXT_PUBLIC_API_URL=https://<your-render-service>.onrender.com/api`
+   - `NEXT_PUBLIC_API_URL=https://nitesh-portfolio-k3yb.onrender.com/api`
    - `NEXT_PUBLIC_SITE_URL=https://<your-vercel-domain>`
 3. Deploy and verify all public pages, `/sitemap.xml`, `/robots.txt`, and `/admin/login`.
 

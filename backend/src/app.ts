@@ -54,6 +54,15 @@ if (env.NODE_ENV !== 'production') {
   app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
 }
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    service: 'Nitesh Malviya Portfolio API',
+    status: 'running',
+    health: '/api/health',
+  });
+});
+
 app.use('/api', apiRoutes);
 
 app.use(notFoundHandler);

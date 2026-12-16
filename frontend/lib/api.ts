@@ -1,7 +1,13 @@
 import axios from "axios";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const DEFAULT_API_URL =
+  process.env.NODE_ENV === "production"
+    ? "https://nitesh-portfolio-k3yb.onrender.com/api"
+    : "http://localhost:5000/api";
+
+export const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL
+).replace(/\/+$/, "");
 
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
