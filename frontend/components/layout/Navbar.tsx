@@ -32,14 +32,6 @@ const INSIGHTS_DROPDOWN = [
   { label: "Testimonials & Reviews", href: "/testimonials" },
 ];
 
-const ALL_MOBILE_LINKS = [
-  ...PRIMARY_LINKS,
-  ...CREDENTIALS_DROPDOWN,
-  ...INSIGHTS_DROPDOWN,
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
-];
-
 export function Navbar({
   profile,
   settings,
@@ -80,10 +72,6 @@ export function Navbar({
     .join("")
     .slice(0, 2)
     .toUpperCase();
-
-  const mobileLinks = showProjects
-    ? ALL_MOBILE_LINKS
-    : ALL_MOBILE_LINKS.filter((item) => item.href !== "/projects");
 
   return (
     <header
