@@ -7,9 +7,10 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { ArrowUp, MessageCircle } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/utils/contact";
 
 export function PublicMain({ children }: { children: React.ReactNode }) {
@@ -93,7 +94,7 @@ export function FloatingWhatsAppButton({
       whileTap={{ scale: 0.96 }}
       className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 h-12 w-12 sm:w-auto sm:h-12 sm:px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-[0_10px_26px_rgba(37,211,102,0.38)] flex items-center justify-center gap-2 transition-colors"
     >
-      <MessageCircle className="w-5 h-5 fill-white/15 shrink-0" />
+      <WhatsAppIcon className="w-5 h-5 shrink-0" />
       <span className="hidden sm:inline text-xs font-semibold tracking-wide whitespace-nowrap">
         WhatsApp
       </span>

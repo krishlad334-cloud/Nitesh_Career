@@ -61,7 +61,6 @@ const seed = async () => {
       linkedInUrl: 'https://www.linkedin.com/in/nitesh-malviya-2b7615177',
       socialLinks: [
         { platform: 'Website', label: 'TimePe Accounting Software', url: 'https://timepeservice.com/', isVisible: true },
-        { platform: 'WhatsApp', label: 'WhatsApp (+91 8141001515)', url: 'https://wa.me/918141001515', isVisible: true },
         { platform: 'LinkedIn', label: 'LinkedIn', url: 'https://www.linkedin.com/in/nitesh-malviya-2b7615177', isVisible: true },
         { platform: 'Email', label: 'Email', url: 'mailto:acneo51@gmail.com', isVisible: true },
       ],

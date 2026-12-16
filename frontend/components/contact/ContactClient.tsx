@@ -1,12 +1,13 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, ExternalLink, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { CheckCircle2, ExternalLink, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { SectionHeading } from "@/components/shared/MotionPrimitives";
+import { WhatsAppIcon } from "@/components/shared/WhatsAppIcon";
 import { contactService } from "@/services";
 import type { Profile } from "@/types";
 import { buildWhatsAppUrl, DEFAULT_CONTACT } from "@/utils/contact";
@@ -149,7 +150,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   rel="noopener noreferrer"
                   className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-semibold hover:bg-[#1EBE5D] transition"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>WhatsApp</span>
                 </a>
                 <a
@@ -185,7 +186,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-semibold shrink-0 transition"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>Also Send on WhatsApp</span>
                   </a>
                 )}
@@ -313,7 +314,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1EBE5D] transition cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <WhatsAppIcon className="w-4 h-4" />
                   <span>Send on WhatsApp</span>
                 </button>
               </div>

@@ -11,7 +11,6 @@ import {
   ExternalLink,
   GraduationCap,
   Layers,
-  MessageCircle,
   Quote,
 } from "lucide-react";
 import Link from "next/link";
@@ -19,7 +18,6 @@ import React from "react";
 import { FadeUp, HoverCard, SectionHeading } from "@/components/shared/MotionPrimitives";
 import { ResumeDownloadButton } from "@/components/shared/ResumeDownloadButton";
 import { resolveAssetUrl } from "@/lib/api";
-import { buildWhatsAppUrl } from "@/utils/contact";
 import type {
   AboutContent,
   AchievementItem,
@@ -824,15 +822,6 @@ export function HomeClient({
                   <span>{home?.contactCtaButtonLabel || "Send an Enquiry"}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <a
-                  href={buildWhatsAppUrl(profile?.phone)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] text-white font-semibold text-sm hover:bg-[#1EBE5D] hover:-translate-y-0.5 transition-all shadow-md"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Chat</span>
-                </a>
                 <ResumeDownloadButton
                   label="Download Resume"
                   resume={resume}

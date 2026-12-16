@@ -2,7 +2,6 @@ import React from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import {
-  FloatingBackToTop,
   FloatingWhatsAppButton,
   PublicMain,
   ScrollProgressBar,
@@ -28,7 +27,6 @@ export default async function PublicLayout({
       <Navbar profile={profile} settings={settings} />
       <PublicMain>{children}</PublicMain>
       <Footer profile={profile} settings={settings} />
-      <FloatingBackToTop />
       <FloatingWhatsAppButton phone={profile?.phone} fullName={profile?.fullName} />
     </div>
   );

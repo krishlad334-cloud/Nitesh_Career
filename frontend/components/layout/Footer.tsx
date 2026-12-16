@@ -1,13 +1,13 @@
 "use client";
 
-import { ExternalLink, Mail, MapPin, MessageCircle, Send } from "lucide-react";
+import { ExternalLink, Mail, MapPin, Send } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { resolveAssetUrl } from "@/lib/api";
 import { newsletterService } from "@/services";
 import type { Profile, WebsiteSettings } from "@/types";
-import { buildWhatsAppUrl, DEFAULT_CONTACT } from "@/utils/contact";
+import { DEFAULT_CONTACT } from "@/utils/contact";
 
 export function Footer({
   profile,
@@ -148,15 +148,6 @@ export function Footer({
                 Connect Online
               </h4>
               <div className="flex flex-wrap gap-2.5">
-                <a
-                  href={buildWhatsAppUrl(profile?.phone)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#16A34A]/20 border border-[#25D366]/40 text-xs font-medium text-emerald-200 hover:border-[#25D366] hover:text-white hover:-translate-y-0.5 transition-all"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-                  <span>WhatsApp</span>
-                </a>
                 <a
                   href={profile?.linkedInUrl || DEFAULT_CONTACT.linkedInUrl}
                   target="_blank"
