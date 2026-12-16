@@ -8,7 +8,18 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
+
+export function PublicMain({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  return (
+    <main className={`flex-1 ${isHome ? "" : "pt-22 sm:pt-24"}`}>
+      {children}
+    </main>
+  );
+}
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();

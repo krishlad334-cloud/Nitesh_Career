@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import {
   FloatingBackToTop,
+  PublicMain,
   ScrollProgressBar,
 } from "@/components/shared/MotionPrimitives";
 import { serverFetchApi } from "@/lib/api";
@@ -24,7 +25,7 @@ export default async function PublicLayout({
     <div className="min-h-screen flex flex-col bg-[#FAF9F6]">
       <ScrollProgressBar />
       <Navbar profile={profile} settings={settings} />
-      <main className="flex-1">{children}</main>
+      <PublicMain>{children}</PublicMain>
       <Footer profile={profile} settings={settings} />
       <FloatingBackToTop />
     </div>
