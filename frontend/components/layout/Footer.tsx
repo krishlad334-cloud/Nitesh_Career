@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, ExternalLink, Mail, Send } from "lucide-react";
+import { ExternalLink, Mail, MapPin, Send } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import { toast } from "sonner";
@@ -66,14 +66,14 @@ export function Footer({
     }
   };
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <footer className="bg-[#0B192C] text-slate-200 border-t border-[#1B365D] mt-auto">
+    <footer className="relative bg-[#0B192C] text-slate-200 border-t border-[#1B365D] mt-auto">
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#C9A45C]/70 to-transparent"
+      />
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Identity Column */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3.5">
@@ -81,10 +81,10 @@ export function Footer({
                 <img
                   src={photoUrl}
                   alt={fullName}
-                  className="w-12 h-12 rounded-full object-cover border border-[#C9A45C]/40"
+                  className="w-12 h-12 rounded-full object-cover object-top border border-[#C9A45C]/50 shadow-xs shrink-0"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-full bg-[#102542] border border-[#C9A45C]/40 flex items-center justify-center font-editorial font-bold text-[#C9A45C] text-lg">
+                <div className="w-12 h-12 rounded-full bg-[#102542] border border-[#C9A45C]/40 flex items-center justify-center font-editorial font-bold text-[#C9A45C] text-lg shrink-0">
                   {fullName
                     .split(" ")
                     .map((n) => n[0])
@@ -93,26 +93,34 @@ export function Footer({
                     .toUpperCase()}
                 </div>
               )}
-              <div>
-                <h3 className="font-editorial text-xl font-bold text-white">
+              <div className="min-w-0">
+                <h3 className="font-editorial text-lg font-bold text-white truncate">
                   {fullName}
                 </h3>
-                <p className="text-xs font-manrope uppercase tracking-[0.15em] text-[#C9A45C]">
+                <p className="text-[11px] font-manrope uppercase tracking-[0.14em] text-[#C9A45C] truncate">
                   {designation}
                 </p>
               </div>
             </div>
             <p className="text-sm text-slate-300 leading-relaxed">{bio}</p>
 
-            {profile?.email && (
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-2 text-sm text-[#C9A45C] hover:text-white transition"
-              >
-                <Mail className="w-4 h-4" />
-                <span>{profile.email}</span>
-              </a>
-            )}
+            <div className="space-y-2 pt-1">
+              {profile?.email && (
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-2 text-sm text-[#C9A45C] hover:text-white transition"
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>{profile.email}</span>
+                </a>
+              )}
+              {profile?.location && (
+                <p className="flex items-center gap-2 text-xs text-slate-400">
+                  <MapPin className="w-3.5 h-3.5 text-[#C9A45C]/80 shrink-0" />
+                  <span>{profile.location}</span>
+                </p>
+              )}
+            </div>
           </div>
 
           {/* Quick Navigation Links */}
@@ -120,12 +128,12 @@ export function Footer({
             <h4 className="font-manrope text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A45C] mb-4">
               Quick Navigation
             </h4>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {quickLinks.map((link) => (
                 <li key={`${link.href}-${link.label}`}>
                   <Link
                     href={link.href}
-                    className="text-slate-300 hover:text-white hover:underline underline-offset-4 transition"
+                    className="text-slate-300 hover:text-[#C9A45C] transition-colors inline-block"
                   >
                     {link.label}
                   </Link>
@@ -135,7 +143,7 @@ export function Footer({
           </div>
 
           {/* Connect & Newsletter */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="lg:col-span-4 space-y-6">
             <div>
               <h4 className="font-manrope text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A45C] mb-3">
                 Connect Online
@@ -146,25 +154,33 @@ export function Footer({
                     href={profile.linkedInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white hover:-translate-y-0.5 transition-all"
                   >
                     <span>LinkedIn</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3 h-3 text-[#C9A45C]" />
                   </a>
                 )}
                 {socialLinks
-                  .filter((s) => s.platform.toLowerCase() !== "linkedin")
-                  .map((s) => (
-                    <a
-                      key={`${s.platform}-${s.url}`}
-                      href={s.url}
-                      target={s.url.startsWith("mailto:") ? undefined : "_blank"}
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
-                    >
-                      <span>{s.label}</span>
-                    </a>
-                  ))}
+                  .filter(
+                    (s) =>
+                      s.platform.toLowerCase() !== "linkedin" &&
+                      !(profile?.email && s.url === `mailto:${profile.email}`)
+                  )
+                  .map((s) => {
+                    const isMail = s.url.startsWith("mailto:");
+                    return (
+                      <a
+                        key={`${s.platform}-${s.url}`}
+                        href={s.url}
+                        target={isMail ? undefined : "_blank"}
+                        rel={isMail ? undefined : "noopener noreferrer"}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white hover:-translate-y-0.5 transition-all"
+                      >
+                        <span>{s.label}</span>
+                        {!isMail && <ExternalLink className="w-3 h-3 text-[#C9A45C]" />}
+                      </a>
+                    );
+                  })}
               </div>
             </div>
 
@@ -184,12 +200,12 @@ export function Footer({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
                     aria-label="Newsletter email address"
-                    className="flex-1 min-w-0 px-3.5 py-2 rounded-lg bg-[#102542] border border-[#1B365D] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C9A45C]"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#102542] border border-[#1B365D] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C9A45C]"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-3.5 py-2 rounded-lg bg-[#B8924A] text-white text-sm font-medium hover:bg-[#9F7A34] transition inline-flex items-center gap-1.5 disabled:opacity-60 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] transition inline-flex items-center gap-1.5 disabled:opacity-60 cursor-pointer shrink-0"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Join</span>
@@ -204,7 +220,7 @@ export function Footer({
           <p>
             © {currentYear} {settings?.copyrightText || `${fullName}. All rights reserved.`}
           </p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-6">
             <Link href="/privacy" className="hover:text-white transition">
               Privacy Policy
             </Link>
@@ -214,14 +230,6 @@ export function Footer({
             <Link href="/admin" className="hover:text-[#C9A45C] transition">
               Admin
             </Link>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1 text-slate-300 hover:text-[#C9A45C] transition cursor-pointer"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
       </div>
