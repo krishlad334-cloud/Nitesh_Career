@@ -38,11 +38,25 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     analyticsService
       .getDashboard()
-      .then((res) => setData(res.data.data))
-      .catch(() => toast.error("Unable to load dashboard analytics"))
-      .finally(() => setLoading(false));
+      .then((res) => {
+        if (active) setData(res.data.data);
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        const status = (err as { response?: { status?: number } })?.response?.status;
+        if (status !== 401) {
+          toast.error("Unable to load dashboard analytics");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const counts = data?.counts;

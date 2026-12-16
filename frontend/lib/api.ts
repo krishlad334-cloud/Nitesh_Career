@@ -56,6 +56,18 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = (error as { response?: { status?: number } })?.response?.status;
+    const reqUrl = String((error as { config?: { url?: string } })?.config?.url || "");
+    if (status === 401 && !reqUrl.includes("/auth/login")) {
+      clearAdminToken();
+    }
+    return Promise.reject(error);
+  }
+);
+
 export function resolveAssetUrl(url?: string | null): string {
   if (!url) return "";
   if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
