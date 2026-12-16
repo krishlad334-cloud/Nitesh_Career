@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, FolderKanban } from "lucide-react";
+import { ExternalLink, FileText, FolderKanban } from "lucide-react";
 import React from "react";
 import { EmptyState, FadeUp, SectionHeading } from "@/components/shared/MotionPrimitives";
 import { resolveAssetUrl } from "@/lib/api";
@@ -114,18 +114,29 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
 
                 {proj.documents.length > 0 && (
                   <div className="flex flex-wrap gap-3 pt-2">
-                    {proj.documents.map((d, i) => (
-                      <a
-                        key={i}
-                        href={resolveAssetUrl(d.url)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:border-[#B8924A]"
-                      >
-                        <FileText className="w-3.5 h-3.5 text-[#B8924A]" />
-                        <span>{d.label}</span>
-                      </a>
-                    ))}
+                    {proj.documents.map((d, i) => {
+                      const isExternal = /^https?:\/\//i.test(d.url);
+                      return (
+                        <a
+                          key={i}
+                          href={resolveAssetUrl(d.url)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition ${
+                            isExternal
+                              ? "bg-[#0B192C] text-white hover:bg-[#102542] shadow-xs"
+                              : "border border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A]"
+                          }`}
+                        >
+                          {isExternal ? (
+                            <ExternalLink className="w-3.5 h-3.5 text-[#C9A45C]" />
+                          ) : (
+                            <FileText className="w-3.5 h-3.5 text-[#B8924A]" />
+                          )}
+                          <span>{d.label}</span>
+                        </a>
+                      );
+                    })}
                   </div>
                 )}
               </FadeUp>

@@ -5,6 +5,7 @@ import {
   Calendar,
   ChevronDown,
   ChevronUp,
+  ExternalLink,
   FileText,
   MapPin,
   Sparkles,
@@ -262,18 +263,29 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
 
                           {entry.documents.length > 0 && (
                             <div className="mt-5 flex flex-wrap gap-3">
-                              {entry.documents.map((doc, i) => (
-                                <a
-                                  key={i}
-                                  href={resolveAssetUrl(doc.url)}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#0B192C] hover:border-[#B8924A]"
-                                >
-                                  <FileText className="w-3.5 h-3.5 text-[#B8924A]" />
-                                  <span>{doc.label}</span>
-                                </a>
-                              ))}
+                              {entry.documents.map((doc, i) => {
+                                const isExternal = /^https?:\/\//i.test(doc.url);
+                                return (
+                                  <a
+                                    key={i}
+                                    href={resolveAssetUrl(doc.url)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition ${
+                                      isExternal
+                                        ? "bg-[#0B192C] text-white hover:bg-[#102542] shadow-xs"
+                                        : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A]"
+                                    }`}
+                                  >
+                                    {isExternal ? (
+                                      <ExternalLink className="w-3.5 h-3.5 text-[#C9A45C]" />
+                                    ) : (
+                                      <FileText className="w-3.5 h-3.5 text-[#B8924A]" />
+                                    )}
+                                    <span>{doc.label}</span>
+                                  </a>
+                                );
+                              })}
                             </div>
                           )}
                         </motion.div>

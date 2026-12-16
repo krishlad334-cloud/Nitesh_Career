@@ -28,7 +28,6 @@ const CREDENTIALS_DROPDOWN = [
 ];
 
 const INSIGHTS_DROPDOWN = [
-  { label: "Blog & Articles", href: "/blog" },
   { label: "Life Lessons & Philosophy", href: "/journey" },
   { label: "Testimonials & Reviews", href: "/testimonials" },
 ];
@@ -37,6 +36,7 @@ const ALL_MOBILE_LINKS = [
   ...PRIMARY_LINKS,
   ...CREDENTIALS_DROPDOWN,
   ...INSIGHTS_DROPDOWN,
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -284,6 +284,13 @@ export function Navbar({
                   : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F8FAFC]/80"
               }`}
             >
+              {isActive("/blog") && (
+                <motion.span
+                  layoutId="navbar-active-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-xl bg-[#F6EFE0] border border-[#E6D6B3]/80 -z-10"
+                />
+              )}
               <span className="relative z-10">Blog</span>
             </Link>
           </nav>

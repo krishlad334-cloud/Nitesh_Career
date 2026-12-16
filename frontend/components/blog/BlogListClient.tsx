@@ -1,10 +1,10 @@
 "use client";
 
-import { BookOpen, Clock, Search, Tag, TrendingUp } from "lucide-react";
+import { BookOpen, Clock, Search, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
-import { EmptyState, SectionHeading } from "@/components/shared/MotionPrimitives";
+import { EmptyState, HoverCard, SectionHeading } from "@/components/shared/MotionPrimitives";
 import { resolveAssetUrl } from "@/lib/api";
 import type { BlogCategory, BlogPost } from "@/types";
 import { formatDate } from "@/utils/format";
@@ -27,11 +27,11 @@ export function BlogListClient({
 
   const currentSearch = searchParams.get("search") || "";
   const currentCategory = searchParams.get("category") || "all";
-  const currentTag = searchParams.get("tag") || "";
   const [searchInput, setSearchInput] = useState(currentSearch);
 
   const pushParams = (updates: Record<string, string | null>) => {
     const params = new URLSearchParams(searchParams.toString());
+    params.delete("tag");
     for (const [key, val] of Object.entries(updates)) {
       if (!val || val === "all") {
         params.delete(key);
@@ -50,8 +50,11 @@ export function BlogListClient({
     pushParams({ search: searchInput.trim() || null });
   };
 
+  const popularWithViews = popularBlogs.filter((b) => b.viewsCount > 0).slice(0, 4);
+  const showSidebar = popularWithViews.length > 0;
+
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-10 md:py-14">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Publications & Insights"
@@ -60,10 +63,10 @@ export function BlogListClient({
         />
 
         {/* Featured Article Banner */}
-        {featuredBlog && !currentSearch && currentCategory === "all" && !currentTag && meta.page === 1 && (
+        {featuredBlog && !currentSearch && currentCategory === "all" && meta.page === 1 && (
           <Link
             href={`/blog/${featuredBlog.slug}`}
-            className="group block rounded-3xl bg-[#0B192C] text-white overflow-hidden mb-12 shadow-xl"
+            className="group block rounded-3xl bg-[#0B192C] text-white overflow-hidden mb-10 shadow-xl"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-7 p-8 md:p-12 flex flex-col justify-center">
@@ -91,12 +94,12 @@ export function BlogListClient({
                   <span>{formatDate(featuredBlog.publishedAt || featuredBlog.createdAt)}</span>
                 </div>
               </div>
-              <div className="lg:col-span-5 bg-[#102542] min-h-[240px]">
+              <div className="lg:col-span-5 bg-[#102542] min-h-[240px] overflow-hidden">
                 {featuredBlog.featuredImage ? (
                   <img
                     src={resolveAssetUrl(featuredBlog.featuredImage)}
                     alt={featuredBlog.featuredImageAlt || featuredBlog.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center p-10 text-[#C9A45C]/60">
@@ -117,24 +120,24 @@ export function BlogListClient({
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search articles by title, topic, or tag..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+                placeholder="Search articles by title or topic..."
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:bg-white focus:border-[#B8924A]"
               />
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-lg bg-[#0B192C] text-white text-sm font-medium hover:bg-[#102542] transition cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-medium hover:bg-[#102542] transition cursor-pointer"
             >
               Search
             </button>
-            {(currentSearch || currentCategory !== "all" || currentTag) && (
+            {(currentSearch || currentCategory !== "all") && (
               <button
                 type="button"
                 onClick={() => {
                   setSearchInput("");
                   router.push("/blog");
                 }}
-                className="px-4 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-[#E2E8F0] text-sm text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 Reset
               </button>
@@ -145,7 +148,7 @@ export function BlogListClient({
             <button
               type="button"
               onClick={() => pushParams({ category: null })}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 currentCategory === "all"
                   ? "bg-[#0B192C] text-white"
                   : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] hover:border-[#B8924A]"
@@ -158,7 +161,7 @@ export function BlogListClient({
                 key={cat._id}
                 type="button"
                 onClick={() => pushParams({ category: cat.slug })}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                   currentCategory === cat.slug
                     ? "bg-[#0B192C] text-white"
                     : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] hover:border-[#B8924A]"
@@ -168,49 +171,44 @@ export function BlogListClient({
               </button>
             ))}
           </div>
-
-          {currentTag && (
-            <div className="flex items-center gap-2 text-xs text-[#64748B]">
-              <Tag className="w-3.5 h-3.5 text-[#B8924A]" />
-              <span>Filtering by tag:</span>
-              <span className="px-2 py-0.5 rounded bg-[#F6EFE0] text-[#9F7A34] font-semibold">
-                {currentTag}
-              </span>
-            </div>
-          )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Article Grid */}
-          <div className="lg:col-span-8">
+          <div className={showSidebar ? "lg:col-span-8" : "lg:col-span-12"}>
             {blogs.length === 0 ? (
               <EmptyState
                 title="No Published Articles Found"
                 description="Try adjusting your search or category filter, or publish new articles from Admin → Blog Management."
               />
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {blogs.map((post) => {
+              <div
+                className={`grid grid-cols-1 md:grid-cols-2 ${
+                  showSidebar ? "" : "lg:grid-cols-3"
+                } gap-6`}
+              >
+                {blogs.map((post, idx) => {
                   const catName =
                     typeof post.category === "object" && post.category
                       ? post.category.name
                       : "Article";
                   return (
-                    <article
+                    <HoverCard
                       key={post._id}
-                      className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#C9A45C] transition"
+                      delay={idx * 0.04}
+                      className="group rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#C9A45C] transition-colors"
                     >
                       <div>
-                        <Link href={`/blog/${post.slug}`} className="block">
+                        <Link href={`/blog/${post.slug}`} className="block overflow-hidden">
                           {post.featuredImage ? (
                             <img
                               src={resolveAssetUrl(post.featuredImage)}
                               alt={post.featuredImageAlt || post.title}
-                              className="w-full h-48 object-cover"
+                              className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (
                             <div className="w-full h-40 bg-[#102542] flex items-center justify-center text-[#C9A45C]">
-                              <BookOpen className="w-8 h-8 opacity-70" />
+                              <BookOpen className="w-8 h-8 opacity-75 group-hover:scale-110 transition-transform duration-300" />
                             </div>
                           )}
                         </Link>
@@ -225,7 +223,7 @@ export function BlogListClient({
                             </span>
                           </div>
                           <Link href={`/blog/${post.slug}`}>
-                            <h3 className="font-editorial text-xl font-bold text-[#0B192C] hover:text-[#9F7A34] transition leading-snug">
+                            <h3 className="font-editorial text-xl font-bold text-[#0B192C] group-hover:text-[#9F7A34] transition-colors leading-snug">
                               {post.title}
                             </h3>
                           </Link>
@@ -238,7 +236,7 @@ export function BlogListClient({
                         <span>{post.authorName}</span>
                         <span>{formatDate(post.publishedAt || post.createdAt)}</span>
                       </div>
-                    </article>
+                    </HoverCard>
                   );
                 })}
               </div>
@@ -251,7 +249,7 @@ export function BlogListClient({
                   type="button"
                   disabled={meta.page <= 1}
                   onClick={() => pushParams({ page: String(meta.page - 1) })}
-                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
                 >
                   Previous
                 </button>
@@ -262,7 +260,7 @@ export function BlogListClient({
                   type="button"
                   disabled={meta.page >= meta.totalPages}
                   onClick={() => pushParams({ page: String(meta.page + 1) })}
-                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
                 >
                   Next
                 </button>
@@ -270,9 +268,9 @@ export function BlogListClient({
             )}
           </div>
 
-          {/* Sidebar: Popular by real readership + Categories + Tags */}
-          <aside className="lg:col-span-4 space-y-6">
-            {popularBlogs.some((b) => b.viewsCount > 0) && (
+          {/* Sidebar: Popular Articles (only shown when views > 0) */}
+          {showSidebar && (
+            <aside className="lg:col-span-4 space-y-6">
               <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <TrendingUp className="w-4 h-4 text-[#B8924A]" />
@@ -281,45 +279,24 @@ export function BlogListClient({
                   </h3>
                 </div>
                 <div className="space-y-4">
-                  {popularBlogs
-                    .filter((b) => b.viewsCount > 0)
-                    .slice(0, 4)
-                    .map((pop) => (
-                      <Link
-                        key={pop._id}
-                        href={`/blog/${pop.slug}`}
-                        className="block group"
-                      >
-                        <p className="font-editorial font-bold text-sm text-[#0B192C] group-hover:text-[#9F7A34] transition leading-snug">
-                          {pop.title}
-                        </p>
-                        <p className="text-xs text-[#64748B] mt-1">
-                          {pop.viewsCount} views • {pop.readingTimeMinutes} min read
-                        </p>
-                      </Link>
-                    ))}
+                  {popularWithViews.map((pop) => (
+                    <Link
+                      key={pop._id}
+                      href={`/blog/${pop.slug}`}
+                      className="block group"
+                    >
+                      <p className="font-editorial font-bold text-sm text-[#0B192C] group-hover:text-[#9F7A34] transition leading-snug">
+                        {pop.title}
+                      </p>
+                      <p className="text-xs text-[#64748B] mt-1">
+                        {pop.viewsCount} views • {pop.readingTimeMinutes} min read
+                      </p>
+                    </Link>
+                  ))}
                 </div>
               </div>
-            )}
-
-            <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6">
-              <h3 className="font-manrope text-xs font-semibold uppercase tracking-[0.18em] text-[#0B192C] mb-4">
-                Topics & Tags
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {Array.from(new Set(blogs.flatMap((b) => b.tags || []))).map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => pushParams({ tag })}
-                    className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#334155] hover:border-[#B8924A] cursor-pointer"
-                  >
-                    #{tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </aside>
+            </aside>
+          )}
         </div>
       </div>
     </div>

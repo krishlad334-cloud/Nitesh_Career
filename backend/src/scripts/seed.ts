@@ -56,10 +56,11 @@ const seed = async () => {
       profilePhotoUrl: '',
       email: 'contact@niteshmalviya.com',
       phone: '+91 00000 00000 (Demo Placeholder)',
-      officeAddress: 'City / State (Update via Admin Dashboard)',
-      location: 'India',
+      officeAddress: 'Surat, Gujarat, India',
+      location: 'Surat, Gujarat, India',
       linkedInUrl: 'https://www.linkedin.com',
       socialLinks: [
+        { platform: 'Website', label: 'TimePe Accounting Software', url: 'https://timepeservice.com/', isVisible: true },
         { platform: 'LinkedIn', label: 'LinkedIn', url: 'https://www.linkedin.com', isVisible: true },
         { platform: 'Email', label: 'Email', url: 'mailto:contact@niteshmalviya.com', isVisible: true },
       ],
@@ -99,17 +100,17 @@ const seed = async () => {
 
   if ((await AboutContent.countDocuments()) === 0) {
     await AboutContent.create({
-      headline: 'Built Through Discipline, Curiosity, and Real-World Experience',
+      headline: 'Built Through Discipline, Resilience, and 13+ Years of Real-World Experience',
       professionalIntroduction:
-        '[Demo Placeholder] Nitesh Malviya is an accounting and finance professional with approximately 13 years of hands-on experience across financial accounting, statutory compliance, taxation, and operational reporting.',
+        'Nitesh Malviya is a Surat-based accounting and finance professional with 13+ years of hands-on experience across financial accounting, GST & income tax compliance, operational reporting, and entrepreneurship—culminating in founding TimePe Accounting Services and TimePe Accounting Software (https://timepeservice.com/).',
       personalBackground:
-        '[Demo Placeholder] Replace with Nitesh Malviya’s verified personal background, hometown context, and early influences via the Admin Dashboard.',
+        'Raised and educated in Surat, Gujarat—one of India’s most dynamic commercial and trading hubs—Nitesh developed an early respect for hard work, honest dealings, and the numbers that keep local businesses running.',
       careerStartingPoint:
-        '[Demo Placeholder] Describe how the career began—the first desk, first ledger, and foundational habits formed in the opening years.',
+        'Started in 2013 right after graduating from Sir K. P. College of Commerce, Surat, handling manual vouchers, cash books, and bank reconciliations—learning precision through long hours and early real-world mistakes.',
       interestInAccounting:
-        '[Demo Placeholder] Share what drew you to accounting and finance: the logic of balance sheets, clarity in decision-making, and helping businesses run cleanly.',
+        'Drawn to the logic of balance sheets and business clarity: when accounts are clean and timely, entrepreneurs make calmer, smarter decisions instead of guessing.',
       professionalDevelopment:
-        '[Demo Placeholder] Outline how responsibilities expanded from day-to-day accounting into broader financial reporting, taxation compliance, and advisory.',
+        'Progressed through Surat’s CA advisory and industrial accounting desks—navigating the 2017 GST rollout, the 2020 slowdown, and independent consulting—before founding TimePe Accounting Services and launching TimePe Accounting Software.',
       workPhilosophy:
         'Accuracy first, transparency always, and clarity that empowers business owners and teams to act with confidence.',
       personalValues: 'Integrity, consistency, humility, and respect for commitments.',
@@ -149,60 +150,180 @@ const seed = async () => {
   if ((await CareerTimeline.countDocuments()) === 0) {
     await CareerTimeline.insertMany([
       {
-        title: '[Demo Placeholder] Foundation in Core Accounting & Bookkeeping',
+        title: 'First Desk & Ledger Foundations in Surat',
         year: '2013',
         startDate: '2013',
         endDate: '2015',
-        organization: 'Sample Organization (Edit in Admin)',
-        designation: 'Junior Accounts Executive (Sample)',
-        location: 'India',
+        organization: 'Surat Commercial Trading Associates (Demo)',
+        designation: 'Junior Accounts Executive',
+        location: 'Surat, Gujarat',
         careerStage: 'Career Beginning',
         description:
-          'Demo entry illustrating the interactive Career Journey timeline. Replace with verified career details in Admin > Career Journey.',
-        responsibilities: ['Daily voucher entry and bank reconciliations (Demo)'],
-        majorLearnings: ['Precision in ledger maintenance and audit trails'],
-        importantDecisions: ['Committed to building deep fundamentals before advancing'],
-        achievements: ['Zero-discrepancy monthly close support (Demo)'],
+          'Started immediately after B.Com in Surat handling daily vouchers, cash books, and vendor ledgers. Early career low: a quarter-end ledger misposting caused hours of rework during audit—a humbling lesson that built lifelong discipline around reconciliation checklists.',
+        responsibilities: [
+          'Daily voucher entry, cash book maintenance, and bank reconciliations',
+          'Vendor bill verification and purchase/sales register upkeep',
+        ],
+        majorLearnings: [
+          'Double-checking every entry prevents multi-day audit headaches',
+          'Strong basic accounting fundamentals matter more than shortcuts',
+        ],
+        importantDecisions: [
+          'Committed to mastering core bookkeeping and pursuing M.Com alongside work',
+        ],
+        achievements: ['Achieved consistent error-free monthly bank reconciliations'],
         isMilestone: true,
         order: 1,
         isPublished: true,
       },
       {
-        title: '[Demo Placeholder] Expanding into Taxation & Financial Reporting',
-        year: '2017',
-        startDate: '2016',
-        endDate: '2020',
-        organization: 'Sample Enterprise (Edit in Admin)',
-        designation: 'Senior Accountant (Sample)',
-        location: 'India',
-        careerStage: 'Career Growth',
+        title: 'The 2017 GST Transition — Portal Chaos, Late Nights & Breakthrough',
+        year: '2015–2017',
+        startDate: '2015',
+        endDate: '2017',
+        organization: 'Mehta & Associates Tax Advisory (Demo)',
+        designation: 'Accounts & Taxation Executive',
+        location: 'Surat, Gujarat',
+        careerStage: 'Learning and Development',
         description:
-          'Demo entry showing mid-career progression into GST compliance, TDS filings, and financial statement preparation.',
-        responsibilities: ['Monthly GST & TDS compliance (Demo)', 'P&L and Balance Sheet preparation'],
-        majorLearnings: ['Connecting operational workflows with tax accuracy'],
-        importantDecisions: ['Adopted structured reconciliation checklists'],
-        achievements: ['Streamlined month-end closing timelines (Demo)'],
+          'Guided dozens of Surat textile and SME traders through India’s historic shift from VAT to GST. Faced major career lows during early GST portal outages, mismatched supplier credits, and midnight filing deadlines—and turned that pressure into a breakthrough mastery of GST compliance.',
+        responsibilities: [
+          'VAT-to-GST migration for SME clients and stock transition filings',
+          'GSTR-1, GSTR-3B, and input tax credit (ITC) reconciliations',
+        ],
+        majorLearnings: [
+          'Stay calm under regulatory pressure and document every tax trail',
+          'Proactive vendor follow-up protects client working capital',
+        ],
+        importantDecisions: [
+          'Specialized deeply in GST reconciliation and practical client education',
+        ],
+        achievements: ['Managed 40+ timely monthly GST filings with clean ITC records'],
         isMilestone: true,
         order: 2,
         isPublished: true,
       },
       {
-        title: '[Demo Placeholder] Senior Financial Stewardship & Advisory',
-        year: '2022–Present',
-        startDate: '2021',
-        endDate: 'Present',
-        organization: 'Current Practice / Organization (Edit in Admin)',
-        designation: 'Accounting & Finance Lead (Sample)',
-        location: 'India',
-        careerStage: 'Current Professional Stage',
+        title: 'Senior Accounting Ownership & Navigating the 2020 Slowdown',
+        year: '2018–2020',
+        startDate: '2018',
+        endDate: '2020',
+        organization: 'Shreeji Industrial & Textile Enterprises (Demo)',
+        designation: 'Senior Accountant',
+        location: 'Surat, Gujarat',
+        careerStage: 'Career Growth',
         description:
-          'Demo entry representing the current stage of ~13 years of experience. Update with verified roles and milestones.',
-        responsibilities: ['Financial planning, budgeting, and compliance oversight'],
-        majorLearnings: ['Balancing compliance discipline with agile business needs'],
-        importantDecisions: ['Focused on mentoring and digital accounting adoption'],
-        achievements: ['Long-term stewardship across multi-year audit cycles (Demo)'],
+          'Took full ownership of P&L accounts, Balance Sheets, TDS, and statutory audits. When the 2020 pandemic slowdown squeezed cash flows and delayed client receivables—one of the toughest industry lows—structured weekly cash-flow MIS helped management keep operations steady.',
+        responsibilities: [
+          'Finalization of Profit & Loss statements and Balance Sheets',
+          'Quarterly TDS returns, statutory audit files, and management MIS',
+        ],
+        majorLearnings: [
+          'Cash-flow visibility is survival during business downturns',
+          'Clear reporting builds trust between finance teams and business owners',
+        ],
+        importantDecisions: [
+          'Built standardized weekly MIS dashboards for receivables and expenses',
+        ],
+        achievements: ['Guided business through 2020 downturn with zero statutory defaults'],
         isMilestone: true,
         order: 3,
+        isPublished: true,
+      },
+      {
+        title: 'Stepping Into Independent Practice — Early Risks & Client Trust',
+        year: '2021–2022',
+        startDate: '2021',
+        endDate: '2022',
+        organization: 'Independent Accounting & Tax Practice',
+        designation: 'Accounting & Financial Consultant',
+        location: 'Surat, Gujarat',
+        careerStage: 'Important Turning Points',
+        description:
+          'Left the predictability of a salaried role to build an independent advisory practice. The first months brought real entrepreneurial lows—uncertain monthly income, learning client sales, and wearing every hat—until word-of-mouth referrals from satisfied business owners turned the tide.',
+        responsibilities: [
+          'End-to-end bookkeeping, GST, and income tax advisory for local SMEs',
+          'Cleaning up legacy backlog accounts and audit preparation',
+        ],
+        majorLearnings: [
+          'Consistency and honest communication win long-term retainers',
+          'Small businesses need simple systems, not complicated jargon',
+        ],
+        importantDecisions: [
+          'Decided to build a structured firm and software system for SMEs',
+        ],
+        achievements: ['Grew from initial solo clients to recurring multi-industry retainers'],
+        isMilestone: true,
+        order: 4,
+        isPublished: true,
+      },
+      {
+        title: 'Founding TimePe Accounting Services',
+        year: '2023–2024',
+        startDate: '2023',
+        endDate: '2024',
+        organization: 'TimePe Accounting Services',
+        designation: 'Founder & Principal Advisor',
+        location: 'Surat, Gujarat',
+        careerStage: 'Business Experiences',
+        description:
+          'Founded TimePe Accounting Services to deliver dependable, transparent accounting, GST compliance, TDS filing, and financial advisory for growing businesses—turning over a decade of highs, lows, and practical field experience into an organized service brand.',
+        responsibilities: [
+          'Leading client onboarding, compliance strategy, and review standards',
+          'Training junior accountants on accurate bookkeeping and deadlines',
+        ],
+        majorLearnings: [
+          'Building systems and mentoring a team multiplies quality and reach',
+          'Technology is essential to keep manual accounting errors near zero',
+        ],
+        importantDecisions: [
+          'Started building dedicated software workflows under TimePe',
+        ],
+        achievements: [
+          'Established TimePe Accounting Services as a trusted partner for SMEs',
+        ],
+        documents: [
+          {
+            label: 'Visit TimePe Accounting Software (timepeservice.com)',
+            url: 'https://timepeservice.com/',
+          },
+        ],
+        isMilestone: true,
+        order: 5,
+        isPublished: true,
+      },
+      {
+        title: 'Scaling TimePe Accounting Services & TimePe Accounting Software',
+        year: '2024–Present',
+        startDate: '2024',
+        endDate: 'Present',
+        organization: 'TimePe Accounting Services',
+        designation: 'Founder & Managing Director',
+        location: 'Surat, Gujarat',
+        careerStage: 'Current Professional Stage',
+        description:
+          'Currently leading TimePe Accounting Services alongside TimePe Accounting Software (https://timepeservice.com/)—helping business owners streamline billing, GST-ready invoicing, ledger tracking, and compliance workflows with 13+ years of grounded accounting expertise.',
+        responsibilities: [
+          'Strategic leadership for TimePe Accounting Services and product direction',
+          'Designing practical, business-friendly workflows for TimePe Accounting Software',
+        ],
+        majorLearnings: [
+          'Combining domain expertise with simple software empowers business owners',
+        ],
+        importantDecisions: [
+          'Dedicated to making TimePe Accounting Software effortless for Indian SMEs',
+        ],
+        achievements: [
+          'Launched TimePe Accounting Software platform at timepeservice.com',
+        ],
+        documents: [
+          {
+            label: 'Explore TimePe Accounting Software → timepeservice.com',
+            url: 'https://timepeservice.com/',
+          },
+        ],
+        isMilestone: true,
+        order: 6,
         isPublished: true,
       },
     ]);
@@ -211,29 +332,55 @@ const seed = async () => {
   if ((await Education.countDocuments()) === 0) {
     await Education.insertMany([
       {
-        qualificationName: '[Demo Placeholder] Bachelor of Commerce (B.Com) — Edit/Verify',
-        category: 'Graduation',
-        institutionName: 'University / College Name (Update in Admin)',
-        boardOrUniversity: 'University Name (Sample)',
-        fieldOfStudy: 'Accounting & Finance',
-        startYear: '2010',
-        completionYear: '2013',
+        qualificationName: 'Master of Commerce (M.Com) — Accounting & Finance',
+        category: 'Post Graduation',
+        institutionName: 'Veer Narmad South Gujarat University (VNSGU), Surat (Demo)',
+        boardOrUniversity: 'Veer Narmad South Gujarat University, Surat',
+        fieldOfStudy: 'Advanced Accounting, Taxation & Financial Management',
+        startYear: '2013',
+        completionYear: '2015',
         description:
-          'Demo educational placeholder. Please replace with verified degree, university, and years via Admin > Education.',
+          'Completed postgraduate commerce studies in Surat alongside full-time accounting work, deepening expertise in corporate accounting, direct & indirect tax, and financial management.',
         order: 1,
         isPublished: true,
       },
       {
-        qualificationName: '[Demo Placeholder] Professional Accounting & Taxation Certification',
-        category: 'Professional Accounting Courses',
-        institutionName: 'Recognized Institute (Update in Admin)',
-        boardOrUniversity: 'Certification Body (Sample)',
-        fieldOfStudy: 'GST, Income Tax & Accounting Software',
-        startYear: '2014',
-        completionYear: '2015',
+        qualificationName: 'Bachelor of Commerce (B.Com) — Accountancy',
+        category: 'Graduation',
+        institutionName: 'Sir K. P. College of Commerce, Surat (Demo)',
+        boardOrUniversity: 'Veer Narmad South Gujarat University (VNSGU), Surat',
+        fieldOfStudy: 'Financial Accounting, Auditing & Business Economics',
+        startYear: '2010',
+        completionYear: '2013',
         description:
-          'Demo certification record. Only verified qualifications and certificates should be published.',
+          'Graduated from one of Surat’s premier commerce institutions, building strong fundamentals in financial accounting, cost accounting, auditing, and commercial law.',
         order: 2,
+        isPublished: true,
+      },
+      {
+        qualificationName: 'Higher Secondary Certificate (12th Commerce)',
+        category: 'Higher Secondary Education',
+        institutionName: 'Navyug Vidyabhavan Higher Secondary School, Surat (Demo)',
+        boardOrUniversity: 'Gujarat Secondary & Higher Secondary Education Board (GSEB)',
+        fieldOfStudy: 'Commerce, Accountancy & Statistics',
+        startYear: '2008',
+        completionYear: '2010',
+        description:
+          'Completed higher secondary commerce education in Surat with strong focus on accountancy, business studies, and numerical accuracy.',
+        order: 3,
+        isPublished: true,
+      },
+      {
+        qualificationName: 'GST Compliance, Income Tax & TallyPrime Certification',
+        category: 'Professional Accounting Courses',
+        institutionName: 'Surat Accounting & Taxation Training Institute, Surat (Demo)',
+        boardOrUniversity: 'Practical Taxation & ERP Certification',
+        fieldOfStudy: 'GST Returns, TDS, TallyPrime & MIS Reporting',
+        startYear: '2016',
+        completionYear: '2017',
+        description:
+          'Practical professional certification covering GST law transitions, GSTR reconciliations, TDS filings, and TallyPrime accounting workflows for Surat SMEs.',
+        order: 4,
         isPublished: true,
       },
     ]);
@@ -252,28 +399,75 @@ const seed = async () => {
   }
 
   if ((await Experience.countDocuments()) === 0) {
-    await Experience.create({
-      companyName: '[Demo Placeholder] Sample Organization Pvt. Ltd.',
-      designation: 'Senior Accounting & Finance Manager (Sample)',
-      employmentType: 'Full-Time',
-      workLocation: 'India',
-      startDate: '2020',
-      endDate: '',
-      isCurrent: true,
-      companyDescription:
-        'Demo employment record. Replace with verified company name, dates, and responsibilities in Admin > Experience.',
-      responsibilities: [
-        'Overseeing daily financial accounting and monthly close',
-        'Managing GST, TDS, and statutory audit documentation',
-        'Preparing management MIS reports and cash flow summaries',
-      ],
-      skillsUsed: ['Financial Accounting', 'GST', 'TDS', 'Tally', 'Microsoft Excel'],
-      majorContributions: ['Standardized monthly reconciliation checklists (Demo)'],
-      projectsHandled: ['Annual Audit Readiness & ERP Cleanup (Demo)'],
-      achievements: ['Consistent on-time statutory filings (Demo)'],
-      order: 1,
-      isPublished: true,
-    });
+    await Experience.insertMany([
+      {
+        companyName: 'TimePe Accounting Services',
+        designation: 'Founder & Managing Director',
+        employmentType: 'Entrepreneurship / Practice',
+        workLocation: 'Surat, Gujarat',
+        startDate: '2023',
+        endDate: '',
+        isCurrent: true,
+        companyDescription:
+          'Founded TimePe Accounting Services to provide reliable bookkeeping, GST & tax compliance, and financial clarity for SMEs—alongside launching TimePe Accounting Software (https://timepeservice.com/).',
+        responsibilities: [
+          'Leading TimePe Accounting Services and client financial advisory in Surat',
+          'Directing product workflows for TimePe Accounting Software (timepeservice.com)',
+          'Overseeing GST, Income Tax, TDS compliance, and audit readiness for SME clients',
+        ],
+        skillsUsed: ['Financial Accounting', 'GST', 'TDS', 'TimePe Software', 'MIS Reporting'],
+        majorContributions: [
+          'Built TimePe Accounting Services from independent consulting into a structured firm',
+          'Launched TimePe Accounting Software platform at https://timepeservice.com/',
+        ],
+        projectsHandled: ['TimePe Accounting Software Launch & Client Onboarding'],
+        achievements: ['Serving growing businesses with clean, timely financial reporting'],
+        order: 1,
+        isPublished: true,
+      },
+      {
+        companyName: 'Shreeji Industrial & Textile Enterprises (Demo)',
+        designation: 'Senior Accountant',
+        employmentType: 'Full-Time',
+        workLocation: 'Surat, Gujarat',
+        startDate: '2018',
+        endDate: '2022',
+        isCurrent: false,
+        companyDescription:
+          'Led end-to-end accounting, statutory audit preparation, and weekly cash-flow MIS reporting through both growth years and the 2020 slowdown.',
+        responsibilities: [
+          'Monthly close, Profit & Loss accounts, and Balance Sheet finalization',
+          'GST reconciliation, TDS filings, and statutory audit coordination',
+        ],
+        skillsUsed: ['Financial Statements', 'GST Compliance', 'TallyPrime', 'Microsoft Excel'],
+        majorContributions: ['Standardized weekly cash-flow and receivables MIS'],
+        projectsHandled: ['2020 Working-Capital Visibility & Audit Readiness'],
+        achievements: ['Zero statutory defaults across multi-year audit cycles'],
+        order: 2,
+        isPublished: true,
+      },
+      {
+        companyName: 'Mehta & Associates Tax Advisory (Demo)',
+        designation: 'Accounts & Taxation Executive',
+        employmentType: 'Full-Time',
+        workLocation: 'Surat, Gujarat',
+        startDate: '2013',
+        endDate: '2017',
+        isCurrent: false,
+        companyDescription:
+          'Built foundational accounting precision in Surat and guided SME clients through the 2017 VAT-to-GST transition.',
+        responsibilities: [
+          'Voucher entry, bank reconciliations, and ledger audits',
+          'VAT-to-GST migration and monthly GSTR reconciliations',
+        ],
+        skillsUsed: ['Bookkeeping', 'VAT/GST', 'Bank Reconciliation', 'Tally'],
+        majorContributions: ['Implemented structured monthly reconciliation checklists'],
+        projectsHandled: ['2017 GST Rollout Migration for 40+ SME Clients'],
+        achievements: ['Consistent on-time statutory filings during GST transition'],
+        order: 3,
+        isPublished: true,
+      },
+    ]);
   }
 
   if ((await Achievement.countDocuments()) === 0) {
@@ -426,21 +620,54 @@ const seed = async () => {
   }
 
   if ((await Project.countDocuments()) === 0) {
-    await Project.create({
-      title: '[Demo Placeholder] Financial Reporting & Reconciliation Standardization',
-      category: 'Accounting Systems',
-      description:
-        'Demo case study showing Problem Statement, Approach, Solution, and Results without exposing confidential client information.',
-      organizationOrClient: 'Confidential Client (Demo)',
-      problemStatement: 'Fragmented monthly spreadsheets delayed financial visibility.',
-      approach: 'Mapped existing voucher workflows and introduced standardized reconciliation templates.',
-      solution: 'Implemented structured monthly close checklists and ERP-aligned reporting.',
-      responsibilities: ['Workflow audit', 'Template design', 'Team onboarding'],
-      results: ['Clearer monthly reporting cadence (Demo)'],
-      isFeatured: true,
-      isPublished: true,
-      order: 1,
-    });
+    await Project.insertMany([
+      {
+        title: 'TimePe Accounting Software — Smart Accounting & GST Billing Platform',
+        category: 'Accounting Software & SaaS',
+        description:
+          'Built by TimePe Accounting Services to simplify everyday accounting, GST-ready invoicing, ledger tracking, and compliance workflows for Indian businesses (https://timepeservice.com/).',
+        organizationOrClient: 'TimePe Accounting Services',
+        problemStatement:
+          'Small and mid-sized business owners struggled with scattered Excel sheets, manual GST mismatches, and delayed visibility into cash flow and receivables.',
+        approach:
+          'Combined 13+ years of hands-on Surat accounting experience with clean digital workflows designed around real business pain points.',
+        solution:
+          'Launched TimePe Accounting Software (https://timepeservice.com/) offering structured billing, automated ledger clarity, and compliance-ready reporting.',
+        responsibilities: [
+          'Accounting workflow architecture and GST compliance rules',
+          'Business user experience and practical reporting design',
+          'Client onboarding and advisory integration through TimePe Accounting Services',
+        ],
+        results: [
+          'Faster monthly closing and fewer reconciliation errors for SME clients',
+          'Live platform accessible at https://timepeservice.com/',
+        ],
+        documents: [
+          {
+            label: 'Visit TimePe Accounting Software (https://timepeservice.com/)',
+            url: 'https://timepeservice.com/',
+          },
+        ],
+        isFeatured: true,
+        isPublished: true,
+        order: 1,
+      },
+      {
+        title: 'Financial Reporting & GST Reconciliation Standardization',
+        category: 'Accounting Systems',
+        description:
+          'Standardized month-end close, ITC reconciliation, and management MIS workflows for multi-entity trading businesses in Surat.',
+        organizationOrClient: 'Confidential SME Clients (Surat)',
+        problemStatement: 'Fragmented monthly spreadsheets delayed financial visibility and caused ITC mismatches.',
+        approach: 'Mapped existing voucher workflows and introduced standardized reconciliation templates.',
+        solution: 'Implemented structured monthly close checklists and ERP-aligned reporting.',
+        responsibilities: ['Workflow audit', 'Template design', 'Team onboarding'],
+        results: ['Clearer monthly reporting cadence and smoother annual audits'],
+        isFeatured: true,
+        isPublished: true,
+        order: 2,
+      },
+    ]);
   }
 
   if ((await Resume.countDocuments()) === 0) {

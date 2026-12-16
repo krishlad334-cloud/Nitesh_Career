@@ -8,6 +8,7 @@ import {
   Briefcase,
   CheckCircle2,
   Compass,
+  ExternalLink,
   GraduationCap,
   Layers,
   Quote,
@@ -547,6 +548,44 @@ export function HomeClient({
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* TIMEPE ACCOUNTING SERVICES & SOFTWARE SPOTLIGHT */}
+      <section className="py-14 md:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+          <FadeUp className="rounded-3xl bg-[#0B192C] text-white p-7 sm:p-10 lg:p-12 border border-[#1B365D] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102542] border border-[#C9A45C]/30 text-[11px] font-manrope uppercase tracking-[0.18em] text-[#C9A45C] font-semibold">
+                <span>Founded Venture</span>
+                <span className="w-1 h-1 rounded-full bg-[#C9A45C]" />
+                <span>Surat, Gujarat</span>
+              </div>
+              <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-white">
+                TimePe Accounting Services &amp; TimePe Accounting Software
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+                Built from 13+ years of real-world accounting highs, lows, and SME advisory experience—delivering structured bookkeeping, GST &amp; TDS compliance, and simple cloud-ready accounting software designed for growing businesses.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+              <a
+                href="https://timepeservice.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md"
+              >
+                <span>Visit TimePe Software</span>
+                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#102542] border border-[#1B365D] text-sm font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+              >
+                <span>View Case Study</span>
+              </Link>
+            </div>
+          </FadeUp>
         </div>
       </section>
 
