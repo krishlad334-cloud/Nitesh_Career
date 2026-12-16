@@ -72,7 +72,7 @@ export function Footer({
 
   return (
     <footer className="bg-[#0B192C] text-slate-200 border-t border-[#1B365D] mt-auto">
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-14 md:py-16">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-14 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Identity Column */}
           <div className="lg:col-span-4 space-y-4">

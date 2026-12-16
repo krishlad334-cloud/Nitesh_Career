@@ -1,8 +1,9 @@
 "use client";
 
 import { CheckCircle2, Layers } from "lucide-react";
+import { motion } from "framer-motion";
 import React, { useMemo, useState } from "react";
-import { EmptyState, FadeUp, SectionHeading } from "@/components/shared/MotionPrimitives";
+import { EmptyState, HoverCard, SectionHeading } from "@/components/shared/MotionPrimitives";
 import type { SkillItem } from "@/types";
 
 export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
@@ -30,7 +31,7 @@ export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
 
   return (
     <div className="py-12 md:py-16">
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Capabilities & Tools"
           title="Skills & Professional Expertise"
@@ -39,20 +40,30 @@ export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
 
         {skills.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-10">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                  activeCategory === cat
-                    ? "bg-[#0B192C] text-white"
-                    : "bg-white border border-[#E7E4DC] text-[#334155] hover:border-[#B8924A]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const active = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    active
+                      ? "text-white"
+                      : "bg-white border border-[#E7E4DC] text-[#334155] hover:border-[#B8924A]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="expertise-filter-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-[#0B192C] -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -76,10 +87,10 @@ export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {categorySkills.map((skill, idx) => (
-                    <FadeUp
+                    <HoverCard
                       key={skill._id}
                       delay={idx * 0.04}
-                      className="rounded-2xl bg-white border border-[#E7E4DC] p-6 shadow-xs hover:border-[#C9A45C] transition"
+                      className="rounded-2xl bg-white border border-[#E7E4DC] p-6 shadow-xs hover:border-[#C9A45C] transition-colors"
                     >
                       <div className="flex items-start justify-between gap-2 mb-2">
                         <h3 className="font-editorial text-xl font-bold text-[#0B192C]">
@@ -123,7 +134,7 @@ export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
                           </div>
                         </div>
                       )}
-                    </FadeUp>
+                    </HoverCard>
                   ))}
                 </div>
               </div>

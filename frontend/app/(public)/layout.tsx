@@ -1,6 +1,10 @@
 import React from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import {
+  FloatingBackToTop,
+  ScrollProgressBar,
+} from "@/components/shared/MotionPrimitives";
 import { serverFetchApi } from "@/lib/api";
 import type { Profile, WebsiteSettings } from "@/types";
 
@@ -18,9 +22,11 @@ export default async function PublicLayout({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6]">
+      <ScrollProgressBar />
       <Navbar profile={profile} settings={settings} />
       <main className="flex-1">{children}</main>
       <Footer profile={profile} settings={settings} />
+      <FloatingBackToTop />
     </div>
   );
 }

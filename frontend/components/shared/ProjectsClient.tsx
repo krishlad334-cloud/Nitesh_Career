@@ -9,7 +9,7 @@ import type { ProjectItem } from "@/types";
 export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
   return (
     <div className="py-12 md:py-16">
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Case Studies & Engagements"
           title="Projects & Case Studies"

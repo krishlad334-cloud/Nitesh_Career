@@ -1,6 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -39,6 +44,13 @@ export function Navbar({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const next = latest > 16;
+    if (next !== scrolled) setScrolled(next);
+  });
 
   const profileName = profile?.fullName === "Nitesh Marwaria" ? "Nitesh Malviya" : profile?.fullName;
   const siteName = profileName || settings?.siteName || "Nitesh Malviya";
@@ -61,28 +73,34 @@ export function Navbar({
     .slice(0, 2)
     .toUpperCase();
 
+  const desktopInsightsLinks = INSIGHTS_LINKS.filter((item) => item.href !== "/contact");
+
   return (
     <header
       className={`${
         isSticky ? "sticky top-0" : "relative"
-      } z-40 border-b border-white/60 bg-[#FAF9F6]/70 backdrop-blur-xl shadow-[0_4px_24px_rgba(11,25,44,0.08)]`}
+      } z-40 border-b transition-all duration-300 ${
+        scrolled
+          ? "border-[#E0DCD0] bg-[#FAF9F6]/90 backdrop-blur-lg shadow-[0_6px_28px_rgba(11,25,44,0.08)]"
+          : "border-[#E7E4DC] bg-[#FAF9F6]/95 backdrop-blur-md"
+      }`}
     >
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-        <div className="relative min-h-[72px] py-3 flex items-center justify-between gap-4 xl:gap-8">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+        <div className="relative min-h-[74px] py-2.5 flex items-center justify-between gap-4 xl:gap-8">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             {logoUrl ? (
               <img
                 src={logoUrl}
                 alt={siteName}
-                className="w-11 h-11 rounded-xl object-cover border border-[#E7E4DC] shadow-sm shrink-0"
+                className="w-11 h-11 rounded-xl object-cover border border-[#E7E4DC] shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0"
               />
             ) : (
-              <div className="w-11 h-11 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center font-editorial font-bold text-base tracking-wider shadow-sm shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center font-editorial font-bold text-base tracking-wider shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0">
                 {initials || "NM"}
               </div>
             )}
             <div className="leading-tight min-w-0">
-              <span className="block font-editorial font-bold text-lg text-[#0B192C] group-hover:text-[#9F7A34] transition whitespace-nowrap">
+              <span className="block font-editorial font-bold text-lg text-[#0B192C] group-hover:text-[#9F7A34] transition-colors whitespace-nowrap">
                 {siteName}
               </span>
               <span className="block text-[11px] font-manrope uppercase tracking-[0.14em] text-[#64748B] whitespace-nowrap truncate max-w-[220px]">
@@ -92,20 +110,30 @@ export function Navbar({
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex flex-1 items-center justify-evenly gap-0 rounded-2xl border border-white/70 bg-white/55 px-3 py-2 shadow-[0_8px_30px_rgba(11,25,44,0.08)] backdrop-blur-xl" aria-label="Primary Navigation">
-            {PRIMARY_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-4 py-2.5 border-b-2 border-transparent text-sm font-medium whitespace-nowrap shrink-0 transition ${
-                  isActive(item.href)
-                    ? "text-[#9F7A34] border-[#C9A45C] font-semibold"
-                    : "text-[#334155] hover:text-[#0B192C]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+          <nav className="hidden xl:flex items-center gap-1 2xl:gap-1.5 shrink-0" aria-label="Primary Navigation">
+            {PRIMARY_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    active
+                      ? "text-[#0B192C] font-semibold"
+                      : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F3EFE6]/70"
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-underline"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute left-3.5 right-3.5 -bottom-[2px] h-[2px] rounded-full bg-[#B8924A]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
 
             {/* Dropdown for Credentials & Experience */}
             <div
@@ -117,23 +145,34 @@ export function Navbar({
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
                 aria-expanded={dropdownOpen}
-                className={`inline-flex items-center gap-1.5 px-4 py-2.5 border-b-2 border-transparent text-sm font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${
+                className={`relative inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   credentialLinks.some((c) => isActive(c.href))
-                    ? "text-[#9F7A34] border-[#C9A45C] font-semibold"
-                    : "text-[#334155] hover:text-[#0B192C]"
+                    ? "text-[#0B192C] font-semibold"
+                    : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F3EFE6]/70"
                 }`}
               >
                 <span>Credentials</span>
-                <ChevronDown className="w-4 h-4 shrink-0" />
+                <ChevronDown
+                  className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                    dropdownOpen ? "rotate-180" : ""
+                  }`}
+                />
+                {credentialLinks.some((c) => isActive(c.href)) && (
+                  <motion.span
+                    layoutId="navbar-active-underline"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute left-3.5 right-3.5 -bottom-[2px] h-[2px] rounded-full bg-[#B8924A]"
+                  />
+                )}
               </button>
 
               <AnimatePresence>
                 {dropdownOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.16 }}
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute left-0 top-full pt-2 w-64"
                   >
                     <div className="rounded-xl bg-white border border-[#E7E4DC] shadow-xl p-2">
@@ -142,10 +181,10 @@ export function Navbar({
                           key={sub.href}
                           href={sub.href}
                           onClick={() => setDropdownOpen(false)}
-                          className={`block px-3.5 py-2.5 text-sm transition ${
+                          className={`block px-3.5 py-2.5 rounded-lg text-sm transition ${
                             isActive(sub.href)
-                              ? "text-[#9F7A34] bg-[#F6EFE0] font-semibold"
-                              : "text-[#334155] hover:bg-[#FAF9F6] hover:text-[#0B192C]"
+                              ? "text-[#0B192C] bg-[#F6EFE0] font-semibold"
+                              : "text-[#334155] hover:bg-[#FAF9F6] hover:text-[#0B192C] hover:translate-x-0.5"
                           }`}
                         >
                           {sub.label}
@@ -157,25 +196,34 @@ export function Navbar({
               </AnimatePresence>
             </div>
 
-            {INSIGHTS_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`px-4 py-2.5 border-b-2 border-transparent text-sm font-medium whitespace-nowrap shrink-0 transition ${
-                  isActive(item.href)
-                    ? "text-[#9F7A34] border-[#C9A45C] font-semibold"
-                    : "text-[#334155] hover:text-[#0B192C]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-
+            {desktopInsightsLinks.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    active
+                      ? "text-[#0B192C] font-semibold"
+                      : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F3EFE6]/70"
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-underline"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute left-3.5 right-3.5 -bottom-[2px] h-[2px] rounded-full bg-[#B8924A]"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           <Link
             href="/contact"
-            className="hidden xl:inline-flex ml-3 px-4 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-[#102542] transition shadow-sm"
+            className="hidden xl:inline-flex items-center gap-1.5 ml-2 px-4 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-[#102542] hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-xs hover:shadow-md"
           >
             Let&apos;s Connect
           </Link>

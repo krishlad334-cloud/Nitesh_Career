@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, ExternalLink, Quote } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import React, { useState } from "react";
 import { EmptyState, FadeUp, SectionHeading } from "@/components/shared/MotionPrimitives";
 import { resolveAssetUrl } from "@/lib/api";
@@ -23,7 +24,7 @@ export function TestimonialsClient({ items }: { items: TestimonialItem[] }) {
 
   return (
     <div className="py-12 md:py-16">
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Endorsements & Trust"
           title="Testimonials & Recommendations"
@@ -39,28 +40,39 @@ export function TestimonialsClient({ items }: { items: TestimonialItem[] }) {
           <>
             {/* Featured Slider */}
             {currentSlide && (
-              <div className="rounded-3xl bg-[#0B192C] text-white p-8 md:p-12 mb-12 relative shadow-xl">
+              <div className="rounded-3xl bg-[#0B192C] text-white p-8 md:p-12 mb-12 relative shadow-xl overflow-hidden">
                 <div className="max-w-4xl mx-auto text-center space-y-6">
                   <Quote className="w-9 h-9 text-[#C9A45C] mx-auto" />
-                  <p className="font-editorial text-xl sm:text-2xl md:text-3xl italic leading-relaxed">
-                    “{currentSlide.content}”
-                  </p>
-                  <div className="flex flex-col items-center gap-2 pt-2">
-                    {currentSlide.photoUrl && (
-                      <img
-                        src={resolveAssetUrl(currentSlide.photoUrl)}
-                        alt={currentSlide.personName}
-                        className="w-14 h-14 rounded-full object-cover border-2 border-[#C9A45C]"
-                      />
-                    )}
-                    <p className="font-semibold text-base text-white">
-                      {currentSlide.personName}
-                    </p>
-                    <p className="text-xs font-manrope uppercase tracking-[0.15em] text-[#C9A45C]">
-                      {currentSlide.designation}
-                      {currentSlide.companyName ? ` • ${currentSlide.companyName}` : ""}
-                    </p>
-                  </div>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentSlide._id}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="space-y-6"
+                    >
+                      <p className="font-editorial text-xl sm:text-2xl md:text-3xl italic leading-relaxed">
+                        “{currentSlide.content}”
+                      </p>
+                      <div className="flex flex-col items-center gap-2 pt-2">
+                        {currentSlide.photoUrl && (
+                          <img
+                            src={resolveAssetUrl(currentSlide.photoUrl)}
+                            alt={currentSlide.personName}
+                            className="w-14 h-14 rounded-full object-cover border-2 border-[#C9A45C]"
+                          />
+                        )}
+                        <p className="font-semibold text-base text-white">
+                          {currentSlide.personName}
+                        </p>
+                        <p className="text-xs font-manrope uppercase tracking-[0.15em] text-[#C9A45C]">
+                          {currentSlide.designation}
+                          {currentSlide.companyName ? ` • ${currentSlide.companyName}` : ""}
+                        </p>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
 
                   {carouselItems.length > 1 && (
                     <div className="flex items-center justify-center gap-3 pt-2">

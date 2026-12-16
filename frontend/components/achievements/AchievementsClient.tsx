@@ -24,7 +24,7 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
 
   return (
     <div className="py-12 md:py-16">
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Milestones & Recognition"
           title="Achievements & Milestones"
@@ -61,7 +61,7 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
               <FadeUp
                 key={ach._id}
                 delay={idx * 0.04}
-                className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#C9A45C] transition"
+                className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg hover:-translate-y-1 hover:border-[#C9A45C] transition-all duration-300"
               >
                 <div>
                   {ach.imageUrl && (

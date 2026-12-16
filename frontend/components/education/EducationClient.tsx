@@ -29,7 +29,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
 
   return (
     <div className="py-12 md:py-16">
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Academic & Professional Credentials"
           title="Education & Certifications"
@@ -66,7 +66,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
               <FadeUp
                 key={edu._id}
                 delay={idx * 0.04}
-                className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 shadow-xs"
+                className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#C9A45C] transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">

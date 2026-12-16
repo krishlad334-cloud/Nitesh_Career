@@ -45,7 +45,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
 
   return (
     <div className="py-12 md:py-16">
-      <div className="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="13+ Year Story"
           title="Career Journey & Turning Points"
@@ -126,7 +126,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                     }`}
                   />
 
-                  <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 shadow-xs hover:border-[#C9A45C]/70 transition">
+                  <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
