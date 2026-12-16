@@ -1,12 +1,13 @@
 "use client";
 
-import { ExternalLink, Mail, MapPin, Send } from "lucide-react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { resolveAssetUrl } from "@/lib/api";
 import { newsletterService } from "@/services";
 import type { Profile, WebsiteSettings } from "@/types";
+import { buildWhatsAppUrl, DEFAULT_CONTACT } from "@/utils/contact";
 
 export function Footer({
   profile,
@@ -21,11 +22,11 @@ export function Footer({
   const currentYear = new Date().getFullYear();
   const fullName = profile?.fullName || settings?.siteName || "Nitesh Malviya";
   const designation =
-    profile?.designation || settings?.siteTagline || "Accounting & Finance Professional";
+    profile?.designation || settings?.siteTagline || "Founder, TimePe Accounting Services";
   const bio =
     settings?.footerBio ||
     profile?.shortIntroduction ||
-    "Accounting and finance professional with ~13 years of experience.";
+    "Founder of TimePe Accounting Services with 13+ years of experience in accounting, GST, and finance.";
   const photoUrl = profile?.profilePhotoUrl
     ? resolveAssetUrl(profile.profilePhotoUrl)
     : "/images/nitesh-malviya.png";
@@ -72,8 +73,8 @@ export function Footer({
         aria-hidden="true"
         className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#C9A45C]/70 to-transparent"
       />
-      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-10 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-10 lg:gap-12">
           {/* Identity Column */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3.5">
@@ -105,15 +106,13 @@ export function Footer({
             <p className="text-sm text-slate-300 leading-relaxed">{bio}</p>
 
             <div className="space-y-2 pt-1">
-              {profile?.email && (
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 text-sm text-[#C9A45C] hover:text-white transition"
-                >
-                  <Mail className="w-4 h-4 shrink-0" />
-                  <span>{profile.email}</span>
-                </a>
-              )}
+              <a
+                href={`mailto:${profile?.email || DEFAULT_CONTACT.email}`}
+                className="inline-flex items-start gap-2 text-sm text-[#C9A45C] hover:text-white transition max-w-full"
+              >
+                <Mail className="w-4 h-4 shrink-0 mt-0.5" />
+                <span className="break-all">{profile?.email || DEFAULT_CONTACT.email}</span>
+              </a>
               {profile?.location && (
                 <p className="flex items-center gap-2 text-xs text-slate-400">
                   <MapPin className="w-3.5 h-3.5 text-[#C9A45C]/80 shrink-0" />
@@ -149,21 +148,29 @@ export function Footer({
                 Connect Online
               </h4>
               <div className="flex flex-wrap gap-2.5">
-                {profile?.linkedInUrl && (
-                  <a
-                    href={profile.linkedInUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white hover:-translate-y-0.5 transition-all"
-                  >
-                    <span>LinkedIn</span>
-                    <ExternalLink className="w-3 h-3 text-[#C9A45C]" />
-                  </a>
-                )}
+                <a
+                  href={buildWhatsAppUrl(profile?.phone)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#16A34A]/20 border border-[#25D366]/40 text-xs font-medium text-emerald-200 hover:border-[#25D366] hover:text-white hover:-translate-y-0.5 transition-all"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={profile?.linkedInUrl || DEFAULT_CONTACT.linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white hover:-translate-y-0.5 transition-all"
+                >
+                  <span>LinkedIn</span>
+                  <ExternalLink className="w-3 h-3 text-[#C9A45C]" />
+                </a>
                 {socialLinks
                   .filter(
                     (s) =>
                       s.platform.toLowerCase() !== "linkedin" &&
+                      s.platform.toLowerCase() !== "whatsapp" &&
                       !(profile?.email && s.url === `mailto:${profile.email}`)
                   )
                   .map((s) => {
@@ -192,7 +199,7 @@ export function Footer({
                 <p className="text-xs text-slate-400 mb-3">
                   Receive occasional updates when new accounting and career articles are published.
                 </p>
-                <form onSubmit={handleSubscribe} className="flex gap-2">
+                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="email"
                     required
@@ -200,12 +207,12 @@ export function Footer({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
                     aria-label="Newsletter email address"
-                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#102542] border border-[#1B365D] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C9A45C]"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#102542] border border-[#1B365D] text-base sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C9A45C]"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-4 py-2.5 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] transition inline-flex items-center gap-1.5 disabled:opacity-60 cursor-pointer shrink-0"
+                    className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] transition inline-flex items-center gap-1.5 disabled:opacity-60 cursor-pointer shrink-0"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Join</span>
@@ -216,11 +223,11 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#1B365D] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-[#1B365D] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
           <p>
             © {currentYear} {settings?.copyrightText || `${fullName}. All rights reserved.`}
           </p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link href="/privacy" className="hover:text-white transition">
               Privacy Policy
             </Link>

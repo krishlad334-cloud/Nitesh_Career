@@ -17,7 +17,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
     setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Employment History"
@@ -31,7 +31,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
             description="Employment history records can be created and published in Admin → Professional Experience."
           />
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {items.map((exp, idx) => {
               const isOpen = Boolean(expanded[exp._id]);
               return (
@@ -41,22 +41,22 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.35, delay: idx * 0.04 }}
-                  className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300"
+                  className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300"
                 >
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                    <div className="flex items-start gap-4">
+                    <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                       {exp.companyLogoUrl ? (
                         <img
                           src={resolveAssetUrl(exp.companyLogoUrl)}
                           alt={exp.companyName}
-                          className="w-14 h-14 rounded-xl object-contain border border-[#E2E8F0] bg-white p-1.5 shrink-0"
+                          className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl object-contain border border-[#E2E8F0] bg-white p-1.5 shrink-0"
                         />
                       ) : (
-                        <div className="w-14 h-14 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
-                          <Briefcase className="w-6 h-6" />
+                        <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
+                          <Briefcase className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
                       )}
-                      <div>
+                      <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
                           <span className="px-2.5 py-0.5 rounded-md bg-[#F6EFE0] text-[#9F7A34] text-xs font-semibold">
                             {exp.employmentType || "Full-Time"}
@@ -67,7 +67,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                             </span>
                           )}
                         </div>
-                        <h3 className="font-editorial text-2xl font-bold text-[#0B192C]">
+                        <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B192C]">
                           {exp.designation}
                         </h3>
                         <p className="text-base font-semibold text-[#334155]">
@@ -91,7 +91,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                     <button
                       type="button"
                       onClick={() => toggle(exp._id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:bg-[#F8FAFC] cursor-pointer self-start"
+                      className="w-full md:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:bg-[#F8FAFC] cursor-pointer md:self-start shrink-0"
                     >
                       <span>{isOpen ? "Hide Details" : "View Responsibilities"}</span>
                       {isOpen ? (

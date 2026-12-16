@@ -3,6 +3,7 @@ import { FilterQuery } from 'mongoose';
 import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import { ContactMessage, IContactMessage } from '../models/ContactMessage';
 import { logAdminActivity } from '../services/activityLog.service';
+import { sendContactLeadNotification } from '../services/email.service';
 import { ApiError } from '../utils/ApiError';
 import { sendResponse } from '../utils/ApiResponse';
 import { asyncHandler } from '../utils/asyncHandler';
@@ -28,6 +29,9 @@ export const submitContactMessage = asyncHandler(async (req: Request, res: Respo
   }
 
   const saved = await ContactMessage.create(payload);
+
+  // Dispatch non-blocking email notification to the configured lead inbox
+  void sendContactLeadNotification(payload);
 
   return sendResponse(res, {
     statusCode: 201,

@@ -48,25 +48,26 @@ const seed = async () => {
   if ((await Profile.countDocuments()) === 0) {
     await Profile.create({
       fullName: 'Nitesh Malviya',
-      designation: 'Accounting & Finance Professional',
+      designation: 'Founder, TimePe Accounting Services',
       tagline: 'Experience Builds Knowledge. Knowledge Builds Better Decisions.',
       shortIntroduction:
-        'An accounting professional with approximately 13+ years of experience shaped by financial knowledge, business understanding, and continuous learning.',
+        'Accounting & finance professional with 13+ years of experience and Founder of TimePe Accounting Services (Surat, Gujarat), helping businesses stay audit-ready and financially clear.',
       experienceYears: '13+ Years',
       profilePhotoUrl: '',
-      email: 'contact@niteshmalviya.com',
-      phone: '+91 00000 00000 (Demo Placeholder)',
+      email: 'acneo51@gmail.com',
+      phone: '+91 8141001515',
       officeAddress: 'Surat, Gujarat, India',
       location: 'Surat, Gujarat, India',
-      linkedInUrl: 'https://www.linkedin.com',
+      linkedInUrl: 'https://www.linkedin.com/in/nitesh-malviya-2b7615177',
       socialLinks: [
         { platform: 'Website', label: 'TimePe Accounting Software', url: 'https://timepeservice.com/', isVisible: true },
-        { platform: 'LinkedIn', label: 'LinkedIn', url: 'https://www.linkedin.com', isVisible: true },
-        { platform: 'Email', label: 'Email', url: 'mailto:contact@niteshmalviya.com', isVisible: true },
+        { platform: 'WhatsApp', label: 'WhatsApp (+91 8141001515)', url: 'https://wa.me/918141001515', isVisible: true },
+        { platform: 'LinkedIn', label: 'LinkedIn', url: 'https://www.linkedin.com/in/nitesh-malviya-2b7615177', isVisible: true },
+        { platform: 'Email', label: 'Email', url: 'mailto:acneo51@gmail.com', isVisible: true },
       ],
       verifiedStats: [
         { label: 'Years of Experience', value: '13+ Years', helperText: 'Accounting & financial operations' },
-        { label: 'Core Focus', value: 'Accounting & Tax', helperText: 'Financial reporting, GST & compliance' },
+        { label: 'Founded Venture', value: 'TimePe Accounting', helperText: 'Services & cloud software (timepeservice.com)' },
         { label: 'Approach', value: 'Clarity & Ethics', helperText: 'Structured financial stewardship' },
       ],
     });
@@ -76,7 +77,7 @@ const seed = async () => {
     await HomePageContent.create({
       heroHeadline: 'Experience Builds Knowledge. Knowledge Builds Better Decisions.',
       heroSubheadline:
-        'An accounting professional with a journey shaped by financial knowledge, business understanding, professional experience, and continuous learning.',
+        'Founder of TimePe Accounting Services & TimePe Accounting Software with 13+ years of experience in financial accounting, GST compliance, and SME financial advisory.',
       heroPrimaryCtaLabel: 'Explore My Journey',
       heroSecondaryCtaLabel: 'Contact Me',
       heroResumeCtaLabel: 'Download Resume',
@@ -121,27 +122,27 @@ const seed = async () => {
       continuousLearning:
         'Staying current with evolving tax frameworks, ERP tools, and practical financial analysis.',
       futureGoals:
-        '[Demo Placeholder] Share upcoming professional goals, mentorship ambitions, and areas of focus.',
+        'Expanding TimePe Accounting Services and TimePe Accounting Software to empower thousands of Indian SMEs with effortless compliance, clean books, and real-time financial visibility.',
       highlightedQuotes: [
         'Clean books are the foundation of peaceful business growth.',
         'Every challenge in finance is also a lesson in operational clarity.',
       ],
       contentBlocks: [
         {
-          heading: 'Why Structured Financial Systems Matter',
-          body: '[Demo Placeholder] Edit or expand this editorial block in Admin > About Me to reflect your specific perspective.',
+          heading: 'Building TimePe Accounting Services & Software',
+          body: 'After 13+ years seeing business owners struggle with scattered spreadsheets and last-minute tax compliance, TimePe Accounting Services and TimePe Accounting Software (https://timepeservice.com/) were built in Surat to bring disciplined accounting and simple technology together.',
         },
       ],
       importantMilestones: [
         {
-          year: 'Year 1',
-          title: '[Demo Placeholder] Entering the Accounting Profession',
-          summary: 'Replace with your verified early milestone in the Admin Dashboard.',
+          year: '2013',
+          title: 'First Accounting Desk in Surat',
+          summary: 'Entered the profession after graduating from Sir K. P. College of Commerce, Surat, learning bookkeeping, voucher discipline, and bank reconciliations.',
         },
         {
-          year: 'Year 13+',
-          title: '[Demo Placeholder] Senior Accounting & Finance Practice',
-          summary: 'Replace with your current verified leadership milestone.',
+          year: 'Present',
+          title: 'Founder, TimePe Accounting Services',
+          summary: 'Leading TimePe Accounting Services and TimePe Accounting Software (timepeservice.com) to serve growing businesses across GST, taxation, and reporting.',
         },
       ],
     });
@@ -686,11 +687,11 @@ const seed = async () => {
   if ((await WebsiteSettings.countDocuments()) === 0) {
     await WebsiteSettings.create({
       siteName: 'Nitesh Malviya',
-      siteTagline: 'Accounting & Finance Professional',
+      siteTagline: 'Founder, TimePe Accounting Services',
       stickyNavbar: true,
       showProjectsNav: true,
       footerBio:
-        'Accounting and finance professional with approximately 13 years of experience across financial reporting, taxation, and business operations.',
+        'Founder of TimePe Accounting Services & TimePe Accounting Software with 13+ years of experience across financial reporting, GST compliance, and SME advisory.',
       footerQuickLinks: [
         { label: 'About Me', href: '/about', isVisible: true },
         { label: 'Career Journey', href: '/career', isVisible: true },
@@ -714,10 +715,17 @@ const seed = async () => {
 
   if ((await SEOSettings.countDocuments()) === 0) {
     await SEOSettings.create({
-      globalTitle: 'Nitesh Malviya | Accounting & Finance Professional',
+      globalTitle: 'Nitesh Malviya | Founder, TimePe Accounting Services',
       globalDescription:
-        'Official personal branding and portfolio website of Nitesh Malviya — ~13+ years of experience in accounting, taxation, finance, and business operations.',
-      globalKeywords: ['Nitesh Malviya', 'Accounting Professional', 'Finance', 'Taxation', 'GST'],
+        'Official personal branding and portfolio website of Nitesh Malviya — Founder of TimePe Accounting Services with 13+ years of experience in accounting, GST, finance, and business operations.',
+      globalKeywords: [
+        'Nitesh Malviya',
+        'TimePe Accounting Services',
+        'TimePe Accounting Software',
+        'Accounting Professional',
+        'GST & Finance',
+        'Surat',
+      ],
       pageOverrides: [],
     });
   }

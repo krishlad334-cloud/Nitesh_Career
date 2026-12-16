@@ -29,6 +29,14 @@ const envSchema = z.object({
     emptyToUndefined,
     z.string().trim().default('Nitesh Malviya')
   ),
+  LEAD_NOTIFICATION_EMAIL: z.preprocess(
+    emptyToUndefined,
+    z.string().trim().email().default('acneo51@gmail.com')
+  ),
+  SMTP_HOST: z.preprocess(emptyToUndefined, z.string().trim().default('smtp.gmail.com')),
+  SMTP_PORT: z.coerce.number().int().positive().default(587),
+  SMTP_USER: z.string().trim().optional().default(''),
+  SMTP_PASS: z.string().trim().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -45,7 +45,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
   };
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="13+ Year Story"
@@ -55,7 +55,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
 
         {/* Year & Stage Navigation Controls */}
         {entries.length > 0 && (
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 mb-10 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 sm:p-5 mb-8 sm:mb-10 space-y-4">
             <div>
               <p className="text-xs font-manrope font-semibold uppercase tracking-[0.15em] text-[#64748B] mb-2">
                 Jump by Year
@@ -108,7 +108,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
             description="No milestones match the selected filter, or timeline entries have not been added yet."
           />
         ) : (
-          <div className="relative pl-6 md:pl-10 border-l-2 border-[#E2E8F0] space-y-8">
+          <div className="relative pl-5 sm:pl-6 md:pl-10 border-l-2 border-[#E2E8F0] space-y-6 sm:space-y-8">
             {filtered.map((entry, idx) => {
               const isExpanded = Boolean(expandedIds[entry._id]);
               return (
@@ -122,14 +122,14 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                 >
                   {/* Timeline Node */}
                   <span
-                    className={`absolute -left-[33px] md:-left-[49px] top-6 w-4 h-4 rounded-full border-2 border-white shadow-xs ${
+                    className={`absolute -left-[29px] sm:-left-[33px] md:-left-[49px] top-6 w-4 h-4 rounded-full border-2 border-white shadow-xs ${
                       entry.isMilestone ? "bg-[#B8924A] ring-4 ring-[#F6EFE0]" : "bg-[#0B192C]"
                     }`}
                   />
 
-                  <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="space-y-1.5">
+                  <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 sm:p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-start justify-between gap-3 sm:gap-4">
+                      <div className="space-y-1.5 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="px-2.5 py-1 rounded-md bg-[#0B192C] text-white text-xs font-semibold">
                             {entry.year}
@@ -144,10 +144,10 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                             </span>
                           )}
                         </div>
-                        <h3 className="font-editorial text-2xl font-bold text-[#0B192C] pt-1">
+                        <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B192C] pt-1">
                           {entry.title}
                         </h3>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#64748B]">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-[#64748B]">
                           {(entry.designation || entry.organization) && (
                             <span className="font-medium text-[#334155]">
                               {[entry.designation, entry.organization].filter(Boolean).join(" • ")}
@@ -170,7 +170,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                       <button
                         type="button"
                         onClick={() => toggleExpand(entry._id)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:bg-[#F8FAFC] transition cursor-pointer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:bg-[#F8FAFC] transition cursor-pointer shrink-0"
                       >
                         <span>{isExpanded ? "Collapse" : "Read Details"}</span>
                         {isExpanded ? (

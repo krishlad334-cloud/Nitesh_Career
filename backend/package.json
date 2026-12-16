@@ -32,10 +32,12 @@
     "mongoose": "^8.9.5",
     "multer": "^2.0.1",
     "node-cron": "^3.0.3",
+    "nodemailer": "^10.6.7",
     "typescript": "^5.7.3",
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@types/nodemailer": "^8.0.2",
     "tsx": "^4.19.2"
   }
 }

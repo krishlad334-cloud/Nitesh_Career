@@ -35,7 +35,7 @@ export function AboutClient({
   ].filter((item) => item.text && item.text.trim().length > 0);
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="About Me"
@@ -44,9 +44,9 @@ export function AboutClient({
         />
 
         {/* Editorial Top Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14 items-start">
-          <FadeUp className="lg:col-span-4">
-            <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden shadow-xs sticky top-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 mb-10 md:mb-14 items-start">
+          <FadeUp className="lg:col-span-4 max-w-sm w-full mx-auto lg:max-w-none">
+            <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden shadow-xs lg:sticky lg:top-24">
               {photoUrl ? (
                 <img
                   src={photoUrl}
@@ -64,7 +64,7 @@ export function AboutClient({
                   </div>
                   <p className="font-editorial text-xl font-bold text-white">{fullName}</p>
                   <p className="text-xs font-manrope uppercase tracking-[0.18em] text-[#C9A45C] mt-1">
-                    {profile?.designation || "Accounting & Finance Professional"}
+                    {profile?.designation || "Founder, TimePe Accounting Services"}
                   </p>
                 </div>
               )}
@@ -113,7 +113,7 @@ export function AboutClient({
                   <FadeUp
                     key={sec.label}
                     delay={idx * 0.03}
-                    className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8"
+                    className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 md:p-8"
                   >
                     <div className="flex items-center gap-2.5 mb-3">
                       <Icon className="w-4 h-4 text-[#B8924A]" />
@@ -134,7 +134,7 @@ export function AboutClient({
               about.contentBlocks.map((block, idx) => (
                 <FadeUp
                   key={`${block.heading}-${idx}`}
-                  className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 space-y-4"
+                  className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 md:p-8 space-y-4"
                 >
                   <h3 className="font-editorial text-2xl font-bold text-[#0B192C]">
                     {block.heading}
@@ -156,14 +156,14 @@ export function AboutClient({
 
         {/* Highlighted Quotes */}
         {about?.highlightedQuotes && about.highlightedQuotes.length > 0 && (
-          <div className="mb-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mb-10 md:mb-14 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {about.highlightedQuotes.map((q, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-[#0B192C] text-white p-7 flex gap-4 items-start"
+                className="rounded-2xl bg-[#0B192C] text-white p-5 sm:p-7 flex gap-3.5 sm:gap-4 items-start"
               >
-                <Quote className="w-6 h-6 text-[#C9A45C] shrink-0 mt-1" />
-                <p className="font-editorial text-lg italic leading-relaxed">“{q}”</p>
+                <Quote className="w-5 h-5 sm:w-6 sm:h-6 text-[#C9A45C] shrink-0 mt-1" />
+                <p className="font-editorial text-base sm:text-lg italic leading-relaxed">“{q}”</p>
               </div>
             ))}
           </div>
@@ -171,8 +171,8 @@ export function AboutClient({
 
         {/* Important Milestones */}
         {about?.importantMilestones && about.importantMilestones.length > 0 && (
-          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-8">
-            <h2 className="font-editorial text-2xl font-bold text-[#0B192C] mb-6">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-8">
+            <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B192C] mb-5 sm:mb-6">
               Important Personal & Career Milestones
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

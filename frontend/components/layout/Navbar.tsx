@@ -62,7 +62,7 @@ export function Navbar({
 
   const profileName = profile?.fullName === "Nitesh Marwaria" ? "Nitesh Malviya" : profile?.fullName;
   const siteName = profileName || settings?.siteName || "Nitesh Malviya";
-  const tagline = profile?.designation || settings?.siteTagline || "Accounting & Finance";
+  const tagline = profile?.designation || settings?.siteTagline || "Founder, TimePe Accounting Services";
   const logoUrl = settings?.logoUrl ? resolveAssetUrl(settings.logoUrl) : "";
   const isSticky = settings?.stickyNavbar !== false;
   const showProjects = settings?.showProjectsNav !== false;
@@ -92,30 +92,30 @@ export function Navbar({
       } top-0 left-0 right-0 z-40 px-3 sm:px-6 lg:px-10 pt-3 pb-1 pointer-events-none`}
     >
       <div
-        className={`w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border backdrop-blur-xl transition-all duration-300 px-4 sm:px-6 ${
+        className={`w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border backdrop-blur-xl transition-all duration-300 px-3 sm:px-6 ${
           scrolled
             ? "bg-white/92 border-[#CBD5E1] shadow-[0_14px_38px_rgba(11,25,44,0.14)]"
             : "bg-white/88 border-white/60 shadow-[0_8px_30px_rgba(11,25,44,0.12)]"
         }`}
       >
-        <div className="relative min-h-[68px] py-2 flex items-center justify-between gap-4 xl:gap-6">
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
+        <div className="relative min-h-[64px] sm:min-h-[68px] py-2 flex items-center justify-between gap-2.5 sm:gap-4 xl:gap-6">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-none">
             {logoUrl ? (
               <img
                 src={logoUrl}
                 alt={siteName}
-                className="w-10 h-10 rounded-xl object-cover border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0"
               />
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center font-editorial font-bold text-sm tracking-wider shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center font-editorial font-bold text-xs sm:text-sm tracking-wider shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0">
                 {initials || "NM"}
               </div>
             )}
-            <div className="leading-tight min-w-0">
-              <span className="block font-editorial font-bold text-base sm:text-lg text-[#0B192C] group-hover:text-[#9F7A34] transition-colors whitespace-nowrap">
+            <div className="leading-tight min-w-0 flex-1 xl:flex-initial overflow-hidden">
+              <span className="block font-editorial font-bold text-sm sm:text-lg text-[#0B192C] group-hover:text-[#9F7A34] transition-colors truncate">
                 {siteName}
               </span>
-              <span className="block text-[10px] sm:text-[11px] font-manrope uppercase tracking-[0.14em] text-[#64748B] whitespace-nowrap truncate max-w-[260px]">
+              <span className="block text-[9px] sm:text-[11px] font-manrope uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#64748B] truncate sm:max-w-[260px]">
                 {tagline}
               </span>
             </div>
@@ -306,7 +306,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="xl:hidden p-2.5 rounded-xl border border-[#E2E8F0] bg-white/90 text-[#0B192C] hover:border-[#C9A45C] hover:text-[#9F7A34] transition shrink-0 shadow-xs cursor-pointer"
+            className="xl:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white/90 text-[#0B192C] hover:border-[#C9A45C] hover:text-[#9F7A34] transition shrink-0 shadow-xs cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -317,30 +317,102 @@ export function Navbar({
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="xl:hidden mt-2 w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border border-[#E2E8F0] bg-white/95 backdrop-blur-xl shadow-2xl overflow-hidden"
-          >
-            <div className="px-4 py-4 space-y-1 max-h-[75vh] overflow-y-auto">
-              {mobileLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
-                    isActive(item.href)
-                      ? "bg-[#0B192C] text-white"
-                      : "text-[#334155] hover:bg-[#F8FAFC]"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="xl:hidden fixed inset-0 bg-[#0B192C]/35 backdrop-blur-xs -z-10 pointer-events-auto"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="xl:hidden mt-2 w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border border-[#E2E8F0] bg-white/98 backdrop-blur-xl shadow-2xl overflow-hidden"
+            >
+              <div className="p-4 space-y-4 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain">
+                <div>
+                  <p className="px-3 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#9F7A34]">
+                    Main
+                  </p>
+                  <div className="grid grid-cols-1 gap-1">
+                    {[...PRIMARY_LINKS, { label: "Blog", href: "/blog" }].map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                          isActive(item.href)
+                            ? "bg-[#F6EFE0] text-[#0B192C] font-semibold border border-[#E6D6B3]"
+                            : "text-[#334155] hover:bg-[#F8FAFC]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="px-3 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#9F7A34]">
+                    Credentials
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                    {credentialLinks.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                          isActive(item.href)
+                            ? "bg-[#F6EFE0] text-[#0B192C] font-semibold border border-[#E6D6B3]"
+                            : "text-[#334155] hover:bg-[#F8FAFC]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="px-3 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#9F7A34]">
+                    Insights
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                    {INSIGHTS_DROPDOWN.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                          isActive(item.href)
+                            ? "bg-[#F6EFE0] text-[#0B192C] font-semibold border border-[#E6D6B3]"
+                            : "text-[#334155] hover:bg-[#F8FAFC]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-[#E2E8F0]">
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileOpen(false)}
+                    className="w-full inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] transition"
+                  >
+                    Let&apos;s Connect
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

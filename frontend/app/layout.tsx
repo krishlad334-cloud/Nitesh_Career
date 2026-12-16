@@ -1,31 +1,37 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Nitesh Malviya | Accounting & Finance Professional",
+    default: "Nitesh Malviya | Founder, TimePe Accounting Services",
     template: "%s | Nitesh Malviya",
   },
   description:
-    "Personal branding and portfolio platform of Nitesh Malviya — Accounting & Finance professional with ~13+ years of experience.",
+    "Personal branding and portfolio platform of Nitesh Malviya — Founder of TimePe Accounting Services with 13+ years of experience in accounting & finance.",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
     siteName: "Nitesh Malviya",
-    title: "Nitesh Malviya | Accounting & Finance Professional",
+    title: "Nitesh Malviya | Founder, TimePe Accounting Services",
     description:
-      "Experience Builds Knowledge. Knowledge Builds Better Decisions. Explore career journey, expertise, achievements, and insights.",
+      "Experience Builds Knowledge. Knowledge Builds Better Decisions. Founder of TimePe Accounting Services — explore career journey, expertise, achievements, and insights.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nitesh Malviya | Accounting & Finance Professional",
+    title: "Nitesh Malviya | Founder, TimePe Accounting Services",
     description:
-      "Experience Builds Knowledge. Knowledge Builds Better Decisions.",
+      "Founder of TimePe Accounting Services — Experience Builds Knowledge. Knowledge Builds Better Decisions.",
   },
 };
 

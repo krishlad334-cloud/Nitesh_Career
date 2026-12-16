@@ -3,6 +3,7 @@ import { AuthenticatedRequest } from '../middleware/auth.middleware';
 import { NewsletterSubscriber } from '../models/NewsletterSubscriber';
 import { WebsiteSettings } from '../models/WebsiteSettings';
 import { logAdminActivity } from '../services/activityLog.service';
+import { sendNewsletterLeadNotification } from '../services/email.service';
 import { ApiError } from '../utils/ApiError';
 import { sendResponse } from '../utils/ApiResponse';
 import { asyncHandler } from '../utils/asyncHandler';
@@ -34,6 +35,8 @@ export const subscribeNewsletter = asyncHandler(async (req: Request, res: Respon
   }
 
   const created = await NewsletterSubscriber.create({ email });
+  void sendNewsletterLeadNotification(email);
+
   return sendResponse(res, {
     statusCode: 201,
     message: 'Subscribed successfully.',

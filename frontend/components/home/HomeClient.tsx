@@ -11,6 +11,7 @@ import {
   ExternalLink,
   GraduationCap,
   Layers,
+  MessageCircle,
   Quote,
 } from "lucide-react";
 import Link from "next/link";
@@ -18,6 +19,7 @@ import React from "react";
 import { FadeUp, HoverCard, SectionHeading } from "@/components/shared/MotionPrimitives";
 import { ResumeDownloadButton } from "@/components/shared/ResumeDownloadButton";
 import { resolveAssetUrl } from "@/lib/api";
+import { buildWhatsAppUrl } from "@/utils/contact";
 import type {
   AboutContent,
   AchievementItem,
@@ -61,7 +63,7 @@ export function HomeClient({
   resume,
 }: HomeClientProps) {
   const fullName = profile?.fullName || "Nitesh Malviya";
-  const designation = profile?.designation || "Accounting & Finance Professional";
+  const designation = profile?.designation || "Founder, TimePe Accounting Services";
   const experienceYears = profile?.experienceYears || "13+ Years";
   const photoUrl = profile?.profilePhotoUrl
     ? resolveAssetUrl(profile.profilePhotoUrl)
@@ -73,7 +75,7 @@ export function HomeClient({
   const heroSubheadline =
     home?.heroSubheadline ||
     profile?.shortIntroduction ||
-    "An accounting professional with a journey shaped by financial knowledge, business understanding, professional experience, and continuous learning.";
+    "Founder of TimePe Accounting Services & TimePe Accounting Software with 13+ years of experience in financial knowledge, business understanding, and continuous learning.";
 
   const featuredAchievements =
     achievements.filter((a) => a.isFeatured).length > 0
@@ -99,32 +101,32 @@ export function HomeClient({
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#C9A45C_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"
         />
-        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 pt-28 pb-16 md:pt-36 md:pb-24 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 space-y-6"
+              className="lg:col-span-7 space-y-5 sm:space-y-6"
             >
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.08 }}
-                className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#102542]/90 border border-[#C9A45C]/30 text-xs font-manrope uppercase tracking-[0.16em] text-[#C9A45C]"
+                className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 rounded-full bg-[#102542]/90 border border-[#C9A45C]/30 text-[10px] sm:text-xs font-manrope uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#C9A45C]"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] animate-pulse shrink-0" />
                 <span>{experienceYears} Experience</span>
                 <span className="w-1 h-1 rounded-full bg-[#C9A45C]/60" />
                 <span>{designation}</span>
               </motion.div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5 sm:space-y-3">
                 <motion.p
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.14 }}
-                  className="text-sm font-manrope font-semibold uppercase tracking-[0.22em] text-slate-300"
+                  className="text-xs sm:text-sm font-manrope font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-slate-300"
                 >
                   {fullName}
                 </motion.p>
@@ -132,7 +134,7 @@ export function HomeClient({
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="font-editorial text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.12] tracking-tight text-white"
+                  className="font-editorial text-[clamp(1.65rem,6.5vw,3.4rem)] font-bold leading-[1.15] sm:leading-[1.12] tracking-tight text-white"
                 >
                   {heroHeadline}
                 </motion.h1>
@@ -142,7 +144,7 @@ export function HomeClient({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.28 }}
-                className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl"
+                className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl"
               >
                 {heroSubheadline}
               </motion.p>
@@ -152,7 +154,7 @@ export function HomeClient({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.45, delay: 0.34 }}
-                  className="text-sm italic text-[#C9A45C] font-editorial"
+                  className="text-xs sm:text-sm italic text-[#C9A45C] font-editorial"
                 >
                   “{profile.tagline}”
                 </motion.p>
@@ -162,11 +164,11 @@ export function HomeClient({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.36 }}
-                className="flex flex-wrap items-center gap-3.5 pt-2"
+                className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2"
               >
                 <Link
                   href="/career"
-                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md hover:shadow-lg"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md hover:shadow-lg"
                 >
                   <span>{home?.heroPrimaryCtaLabel || "Explore My Journey"}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -176,12 +178,12 @@ export function HomeClient({
                   label={home?.heroResumeCtaLabel || "Download Resume"}
                   resume={resume}
                   variant="outline"
-                  className="!bg-transparent !text-white !border-white/25 hover:!border-[#C9A45C] hover:!text-[#C9A45C] !rounded-xl hover:-translate-y-0.5 transition-all"
+                  className="w-full sm:w-auto !bg-transparent !text-white !border-white/25 hover:!border-[#C9A45C] hover:!text-[#C9A45C] !rounded-xl hover:-translate-y-0.5 transition-all"
                 />
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#102542] border border-[#1B365D] text-sm font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white hover:-translate-y-0.5 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#102542] border border-[#1B365D] text-sm font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white hover:-translate-y-0.5 transition-all"
                 >
                   <span>{home?.heroSecondaryCtaLabel || "Contact Me"}</span>
                 </Link>
@@ -195,14 +197,14 @@ export function HomeClient({
               transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
-              <div className="relative max-w-lg mx-auto group">
-                <div className="absolute -inset-3 rounded-3xl border border-[#C9A45C]/25 -rotate-2 group-hover:rotate-0 transition-transform duration-500 pointer-events-none" />
+              <div className="relative max-w-sm sm:max-w-lg mx-auto group">
+                <div className="absolute -inset-2 sm:-inset-3 rounded-3xl border border-[#C9A45C]/25 -rotate-2 group-hover:rotate-0 transition-transform duration-500 pointer-events-none" />
                 <div className="relative rounded-2xl overflow-hidden bg-[#102542] border border-[#1B365D] shadow-2xl">
                   {photoUrl ? (
                     <img
                       src={photoUrl}
                       alt={`${fullName} — ${designation}`}
-                      className="w-full aspect-[4/4.5] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                      className="w-full aspect-[4/4] sm:aspect-[4/4.5] object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                     />
                   ) : (
                     <div className="w-full aspect-[4/4.3] flex flex-col items-center justify-center p-10 text-center bg-gradient-to-br from-[#102542] to-[#081221]">
@@ -225,14 +227,20 @@ export function HomeClient({
                       </p>
                     </div>
                   )}
-                  <div className="p-5 bg-[#081221]/95 border-t border-[#1B365D] flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-semibold text-white">{fullName}</p>
-                      <p className="text-xs text-slate-400">
-                        {profile?.location || "Accounting & Finance"}
-                      </p>
+                  <div className="p-4 sm:p-5 bg-[#081221]/95 border-t border-[#1B365D] flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-white truncate">{fullName}</p>
+                      <a
+                        href="https://timepeservice.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-[#C9A45C] hover:text-white transition truncate max-w-full"
+                      >
+                        <span className="truncate">Founder, TimePe Accounting Services</span>
+                        <ExternalLink className="w-3 h-3 shrink-0" />
+                      </a>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#C9A45C]/15 border border-[#C9A45C]/40 text-xs font-medium text-[#C9A45C]">
+                    <span className="px-3 py-1 rounded-full bg-[#C9A45C]/15 border border-[#C9A45C]/40 text-xs font-medium text-[#C9A45C] whitespace-nowrap shrink-0">
                       {experienceYears}
                     </span>
                   </div>
@@ -244,9 +252,9 @@ export function HomeClient({
       </section>
 
       {/* CORE SPECIALIZATIONS STRIP */}
-      <section className="bg-[#081221] border-t border-white/10 text-slate-200 py-4">
+      <section className="bg-[#081221] border-t border-white/10 text-slate-200 py-4 sm:py-4">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-2 text-xs font-manrope uppercase tracking-[0.16em]">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-between gap-2.5 sm:gap-x-8 sm:gap-y-2 text-[10px] sm:text-xs font-manrope uppercase tracking-[0.12em] sm:tracking-[0.16em]">
             {[
               "Financial Accounting",
               "GST & Compliance",
@@ -256,8 +264,8 @@ export function HomeClient({
               "Statutory Audit Readiness",
             ].map((item) => (
               <span key={item} className="inline-flex items-center gap-2 text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C]" />
-                <span>{item}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] shrink-0" />
+                <span className="truncate">{item}</span>
               </span>
             ))}
           </div>
@@ -265,9 +273,9 @@ export function HomeClient({
       </section>
 
       {/* 2. PROFESSIONAL INTRODUCTION & 4. VERIFIED EXPERIENCE STATISTICS */}
-      <section className="py-16 md:py-20 bg-white border-b border-[#E2E8F0]">
+      <section className="py-12 md:py-20 bg-white border-b border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-10 items-start">
             <FadeUp className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-[2px] w-6 rounded-full bg-[#B8924A]" aria-hidden="true" />
@@ -275,11 +283,11 @@ export function HomeClient({
                   Professional Introduction
                 </p>
               </div>
-              <h2 className="font-editorial text-3xl md:text-4xl font-bold text-[#0B192C] leading-tight">
+              <h2 className="font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#0B192C] leading-tight">
                 {home?.introSectionTitle ||
                   "Thirteen Years of Grounded Financial Perspective"}
               </h2>
-              <p className="text-base md:text-lg text-[#475569] leading-relaxed">
+              <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed">
                 {home?.introSectionDescription || profile?.shortIntroduction}
               </p>
             </FadeUp>
@@ -287,12 +295,12 @@ export function HomeClient({
             {home?.showExperienceStats !== false &&
               profile?.verifiedStats &&
               profile.verifiedStats.length > 0 && (
-                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-4">
                   {profile.verifiedStats.map((stat, idx) => (
                     <HoverCard
                       key={`${stat.label}-${idx}`}
                       delay={idx * 0.07}
-                      className="rounded-xl border border-[#E2E8F0] border-l-4 border-l-[#B8924A] bg-[#F8FAFC] p-5 flex items-start justify-between gap-4"
+                      className="rounded-xl border border-[#E2E8F0] border-l-4 border-l-[#B8924A] bg-[#F8FAFC] p-4 sm:p-5 flex items-start justify-between gap-4"
                     >
                       <div>
                         <p className="font-manrope text-xs uppercase tracking-[0.15em] text-[#64748B]">
@@ -317,20 +325,20 @@ export function HomeClient({
       </section>
 
       {/* 3. ABOUT ME PREVIEW */}
-      <section className="py-16 md:py-20 bg-[#F8FAFC]">
+      <section className="py-12 md:py-20 bg-[#F8FAFC]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <FadeUp className="rounded-2xl bg-white border border-[#E2E8F0] p-8 md:p-12 shadow-xs hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
+          <FadeUp className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-8 md:p-12 shadow-xs hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div className="lg:col-span-8 space-y-3.5 sm:space-y-4">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-[2px] w-6 rounded-full bg-[#B8924A]" aria-hidden="true" />
                 <p className="font-manrope text-xs font-semibold uppercase tracking-[0.22em] text-[#B8924A]">
                   About Me
                 </p>
               </div>
-              <h2 className="font-editorial text-3xl font-bold text-[#0B192C]">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B192C]">
                 {home?.aboutPreviewTitle || about?.headline || "The Person Behind the Practice"}
               </h2>
-              <p className="text-[#475569] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
                 {home?.aboutPreviewSummary ||
                   about?.professionalIntroduction ||
                   profile?.shortIntroduction}
@@ -344,7 +352,7 @@ export function HomeClient({
             <div className="lg:col-span-4 flex lg:justify-end">
               <Link
                 href="/about"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B192C] text-white text-sm font-medium hover:bg-[#102542] hover:-translate-y-0.5 transition-all shadow-xs hover:shadow-md"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B192C] text-white text-sm font-medium hover:bg-[#102542] hover:-translate-y-0.5 transition-all shadow-xs hover:shadow-md"
               >
                 <span>Read Full Story</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -355,9 +363,9 @@ export function HomeClient({
       </section>
 
       {/* 5. SKILLS AND EXPERTISE PREVIEW */}
-      <section className="py-16 md:py-20 bg-white border-y border-[#E2E8F0]">
+      <section className="py-12 md:py-20 bg-white border-y border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 md:mb-10">
             <SectionHeading
               eyebrow="Core Capabilities"
               title="Accounting, Taxation & Financial Expertise"
@@ -365,7 +373,7 @@ export function HomeClient({
             />
             <Link
               href="/expertise"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition mb-10 shrink-0"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition md:mb-10 shrink-0"
             >
               <span>View All Expertise</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -400,9 +408,9 @@ export function HomeClient({
       </section>
 
       {/* 6. CAREER JOURNEY PREVIEW */}
-      <section className="py-16 md:py-20 bg-[#F8FAFC]">
+      <section className="py-12 md:py-20 bg-[#F8FAFC]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 md:mb-0">
             <SectionHeading
               eyebrow="13+ Year Trajectory"
               title="Career Journey Milestones"
@@ -410,7 +418,7 @@ export function HomeClient({
             />
             <Link
               href="/career"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition mb-10 shrink-0"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition md:mb-10 shrink-0"
             >
               <span>Explore Interactive Timeline</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -458,38 +466,38 @@ export function HomeClient({
       </section>
 
       {/* 7. EDUCATION PREVIEW & 8. FEATURED ACHIEVEMENTS */}
-      <section className="py-16 md:py-20 bg-white border-y border-[#E2E8F0]">
-        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <section className="py-12 md:py-20 bg-white border-y border-[#E2E8F0]">
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
           <div>
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-5 sm:mb-6">
               <div>
                 <p className="font-manrope text-xs font-semibold uppercase tracking-[0.2em] text-[#B8924A]">
                   Academic Foundation
                 </p>
-                <h2 className="font-editorial text-2xl md:text-3xl font-bold text-[#0B192C] mt-1">
-                  Education & Certifications
+                <h2 className="font-editorial text-xl sm:text-2xl md:text-3xl font-bold text-[#0B192C] mt-1">
+                  Education &amp; Certifications
                 </h2>
               </div>
               <Link
                 href="/education"
-                className="text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition-colors"
+                className="text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition-colors whitespace-nowrap shrink-0"
               >
                 View All →
               </Link>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3.5 sm:space-y-4">
               {educations.slice(0, 3).map((edu, idx) => (
                 <HoverCard
                   key={edu._id}
                   delay={idx * 0.05}
-                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#C9A45C] p-5 flex gap-4 transition-colors"
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#C9A45C] p-4 sm:p-5 flex gap-3.5 sm:gap-4 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
                     <GraduationCap className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-medium text-[#9F7A34]">{edu.category}</p>
-                    <h3 className="font-editorial text-lg font-bold text-[#0B192C]">
+                    <h3 className="font-editorial text-base sm:text-lg font-bold text-[#0B192C]">
                       {edu.qualificationName}
                     </h3>
                     <p className="text-sm text-[#475569]">{edu.institutionName}</p>
@@ -505,33 +513,33 @@ export function HomeClient({
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-5 sm:mb-6">
               <div>
                 <p className="font-manrope text-xs font-semibold uppercase tracking-[0.2em] text-[#B8924A]">
-                  Recognition & Impact
+                  Recognition &amp; Impact
                 </p>
-                <h2 className="font-editorial text-2xl md:text-3xl font-bold text-[#0B192C] mt-1">
+                <h2 className="font-editorial text-xl sm:text-2xl md:text-3xl font-bold text-[#0B192C] mt-1">
                   Featured Achievements
                 </h2>
               </div>
               <Link
                 href="/achievements"
-                className="text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition-colors"
+                className="text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition-colors whitespace-nowrap shrink-0"
               >
                 View All →
               </Link>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3.5 sm:space-y-4">
               {featuredAchievements.map((ach, idx) => (
                 <HoverCard
                   key={ach._id}
                   delay={idx * 0.05}
-                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#C9A45C] p-5 flex gap-4 transition-colors"
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#C9A45C] p-4 sm:p-5 flex gap-3.5 sm:gap-4 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#F6EFE0] text-[#9F7A34] flex items-center justify-center shrink-0">
                     <Award className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2 text-xs text-[#64748B]">
                       <span className="font-semibold text-[#9F7A34]">{ach.category}</span>
                       <span>•</span>
@@ -552,35 +560,35 @@ export function HomeClient({
       </section>
 
       {/* TIMEPE ACCOUNTING SERVICES & SOFTWARE SPOTLIGHT */}
-      <section className="py-14 md:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+      <section className="py-12 md:py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <FadeUp className="rounded-3xl bg-[#0B192C] text-white p-7 sm:p-10 lg:p-12 border border-[#1B365D] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <FadeUp className="rounded-3xl bg-[#0B192C] text-white p-6 sm:p-10 lg:p-12 border border-[#1B365D] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102542] border border-[#C9A45C]/30 text-[11px] font-manrope uppercase tracking-[0.18em] text-[#C9A45C] font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102542] border border-[#C9A45C]/30 text-[10px] sm:text-[11px] font-manrope uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#C9A45C] font-semibold">
                 <span>Founded Venture</span>
                 <span className="w-1 h-1 rounded-full bg-[#C9A45C]" />
                 <span>Surat, Gujarat</span>
               </div>
-              <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-editorial text-xl sm:text-3xl font-bold text-white leading-snug">
                 TimePe Accounting Services &amp; TimePe Accounting Software
               </h2>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
                 Built from 13+ years of real-world accounting highs, lows, and SME advisory experience—delivering structured bookkeeping, GST &amp; TDS compliance, and simple cloud-ready accounting software designed for growing businesses.
               </p>
             </div>
-            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:justify-end gap-3">
               <a
                 href="https://timepeservice.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#B8924A] text-white text-sm font-semibold hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md"
               >
                 <span>Visit TimePe Software</span>
                 <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#102542] border border-[#1B365D] text-sm font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#102542] border border-[#1B365D] text-sm font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
               >
                 <span>View Case Study</span>
               </Link>
@@ -590,9 +598,9 @@ export function HomeClient({
       </section>
 
       {/* 9. FEATURED PROFESSIONAL EXPERIENCE */}
-      <section className="py-16 md:py-20 bg-[#F8FAFC]">
+      <section className="py-12 md:py-20 bg-[#F8FAFC]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 md:mb-0">
             <SectionHeading
               eyebrow="Employment History"
               title="Featured Professional Experience"
@@ -600,7 +608,7 @@ export function HomeClient({
             />
             <Link
               href="/experience"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition mb-10 shrink-0"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition md:mb-10 shrink-0"
             >
               <span>Full Experience History</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -612,14 +620,14 @@ export function HomeClient({
               <HoverCard
                 key={exp._id}
                 delay={idx * 0.05}
-                className="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C9A45C] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors"
+                className="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C9A45C] p-5 sm:p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 transition-colors"
               >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
                     <Briefcase className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3 className="font-editorial text-xl font-bold text-[#0B192C]">
+                  <div className="min-w-0">
+                    <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#0B192C]">
                       {exp.designation}
                     </h3>
                     <p className="text-sm font-medium text-[#334155]">
@@ -645,7 +653,7 @@ export function HomeClient({
 
       {/* Featured quote */}
       {home?.philosophyQuote && (
-        <section className="relative bg-[#0B192C] px-4 py-20 text-white sm:px-6 md:py-24 overflow-hidden">
+        <section className="relative bg-[#0B192C] px-4 py-14 sm:py-20 text-white sm:px-6 md:py-24 overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,164,92,0.12),transparent_60%)] pointer-events-none"
@@ -656,10 +664,10 @@ export function HomeClient({
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto mb-8 h-px w-20 bg-[#C9A45C]"
+              className="mx-auto mb-6 sm:mb-8 h-px w-20 bg-[#C9A45C]"
               aria-hidden="true"
             />
-            <blockquote className="font-editorial text-2xl sm:text-3xl md:text-4xl font-medium italic leading-relaxed text-white">
+            <blockquote className="font-editorial text-xl sm:text-3xl md:text-4xl font-medium italic leading-relaxed text-white">
               “{home.philosophyQuote}”
             </blockquote>
             <footer className="mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-[#C9A45C]">
@@ -670,9 +678,9 @@ export function HomeClient({
       )}
 
       {/* 10. LATEST BLOG ARTICLES */}
-      <section className="py-16 md:py-20 bg-white border-b border-[#E2E8F0]">
+      <section className="py-12 md:py-20 bg-white border-b border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 md:mb-0">
             <SectionHeading
               eyebrow="Editorial Insights"
               title="Latest Articles & Reflections"
@@ -680,7 +688,7 @@ export function HomeClient({
             />
             <Link
               href="/blog"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition mb-10 shrink-0"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition md:mb-10 shrink-0"
             >
               <span>Browse All Articles</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -744,16 +752,16 @@ export function HomeClient({
 
       {/* 12. TESTIMONIALS PREVIEW */}
       {featuredTestimonials.length > 0 && (
-        <section className="py-16 md:py-20 bg-[#F8FAFC]">
+        <section className="py-12 md:py-20 bg-[#F8FAFC]">
           <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 md:mb-0">
               <SectionHeading
                 eyebrow="Recommendations"
                 title="Words from Colleagues & Clients"
               />
               <Link
                 href="/testimonials"
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition mb-10 shrink-0"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#B8924A] transition md:mb-10 shrink-0"
               >
                 <span>All Testimonials</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -790,37 +798,46 @@ export function HomeClient({
       )}
 
       {/* 13. CONTACT CTA */}
-      <section className="py-16 md:py-20 bg-white border-t border-[#E2E8F0]">
+      <section className="py-12 md:py-20 bg-white border-t border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <FadeUp className="relative overflow-hidden rounded-3xl bg-[#0B192C] text-white p-8 md:p-14 text-center shadow-xl">
+          <FadeUp className="relative overflow-hidden rounded-3xl bg-[#0B192C] text-white p-6 sm:p-10 md:p-14 text-center shadow-xl">
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,164,92,0.16),transparent_55%)] pointer-events-none"
             />
             <div className="relative">
-              <p className="font-manrope text-xs uppercase tracking-[0.22em] text-[#C9A45C] font-semibold mb-3">
+              <p className="font-manrope text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#C9A45C] font-semibold mb-3">
                 Professional Enquiries
               </p>
-              <h2 className="font-editorial text-3xl md:text-4xl font-bold mb-4">
+              <h2 className="font-editorial text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
                 {home?.contactCtaTitle || "Let's Connect"}
               </h2>
-              <p className="text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-7 sm:mb-8 leading-relaxed">
                 {home?.contactCtaDescription ||
                   "Open to meaningful professional conversations, advisory discussions, and business enquiries."}
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#B8924A] text-white font-semibold text-sm hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#B8924A] text-white font-semibold text-sm hover:bg-[#9F7A34] hover:-translate-y-0.5 transition-all shadow-md"
                 >
                   <span>{home?.contactCtaButtonLabel || "Send an Enquiry"}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
+                <a
+                  href={buildWhatsAppUrl(profile?.phone)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] text-white font-semibold text-sm hover:bg-[#1EBE5D] hover:-translate-y-0.5 transition-all shadow-md"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp Chat</span>
+                </a>
                 <ResumeDownloadButton
                   label="Download Resume"
                   resume={resume}
                   variant="outline"
-                  className="!bg-transparent !text-white !border-white/25 hover:!border-[#C9A45C] !rounded-xl hover:-translate-y-0.5 transition-all"
+                  className="w-full sm:w-auto !bg-transparent !text-white !border-white/25 hover:!border-[#C9A45C] !rounded-xl hover:-translate-y-0.5 transition-all"
                 />
               </div>
             </div>

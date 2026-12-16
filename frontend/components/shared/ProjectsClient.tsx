@@ -8,7 +8,7 @@ import type { ProjectItem } from "@/types";
 
 export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Case Studies & Engagements"
@@ -22,16 +22,16 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
             description="Case studies and projects can be managed from Admin → Projects & Case Studies."
           />
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {projects.map((proj, idx) => (
               <FadeUp
                 key={proj._id}
                 delay={idx * 0.04}
-                className="rounded-2xl bg-white border border-[#E2E8F0] p-7 md:p-10 shadow-xs space-y-6"
+                className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-7 md:p-10 shadow-xs space-y-5 sm:space-y-6"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-start justify-between gap-3 sm:gap-4">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className="px-2.5 py-1 rounded-md bg-[#F6EFE0] text-[#9F7A34] text-xs font-semibold">
                         {proj.category}
                       </span>
@@ -41,11 +41,11 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
                         </span>
                       )}
                     </div>
-                    <h2 className="font-editorial text-2xl md:text-3xl font-bold text-[#0B192C]">
+                    <h2 className="font-editorial text-xl sm:text-2xl md:text-3xl font-bold text-[#0B192C]">
                       {proj.title}
                     </h2>
                   </div>
-                  <div className="w-10 h-10 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
                     <FolderKanban className="w-5 h-5" />
                   </div>
                 </div>

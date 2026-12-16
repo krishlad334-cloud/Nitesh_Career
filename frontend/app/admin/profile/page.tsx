@@ -128,8 +128,29 @@ export default function AdminProfilePage() {
                     required
                     value={form.designation}
                     onChange={(e) => setForm({ ...form, designation: e.target.value })}
+                    placeholder="e.g. Founder, TimePe Accounting Services"
                     className={INPUT_CLASS}
                   />
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    {[
+                      "Founder, TimePe Accounting Services",
+                      "Founder & Principal Advisor — TimePe",
+                      "Accounting & Finance Professional",
+                    ].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setForm({ ...form, designation: preset })}
+                        className={`text-[11px] px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+                          form.designation === preset
+                            ? "bg-[#0B192C] text-white border-[#0B192C]"
+                            : "bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:border-[#B8924A]"
+                        }`}
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 

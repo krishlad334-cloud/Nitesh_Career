@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, ExternalLink, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { CheckCircle2, ExternalLink, Loader2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import { z } from "zod";
 import { SectionHeading } from "@/components/shared/MotionPrimitives";
 import { contactService } from "@/services";
 import type { Profile } from "@/types";
+import { buildWhatsAppUrl, DEFAULT_CONTACT } from "@/utils/contact";
 
 const contactSchema = z.object({
   fullName: z.string().min(2, "Please enter your full name"),
@@ -24,9 +25,19 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function ContactClient({ profile }: { profile: Profile | null }) {
   const [submitted, setSubmitted] = useState(false);
+  const [lastLead, setLastLead] = useState<ContactFormValues | null>(null);
+
+  const contactEmail = profile?.email || DEFAULT_CONTACT.email;
+  const contactPhone =
+    profile?.phone && !/00000|placeholder/i.test(profile.phone)
+      ? profile.phone
+      : DEFAULT_CONTACT.phone;
+  const linkedInUrl = profile?.linkedInUrl || DEFAULT_CONTACT.linkedInUrl;
+
   const {
     register,
     handleSubmit,
+    getValues,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({
@@ -37,10 +48,22 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
     },
   });
 
+  const formatLeadForWhatsApp = (data: Partial<ContactFormValues>) => {
+    const parts = ["Hello Nitesh ji, I am reaching out from your website."];
+    if (data.fullName) parts.push(`Name: ${data.fullName}`);
+    if (data.email) parts.push(`Email: ${data.email}`);
+    if (data.phone) parts.push(`Phone: ${data.phone}`);
+    if (data.enquiryType) parts.push(`Enquiry: ${data.enquiryType}`);
+    if (data.subject) parts.push(`Subject: ${data.subject}`);
+    if (data.message) parts.push(`Message: ${data.message}`);
+    return buildWhatsAppUrl(contactPhone, parts.join("\n"));
+  };
+
   const onSubmit = async (values: ContactFormValues) => {
     try {
       const res = await contactService.submit(values);
       toast.success(res.data.message || "Your enquiry has been sent.");
+      setLastLead(values);
       setSubmitted(true);
       reset();
     } catch (err: unknown) {
@@ -52,7 +75,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
   };
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Get in Touch"
@@ -60,10 +83,10 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
           description="Reach out for accounting consultations, professional collaborations, advisory discussions, or general enquiries."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
           {/* Contact Info Panel */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl bg-[#0B192C] text-white p-8 space-y-6 shadow-xl">
+            <div className="rounded-2xl bg-[#0B192C] text-white p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-xl">
               <div>
                 <p className="text-xs font-manrope uppercase tracking-[0.2em] text-[#C9A45C] font-semibold">
                   Direct Contact
@@ -72,41 +95,37 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   {profile?.fullName || "Nitesh Malviya"}
                 </h2>
                 <p className="text-sm text-slate-300 mt-1">
-                  {profile?.designation || "Accounting & Finance Professional"}
+                  {profile?.designation || "Founder, TimePe Accounting Services"}
                 </p>
               </div>
 
               <div className="space-y-4 text-sm">
-                {profile?.email && (
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="flex items-start gap-3 text-slate-200 hover:text-[#C9A45C] transition"
-                  >
-                    <Mail className="w-5 h-5 text-[#C9A45C] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs text-slate-400">Professional Email</p>
-                      <p className="font-medium">{profile.email}</p>
-                    </div>
-                  </a>
-                )}
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="flex items-start gap-3 text-slate-200 hover:text-[#C9A45C] transition"
+                >
+                  <Mail className="w-5 h-5 text-[#C9A45C] shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <p className="text-xs text-slate-400">Professional Email</p>
+                    <p className="font-medium break-all">{contactEmail}</p>
+                  </div>
+                </a>
 
-                {profile?.phone && (
-                  <a
-                    href={`tel:${profile.phone}`}
-                    className="flex items-start gap-3 text-slate-200 hover:text-[#C9A45C] transition"
-                  >
-                    <Phone className="w-5 h-5 text-[#C9A45C] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-xs text-slate-400">Phone</p>
-                      <p className="font-medium">{profile.phone}</p>
-                    </div>
-                  </a>
-                )}
+                <a
+                  href={`tel:${contactPhone.replace(/\s+/g, "")}`}
+                  className="flex items-start gap-3 text-slate-200 hover:text-[#C9A45C] transition"
+                >
+                  <Phone className="w-5 h-5 text-[#C9A45C] shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <p className="text-xs text-slate-400">Phone / WhatsApp</p>
+                    <p className="font-medium">{contactPhone}</p>
+                  </div>
+                </a>
 
                 {(profile?.officeAddress || profile?.location) && (
                   <div className="flex items-start gap-3 text-slate-200">
                     <MapPin className="w-5 h-5 text-[#C9A45C] shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs text-slate-400">Office / Location</p>
                       <p className="font-medium">
                         {profile.officeAddress || profile.location}
@@ -116,53 +135,60 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[#1B365D] flex flex-wrap gap-3">
-                {profile?.email && (
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B8924A] text-white text-xs font-semibold hover:bg-[#9F7A34] transition"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>Email Directly</span>
-                  </a>
-                )}
-                {profile?.phone && !/00000|placeholder/i.test(profile.phone) && (
-                  <a
-                    href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>WhatsApp</span>
-                  </a>
-                )}
-                {profile?.linkedInUrl && (
-                  <a
-                    href={profile.linkedInUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102542] border border-[#1B365D] text-white text-xs font-semibold hover:border-[#C9A45C] transition"
-                  >
-                    <span>LinkedIn Profile</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
+              <div className="pt-4 border-t border-[#1B365D] flex flex-wrap gap-2.5 sm:gap-3">
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B8924A] text-white text-xs font-semibold hover:bg-[#9F7A34] transition"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Email Directly</span>
+                </a>
+                <a
+                  href={buildWhatsAppUrl(contactPhone)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-semibold hover:bg-[#1EBE5D] transition"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102542] border border-[#1B365D] text-white text-xs font-semibold hover:border-[#C9A45C] transition"
+                >
+                  <span>LinkedIn Profile</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-7 md:p-10 shadow-xs">
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-7 md:p-10 shadow-xs">
             {submitted && (
-              <div className="mb-6 rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3 text-emerald-900">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-sm">Enquiry Received</p>
-                  <p className="text-xs text-emerald-700 mt-0.5">
-                    Thank you for writing in. Your message has been stored and will be reviewed shortly.
-                  </p>
+              <div className="mb-6 rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-emerald-900">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-sm">Enquiry Received</p>
+                    <p className="text-xs text-emerald-700 mt-0.5">
+                      Thank you for writing in. Your enquiry has been recorded for review at {contactEmail}.
+                    </p>
+                  </div>
                 </div>
+                {lastLead && (
+                  <a
+                    href={formatLeadForWhatsApp(lastLead)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-semibold shrink-0 transition"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Also Send on WhatsApp</span>
+                  </a>
+                )}
               </div>
             )}
 
@@ -182,7 +208,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     type="text"
                     {...register("fullName")}
                     placeholder="Your full name"
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
                   />
                   {errors.fullName && (
                     <p className="text-xs text-red-600 mt-1">{errors.fullName.message}</p>
@@ -197,7 +223,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     type="email"
                     {...register("email")}
                     placeholder="name@company.com"
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
                   />
                   {errors.email && (
                     <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>
@@ -214,7 +240,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     type="tel"
                     {...register("phone")}
                     placeholder="+91 ..."
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
                   />
                 </div>
 
@@ -224,7 +250,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   </label>
                   <select
                     {...register("enquiryType")}
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
                   >
                     <option value="Accounting & Finance Advisory">Accounting & Finance Advisory</option>
                     <option value="Taxation & GST Consultation">Taxation & GST Consultation</option>
@@ -243,7 +269,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   type="text"
                   {...register("subject")}
                   placeholder="Brief subject of your enquiry"
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
                 />
                 {errors.subject && (
                   <p className="text-xs text-red-600 mt-1">{errors.subject.message}</p>
@@ -258,25 +284,39 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   rows={5}
                   {...register("message")}
                   placeholder="Share context or details about your enquiry..."
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
                 />
                 {errors.message && (
                   <p className="text-xs text-red-600 mt-1">{errors.message.message}</p>
                 )}
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] transition disabled:opacity-60 cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Send className="w-4 h-4" />
-                )}
-                <span>{isSubmitting ? "Sending..." : "Submit Enquiry"}</span>
-              </button>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] transition disabled:opacity-60 cursor-pointer"
+                >
+                  {isSubmitting ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Send className="w-4 h-4" />
+                  )}
+                  <span>{isSubmitting ? "Sending..." : "Submit Enquiry"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = formatLeadForWhatsApp(getValues());
+                    window.open(url, "_blank", "noopener,noreferrer");
+                  }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#25D366] text-white text-sm font-semibold hover:bg-[#1EBE5D] transition cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Send on WhatsApp</span>
+                </button>
+              </div>
             </form>
           </div>
         </div>

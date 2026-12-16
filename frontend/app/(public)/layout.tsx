@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import {
   FloatingBackToTop,
+  FloatingWhatsAppButton,
   PublicMain,
   ScrollProgressBar,
 } from "@/components/shared/MotionPrimitives";
@@ -28,6 +29,7 @@ export default async function PublicLayout({
       <PublicMain>{children}</PublicMain>
       <Footer profile={profile} settings={settings} />
       <FloatingBackToTop />
+      <FloatingWhatsAppButton phone={profile?.phone} fullName={profile?.fullName} />
     </div>
   );
 }

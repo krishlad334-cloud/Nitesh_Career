@@ -54,7 +54,7 @@ export function BlogListClient({
   const showSidebar = popularWithViews.length > 0;
 
   return (
-    <div className="py-10 md:py-14">
+    <div className="py-8 sm:py-10 md:py-14">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Publications & Insights"
@@ -66,10 +66,10 @@ export function BlogListClient({
         {featuredBlog && !currentSearch && currentCategory === "all" && meta.page === 1 && (
           <Link
             href={`/blog/${featuredBlog.slug}`}
-            className="group block rounded-3xl bg-[#0B192C] text-white overflow-hidden mb-10 shadow-xl"
+            className="group block rounded-3xl bg-[#0B192C] text-white overflow-hidden mb-8 sm:mb-10 shadow-xl"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-7 p-8 md:p-12 flex flex-col justify-center">
+              <div className="lg:col-span-7 p-5 sm:p-8 md:p-12 flex flex-col justify-center">
                 <div className="flex flex-wrap items-center gap-2.5 text-xs font-manrope uppercase tracking-[0.18em] text-[#C9A45C] mb-3">
                   <span>Featured Article</span>
                   <span>•</span>
@@ -121,7 +121,7 @@ export function BlogListClient({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search articles by title or topic..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:bg-white focus:border-[#B8924A]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:bg-white focus:border-[#B8924A]"
               />
             </div>
             <button
@@ -244,23 +244,23 @@ export function BlogListClient({
 
             {/* Pagination */}
             {meta.totalPages > 1 && (
-              <div className="mt-10 flex items-center justify-center gap-2">
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
                   disabled={meta.page <= 1}
                   onClick={() => pushParams({ page: String(meta.page - 1) })}
-                  className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
+                  className="px-3 sm:px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs sm:text-sm font-medium disabled:opacity-40 cursor-pointer"
                 >
                   Previous
                 </button>
-                <span className="text-sm text-[#64748B] px-3">
+                <span className="text-xs sm:text-sm text-[#64748B] px-2 sm:px-3">
                   Page {meta.page} of {meta.totalPages}
                 </span>
                 <button
                   type="button"
                   disabled={meta.page >= meta.totalPages}
                   onClick={() => pushParams({ page: String(meta.page + 1) })}
-                  className="px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
+                  className="px-3 sm:px-4 py-2 rounded-xl border border-[#E2E8F0] bg-white text-xs sm:text-sm font-medium disabled:opacity-40 cursor-pointer"
                 >
                   Next
                 </button>

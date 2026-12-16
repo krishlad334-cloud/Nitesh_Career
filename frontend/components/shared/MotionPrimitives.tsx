@@ -7,9 +7,10 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
+import { buildWhatsAppUrl } from "@/utils/contact";
 
 export function PublicMain({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -60,12 +61,43 @@ export function FloatingBackToTop() {
           transition={{ duration: 0.2 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-[#0B192C] text-[#C9A45C] border border-[#C9A45C]/40 shadow-lg flex items-center justify-center hover:bg-[#102542] hover:border-[#C9A45C] transition-colors cursor-pointer"
+          className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0B192C] text-[#C9A45C] border border-[#C9A45C]/40 shadow-lg flex items-center justify-center hover:bg-[#102542] hover:border-[#C9A45C] transition-colors cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </motion.button>
       )}
     </AnimatePresence>
+  );
+}
+
+export function FloatingWhatsAppButton({
+  phone,
+  fullName,
+}: {
+  phone?: string | null;
+  fullName?: string | null;
+}) {
+  const message = `Hello ${fullName ? fullName.split(" ")[0] : "Nitesh"} ji, I visited your website and would like to connect regarding an enquiry.`;
+  const href = buildWhatsAppUrl(phone, message);
+
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+      initial={{ opacity: 0, scale: 0.9, y: 12 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.3, delay: 0.25 }}
+      whileHover={{ y: -3, scale: 1.03 }}
+      whileTap={{ scale: 0.96 }}
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 h-12 w-12 sm:w-auto sm:h-12 sm:px-4 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-[0_10px_26px_rgba(37,211,102,0.38)] flex items-center justify-center gap-2 transition-colors"
+    >
+      <MessageCircle className="w-5 h-5 fill-white/15 shrink-0" />
+      <span className="hidden sm:inline text-xs font-semibold tracking-wide whitespace-nowrap">
+        WhatsApp
+      </span>
+    </motion.a>
   );
 }
 
@@ -132,23 +164,23 @@ export function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className={`max-w-3xl ${alignment} mb-10 md:mb-12`}
+      className={`max-w-3xl ${alignment} mb-6 md:mb-12`}
     >
       <div
-        className={`inline-flex items-center gap-2.5 mb-3 ${
+        className={`inline-flex items-center gap-2.5 mb-2.5 sm:mb-3 ${
           align === "center" ? "justify-center" : ""
         }`}
       >
         <span className="h-[2px] w-6 rounded-full bg-[#B8924A]" aria-hidden="true" />
-        <p className="font-manrope text-xs font-semibold uppercase tracking-[0.22em] text-[#B8924A]">
+        <p className="font-manrope text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#B8924A]">
           {eyebrow}
         </p>
       </div>
-      <h2 className="font-editorial text-3xl md:text-4xl font-bold text-[#0B192C] tracking-tight leading-tight">
+      <h2 className="font-editorial text-2xl sm:text-3xl md:text-4xl font-bold text-[#0B192C] tracking-tight leading-tight">
         {title}
       </h2>
       {description && (
-        <p className="mt-3 text-base md:text-lg text-[#64748B] leading-relaxed">
+        <p className="mt-2.5 sm:mt-3 text-sm sm:text-base md:text-lg text-[#64748B] leading-relaxed">
           {description}
         </p>
       )}

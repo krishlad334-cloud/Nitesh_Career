@@ -23,7 +23,7 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
   );
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Milestones & Recognition"
@@ -32,7 +32,7 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
         />
 
         {items.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-10">
+          <div className="flex flex-wrap gap-2 mb-7 sm:mb-10">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -71,8 +71,8 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
                       className="w-full h-48 object-cover border-b border-[#E2E8F0]"
                     />
                   )}
-                  <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                       <span className="px-2.5 py-1 rounded-md bg-[#F6EFE0] text-[#9F7A34] text-xs font-semibold">
                         {ach.category}
                       </span>
@@ -83,7 +83,7 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
 
                     <div className="flex items-start gap-2.5 mb-2">
                       <Award className="w-5 h-5 text-[#B8924A] shrink-0 mt-1" />
-                      <h3 className="font-editorial text-xl font-bold text-[#0B192C]">
+                      <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#0B192C] min-w-0">
                         {ach.title}
                       </h3>
                     </div>

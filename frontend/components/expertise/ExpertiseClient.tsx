@@ -30,7 +30,7 @@ export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
   }, [skills, activeCategory]);
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Capabilities & Tools"
@@ -39,7 +39,7 @@ export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
         />
 
         {skills.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-10">
+          <div className="flex flex-wrap gap-2 mb-7 sm:mb-10">
             {categories.map((cat) => {
               const active = activeCategory === cat;
               return (
@@ -77,23 +77,23 @@ export function ExpertiseClient({ skills }: { skills: SkillItem[] }) {
             {grouped.map(([categoryName, categorySkills]) => (
               <div key={categoryName}>
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-8 h-8 rounded-lg bg-[#0B192C] text-[#C9A45C] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
                     <Layers className="w-4 h-4" />
                   </div>
-                  <h2 className="font-editorial text-2xl font-bold text-[#0B192C]">
+                  <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B192C]">
                     {categoryName}
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                   {categorySkills.map((skill, idx) => (
                     <HoverCard
                       key={skill._id}
                       delay={idx * 0.04}
-                      className="rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-xs hover:border-[#C9A45C] transition-colors"
+                      className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 shadow-xs hover:border-[#C9A45C] transition-colors"
                     >
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="font-editorial text-xl font-bold text-[#0B192C]">
+                        <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#0B192C] min-w-0">
                           {skill.name}
                         </h3>
                         <CheckCircle2 className="w-4 h-4 text-[#B8924A] shrink-0 mt-1" />

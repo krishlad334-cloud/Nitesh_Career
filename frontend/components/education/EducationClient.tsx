@@ -28,7 +28,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
   );
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 sm:py-12 md:py-16">
       <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
         <SectionHeading
           eyebrow="Academic & Professional Credentials"
@@ -37,7 +37,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
         />
 
         {items.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-10">
+          <div className="flex flex-wrap gap-2 mb-7 sm:mb-10">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -61,18 +61,18 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
             description="Verified degrees and certifications can be added from Admin → Education Management."
           />
         ) : (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {filtered.map((edu, idx) => (
               <FadeUp
                 key={edu._id}
                 delay={idx * 0.04}
-                className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#C9A45C] transition-all duration-300"
+                className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 md:p-8 flex flex-col md:flex-row md:items-start justify-between gap-5 sm:gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#C9A45C] transition-all duration-300"
               >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
-                    <GraduationCap className="w-6 h-6" />
+                <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2.5 py-0.5 rounded-md bg-[#F6EFE0] text-[#9F7A34] text-xs font-semibold">
                         {edu.category}
@@ -83,7 +83,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-editorial text-2xl font-bold text-[#0B192C]">
+                    <h3 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B192C]">
                       {edu.qualificationName}
                     </h3>
                     <p className="text-sm font-semibold text-[#334155]">
@@ -183,14 +183,14 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
             className="max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
-              <h3 className="font-editorial text-lg font-bold text-[#0B192C]">
+            <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-3">
+              <h3 className="font-editorial text-base sm:text-lg font-bold text-[#0B192C] min-w-0 truncate">
                 {previewItem.qualificationName}
               </h3>
               <button
                 type="button"
                 onClick={() => setPreviewItem(null)}
-                className="p-1.5 rounded-lg hover:bg-[#F8FAFC]"
+                className="p-2 rounded-lg hover:bg-[#F8FAFC] shrink-0 cursor-pointer"
                 aria-label="Close certificate preview"
               >
                 <X className="w-5 h-5" />
