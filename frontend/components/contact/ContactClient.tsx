@@ -24,9 +24,29 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-export function ContactClient({ profile }: { profile: Profile | null }) {
+const ENQUIRY_TYPES = [
+  "Accounting & Finance Advisory",
+  "Taxation & GST Consultation",
+  "TimePe Software Demo & Setup",
+  "Professional Collaboration",
+  "Business Enquiry",
+  "General Enquiry",
+] as const;
+
+export function ContactClient({
+  profile,
+  initialEnquiryType,
+}: {
+  profile: Profile | null;
+  initialEnquiryType?: string;
+}) {
   const [submitted, setSubmitted] = useState(false);
   const [lastLead, setLastLead] = useState<ContactFormValues | null>(null);
+
+  const matchedType =
+    ENQUIRY_TYPES.find(
+      (opt) => opt.toLowerCase() === (initialEnquiryType || "").trim().toLowerCase()
+    ) || "Accounting & Finance Advisory";
 
   const contactEmail = profile?.email || DEFAULT_CONTACT.email;
   const contactPhone =
@@ -44,7 +64,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
-      enquiryType: "Accounting & Finance Advisory",
+      enquiryType: matchedType,
       website: "",
     },
   });
@@ -253,11 +273,11 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     {...register("enquiryType")}
                     className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm focus:outline-none focus:border-[#B8924A]"
                   >
-                    <option value="Accounting & Finance Advisory">Accounting & Finance Advisory</option>
-                    <option value="Taxation & GST Consultation">Taxation & GST Consultation</option>
-                    <option value="Professional Collaboration">Professional Collaboration</option>
-                    <option value="Business Enquiry">Business Enquiry</option>
-                    <option value="General Enquiry">General Enquiry</option>
+                    {ENQUIRY_TYPES.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>

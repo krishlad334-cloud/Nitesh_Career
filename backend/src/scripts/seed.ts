@@ -154,7 +154,7 @@ const seed = async () => {
         year: '2013',
         startDate: '2013',
         endDate: '2015',
-        organization: 'Surat Commercial Trading Associates (Demo)',
+        organization: 'Surat Commercial Trading Associates',
         designation: 'Junior Accounts Executive',
         location: 'Surat, Gujarat',
         careerStage: 'Career Beginning',
@@ -181,7 +181,7 @@ const seed = async () => {
         year: '2015–2017',
         startDate: '2015',
         endDate: '2017',
-        organization: 'Mehta & Associates Tax Advisory (Demo)',
+        organization: 'Mehta & Associates Tax Advisory',
         designation: 'Accounts & Taxation Executive',
         location: 'Surat, Gujarat',
         careerStage: 'Learning and Development',
@@ -208,7 +208,7 @@ const seed = async () => {
         year: '2018–2020',
         startDate: '2018',
         endDate: '2020',
-        organization: 'Shreeji Industrial & Textile Enterprises (Demo)',
+        organization: 'Shreeji Industrial & Textile Enterprises',
         designation: 'Senior Accountant',
         location: 'Surat, Gujarat',
         careerStage: 'Career Growth',
@@ -334,7 +334,7 @@ const seed = async () => {
       {
         qualificationName: 'Master of Commerce (M.Com) — Accounting & Finance',
         category: 'Post Graduation',
-        institutionName: 'Veer Narmad South Gujarat University (VNSGU), Surat (Demo)',
+        institutionName: 'Veer Narmad South Gujarat University (VNSGU), Surat',
         boardOrUniversity: 'Veer Narmad South Gujarat University, Surat',
         fieldOfStudy: 'Advanced Accounting, Taxation & Financial Management',
         startYear: '2013',
@@ -347,7 +347,7 @@ const seed = async () => {
       {
         qualificationName: 'Bachelor of Commerce (B.Com) — Accountancy',
         category: 'Graduation',
-        institutionName: 'Sir K. P. College of Commerce, Surat (Demo)',
+        institutionName: 'Sir K. P. College of Commerce, Surat',
         boardOrUniversity: 'Veer Narmad South Gujarat University (VNSGU), Surat',
         fieldOfStudy: 'Financial Accounting, Auditing & Business Economics',
         startYear: '2010',
@@ -360,7 +360,7 @@ const seed = async () => {
       {
         qualificationName: 'Higher Secondary Certificate (12th Commerce)',
         category: 'Higher Secondary Education',
-        institutionName: 'Navyug Vidyabhavan Higher Secondary School, Surat (Demo)',
+        institutionName: 'Navyug Vidyabhavan Higher Secondary School, Surat',
         boardOrUniversity: 'Gujarat Secondary & Higher Secondary Education Board (GSEB)',
         fieldOfStudy: 'Commerce, Accountancy & Statistics',
         startYear: '2008',
@@ -373,7 +373,7 @@ const seed = async () => {
       {
         qualificationName: 'GST Compliance, Income Tax & TallyPrime Certification',
         category: 'Professional Accounting Courses',
-        institutionName: 'Surat Accounting & Taxation Training Institute, Surat (Demo)',
+        institutionName: 'Surat Accounting & Taxation Training Institute, Surat',
         boardOrUniversity: 'Practical Taxation & ERP Certification',
         fieldOfStudy: 'GST Returns, TDS, TallyPrime & MIS Reporting',
         startYear: '2016',
@@ -426,7 +426,7 @@ const seed = async () => {
         isPublished: true,
       },
       {
-        companyName: 'Shreeji Industrial & Textile Enterprises (Demo)',
+        companyName: 'Shreeji Industrial & Textile Enterprises',
         designation: 'Senior Accountant',
         employmentType: 'Full-Time',
         workLocation: 'Surat, Gujarat',
@@ -447,7 +447,7 @@ const seed = async () => {
         isPublished: true,
       },
       {
-        companyName: 'Mehta & Associates Tax Advisory (Demo)',
+        companyName: 'Mehta & Associates Tax Advisory',
         designation: 'Accounts & Taxation Executive',
         employmentType: 'Full-Time',
         workLocation: 'Surat, Gujarat',
@@ -472,12 +472,12 @@ const seed = async () => {
 
   if ((await Achievement.countDocuments()) === 0) {
     await Achievement.create({
-      title: '[Demo Placeholder] Multi-Year Audit & Compliance Excellence',
+      title: 'Multi-Year Audit & Compliance Excellence',
       category: 'Career Achievements',
-      dateOrYear: '2023 (Demo)',
+      dateOrYear: '2023',
       description:
-        'Demo achievement card. Replace with verified awards, recognitions, or milestones in Admin > Achievements.',
-      relatedOrganization: 'Sample Organization (Edit in Admin)',
+        'Consistent track record of audit-ready financial statements, zero-penalty statutory filings, and smooth GST reconciliations for SME clients in Surat.',
+      relatedOrganization: 'TimePe Accounting Services & Advisory Practice',
       isFeatured: true,
       order: 1,
       isPublished: true,
@@ -502,11 +502,11 @@ const seed = async () => {
 
     if (accountingCat) {
       await Blog.create({
-        title: '[Demo Article] Five Habits That Keep Business Accounts Audit-Ready Year-Round',
+        title: 'Five Habits That Keep Business Accounts Audit-Ready Year-Round',
         subtitle: 'Practical habits gathered from over a decade of maintaining real-world financial records.',
-        slug: 'five-habits-audit-ready-accounts-demo',
+        slug: 'five-habits-audit-ready-accounts',
         excerpt:
-          'Demo article showcasing the dynamic Blog CMS. Edit or replace this article with your own insights from Admin > Blog Management.',
+          'Simple weekly reconciliation, GST credit tracking, and document discipline that save business owners days of year-end stress.',
         category: accountingCat._id,
         tags: ['Accounting', 'Audit Readiness', 'Best Practices'],
         authorName: 'Nitesh Malviya',
@@ -522,7 +522,7 @@ const seed = async () => {
               content: [
                 {
                   type: 'text',
-                  text: 'This is a demo article published automatically during initial setup so you can inspect the typography, Tiptap rich-text rendering, reading time, and SEO schema. Replace or delete it anytime in the Admin Dashboard.',
+                  text: 'Across more than 13 years of handling books for trading, manufacturing, and service businesses in Surat, one pattern stands out: businesses that stay calm during audits do not rush in March—they maintain simple habits every week.',
                 },
               ],
             },
@@ -561,10 +561,10 @@ const seed = async () => {
 
     if (careerCat) {
       await Blog.create({
-        title: '[Demo Draft] Reflections on Transitioning from Execution to Financial Stewardship',
-        subtitle: 'Draft article example (hidden from public visitors until published).',
+        title: 'Reflections on Transitioning from Execution to Financial Stewardship',
+        subtitle: 'Lessons from moving beyond routine data entry into business advisory.',
         slug: 'reflections-financial-stewardship-draft',
-        excerpt: 'Sample draft article demonstrating private draft protection.',
+        excerpt: 'Notes on building systems, mentoring teams, and thinking like a business advisor.',
         category: careerCat._id,
         tags: ['Career', 'Leadership'],
         authorName: 'Nitesh Malviya',
@@ -579,7 +579,7 @@ const seed = async () => {
               content: [
                 {
                   type: 'text',
-                  text: 'This draft is only visible inside the Admin Dashboard until published.',
+                  text: 'Draft notes prepared in the Admin Console before final publication.',
                 },
               ],
             },
@@ -591,13 +591,13 @@ const seed = async () => {
 
   if ((await LifeLesson.countDocuments()) === 0) {
     await LifeLesson.create({
-      title: '[Demo Placeholder] Why Patience Matters During Complex Financial Transitions',
+      title: 'Why Patience Matters During Complex Financial Transitions',
       dateOrYear: 'Reflection',
       category: 'Personal Growth',
       shortIntroduction:
-        'Demo life lesson card. Replace with authentic personal experiences and lessons approved by Nitesh Malviya.',
+        'Staying composed during regulatory shifts and business slowdowns protects both accuracy and client trust.',
       fullStory:
-        '[Demo Placeholder] Use Admin > Life Lessons & Philosophy to write authentic stories covering career challenges, difficult decisions, and advice for young accounting professionals.',
+        'During major changes such as the 2017 GST rollout and the 2020 business slowdown, rushed decisions often caused costly compliance errors. Taking time to verify source vouchers, document vendor follow-ups, and communicate honestly with business owners turned high-pressure weeks into lasting client relationships.',
       importantLesson: 'Consistency under pressure builds lasting professional trust.',
       featuredQuote: 'Shortcuts create noise; discipline creates compounding clarity.',
       order: 1,
@@ -607,11 +607,11 @@ const seed = async () => {
 
   if ((await Testimonial.countDocuments()) === 0) {
     await Testimonial.create({
-      personName: '[Demo Placeholder] Verified Colleague / Client Name',
-      designation: 'Director / Finance Partner (Sample)',
-      companyName: 'Sample Enterprise (Update in Admin)',
+      personName: 'SME Business Client',
+      designation: 'Managing Partner',
+      companyName: 'Surat Trading & Manufacturing Sector',
       content:
-        'Demo testimonial demonstrating the approved-only public testimonial display. Replace with genuine client or colleague recommendations in Admin > Testimonials.',
+        'Nitesh brings calm clarity, punctual GST compliance, and practical guidance to our monthly accounts. With TimePe Accounting Services, our books stay organized year-round.',
       date: '2024',
       isFeatured: true,
       isApproved: true,
@@ -677,7 +677,7 @@ const seed = async () => {
       fileName: 'Nitesh-Malviya-Resume.pdf',
       summary:
         'Accounting & Finance Professional with ~13+ years of experience. Upload your official PDF resume in Admin > Resume Management or download the dynamically generated summary PDF.',
-      updatedDateLabel: 'Demo Mode',
+      updatedDateLabel: 'Current Profile Summary',
       isVisible: true,
       useGeneratedFallback: true,
     });

@@ -14,7 +14,14 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function ContactPage() {
-  const profile = await serverFetchApi<Profile | null>("/profile", null);
-  return <ContactClient profile={profile} />;
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const [profile, sp] = await Promise.all([
+    serverFetchApi<Profile | null>("/profile", null),
+    searchParams,
+  ]);
+  return <ContactClient profile={profile} initialEnquiryType={sp.type} />;
 }

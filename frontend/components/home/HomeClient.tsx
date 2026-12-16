@@ -592,6 +592,55 @@ export function HomeClient({
               </Link>
             </div>
           </FadeUp>
+
+          {/* Services Offered Under TimePe Accounting Services */}
+          <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {[
+              {
+                title: "Bookkeeping & Monthly Close",
+                tag: "Financial Accounting",
+                enquiryType: "Accounting & Finance Advisory",
+                desc: "Structured ledgers, bank & vendor reconciliations, Profit & Loss statements, and audit-ready financial reporting.",
+              },
+              {
+                title: "GST, TDS & Tax Compliance",
+                tag: "Tax Advisory",
+                enquiryType: "Taxation & GST Consultation",
+                desc: "Accurate GSTR-1 & GSTR-3B filings, ITC reconciliation, quarterly TDS returns, and proactive compliance guidance.",
+              },
+              {
+                title: "TimePe Software Setup",
+                tag: "Cloud Accounting",
+                enquiryType: "TimePe Software Demo & Setup",
+                desc: "Hands-on onboarding and workflow setup on TimePe Accounting Software (timepeservice.com) tailored for growing SMEs.",
+              },
+            ].map((service, idx) => (
+              <HoverCard
+                key={service.title}
+                delay={idx * 0.05}
+                className="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C9A45C] p-5 sm:p-6 flex flex-col justify-between transition-colors shadow-xs"
+              >
+                <div>
+                  <span className="inline-block text-[11px] font-manrope font-semibold uppercase tracking-[0.16em] text-[#9F7A34] mb-2">
+                    {service.tag}
+                  </span>
+                  <h3 className="font-editorial text-lg sm:text-xl font-bold text-[#0B192C] mb-2">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    {service.desc}
+                  </p>
+                </div>
+                <Link
+                  href={`/contact?type=${encodeURIComponent(service.enquiryType)}`}
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B192C] hover:text-[#9F7A34] transition-colors"
+                >
+                  <span>Enquire About This</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </HoverCard>
+            ))}
+          </div>
         </div>
       </section>
 

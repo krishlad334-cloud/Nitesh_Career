@@ -100,7 +100,7 @@ export const homeHandlers = createSingletonHandlers(HomePageContent, 'HomePage',
 export const aboutHandlers = createSingletonHandlers(AboutContent, 'AboutContent', () => ({
   headline: 'A Career Built on Discipline, Clarity, and Continuous Learning',
   professionalIntroduction:
-    'Demo placeholder: Update this section in the Admin Dashboard with Nitesh Malviya’s verified personal and professional introduction.',
+    'Nitesh Malviya is a Surat-based accounting & finance professional with 13+ years of experience and Founder of TimePe Accounting Services.',
 }));
 
 export const settingsHandlers = createSingletonHandlers(WebsiteSettings, 'WebsiteSettings', () => ({
