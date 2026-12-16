@@ -50,7 +50,7 @@ function ToolbarBtn({
       className={`p-2 rounded-lg text-xs transition cursor-pointer ${
         active
           ? "bg-[#0B192C] text-white"
-          : "text-[#334155] hover:bg-[#FAF9F6]"
+          : "text-[#334155] hover:bg-[#F8FAFC]"
       }`}
     >
       {children}
@@ -104,7 +104,7 @@ export function TiptapEditor({
 
   if (!editor) {
     return (
-      <div className="p-6 border border-[#E7E4DC] rounded-xl bg-[#FAF9F6] text-sm text-[#64748B]">
+      <div className="p-6 border border-[#E2E8F0] rounded-xl bg-[#F8FAFC] text-sm text-[#64748B]">
         Initializing Rich Text Editor...
       </div>
     );
@@ -149,8 +149,8 @@ export function TiptapEditor({
   };
 
   return (
-    <div className="rounded-xl border border-[#E7E4DC] bg-white overflow-hidden">
-      <div className="flex flex-wrap items-center gap-1 p-2 border-b border-[#E7E4DC] bg-[#FAF9F6]">
+    <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
+      <div className="flex flex-wrap items-center gap-1 p-2 border-b border-[#E2E8F0] bg-[#F8FAFC]">
         <ToolbarBtn
           active={editor.isActive("heading", { level: 1 })}
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
@@ -173,7 +173,7 @@ export function TiptapEditor({
           <Heading3 className="w-4 h-4" />
         </ToolbarBtn>
 
-        <span className="w-px h-5 bg-[#E7E4DC] mx-1" />
+        <span className="w-px h-5 bg-[#E2E8F0] mx-1" />
 
         <ToolbarBtn
           active={editor.isActive("bold")}
@@ -197,7 +197,7 @@ export function TiptapEditor({
           <UnderlineIcon className="w-4 h-4" />
         </ToolbarBtn>
 
-        <span className="w-px h-5 bg-[#E7E4DC] mx-1" />
+        <span className="w-px h-5 bg-[#E2E8F0] mx-1" />
 
         <ToolbarBtn
           active={editor.isActive("bulletList")}
@@ -221,7 +221,7 @@ export function TiptapEditor({
           <Quote className="w-4 h-4" />
         </ToolbarBtn>
 
-        <span className="w-px h-5 bg-[#E7E4DC] mx-1" />
+        <span className="w-px h-5 bg-[#E2E8F0] mx-1" />
 
         <ToolbarBtn
           active={editor.isActive({ textAlign: "left" })}
@@ -252,7 +252,7 @@ export function TiptapEditor({
           <AlignJustify className="w-4 h-4" />
         </ToolbarBtn>
 
-        <span className="w-px h-5 bg-[#E7E4DC] mx-1" />
+        <span className="w-px h-5 bg-[#E2E8F0] mx-1" />
 
         <ToolbarBtn
           active={editor.isActive("link")}
@@ -275,7 +275,7 @@ export function TiptapEditor({
           className="hidden"
         />
 
-        <span className="w-px h-5 bg-[#E7E4DC] mx-1" />
+        <span className="w-px h-5 bg-[#E2E8F0] mx-1" />
 
         <ToolbarBtn
           onClick={() => editor.chain().focus().undo().run()}

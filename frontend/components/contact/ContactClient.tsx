@@ -120,10 +120,21 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                 {profile?.email && (
                   <a
                     href={`mailto:${profile.email}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#B8924A] text-white text-xs font-semibold hover:bg-[#9F7A34] transition"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B8924A] text-white text-xs font-semibold hover:bg-[#9F7A34] transition"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>Email Directly</span>
+                  </a>
+                )}
+                {profile?.phone && !/00000|placeholder/i.test(profile.phone) && (
+                  <a
+                    href={`https://wa.me/${profile.phone.replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
                   </a>
                 )}
                 {profile?.linkedInUrl && (
@@ -131,7 +142,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     href={profile.linkedInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#102542] border border-[#1B365D] text-white text-xs font-semibold hover:border-[#C9A45C] transition"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#102542] border border-[#1B365D] text-white text-xs font-semibold hover:border-[#C9A45C] transition"
                   >
                     <span>LinkedIn Profile</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -142,7 +153,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E7E4DC] p-7 md:p-10 shadow-xs">
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-7 md:p-10 shadow-xs">
             {submitted && (
               <div className="mb-6 rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3 text-emerald-900">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -171,7 +182,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     type="text"
                     {...register("fullName")}
                     placeholder="Your full name"
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
                   />
                   {errors.fullName && (
                     <p className="text-xs text-red-600 mt-1">{errors.fullName.message}</p>
@@ -186,7 +197,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     type="email"
                     {...register("email")}
                     placeholder="name@company.com"
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
                   />
                   {errors.email && (
                     <p className="text-xs text-red-600 mt-1">{errors.email.message}</p>
@@ -203,7 +214,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                     type="tel"
                     {...register("phone")}
                     placeholder="+91 ..."
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
                   />
                 </div>
 
@@ -213,7 +224,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   </label>
                   <select
                     {...register("enquiryType")}
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
                   >
                     <option value="Accounting & Finance Advisory">Accounting & Finance Advisory</option>
                     <option value="Taxation & GST Consultation">Taxation & GST Consultation</option>
@@ -232,7 +243,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   type="text"
                   {...register("subject")}
                   placeholder="Brief subject of your enquiry"
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
                 />
                 {errors.subject && (
                   <p className="text-xs text-red-600 mt-1">{errors.subject.message}</p>
@@ -247,7 +258,7 @@ export function ContactClient({ profile }: { profile: Profile | null }) {
                   rows={5}
                   {...register("message")}
                   placeholder="Share context or details about your enquiry..."
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
                 />
                 {errors.message && (
                   <p className="text-xs text-red-600 mt-1">{errors.message.message}</p>

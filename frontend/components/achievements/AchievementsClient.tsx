@@ -41,7 +41,7 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   selectedCategory === cat
                     ? "bg-[#0B192C] text-white"
-                    : "bg-white border border-[#E7E4DC] text-[#334155] hover:border-[#B8924A]"
+                    : "bg-white border border-[#E2E8F0] text-[#334155] hover:border-[#B8924A]"
                 }`}
               >
                 {cat}
@@ -61,14 +61,14 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
               <FadeUp
                 key={ach._id}
                 delay={idx * 0.04}
-                className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg hover:-translate-y-1 hover:border-[#C9A45C] transition-all duration-300"
+                className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg hover:-translate-y-1 hover:border-[#C9A45C] transition-all duration-300"
               >
                 <div>
                   {ach.imageUrl && (
                     <img
                       src={resolveAssetUrl(ach.imageUrl)}
                       alt={ach.title}
-                      className="w-full h-48 object-cover border-b border-[#E7E4DC]"
+                      className="w-full h-48 object-cover border-b border-[#E2E8F0]"
                     />
                   )}
                   <div className="p-6">
@@ -101,7 +101,7 @@ export function AchievementsClient({ items }: { items: AchievementItem[] }) {
                   </div>
                 </div>
 
-                <div className="px-6 py-4 bg-[#FAF9F6] border-t border-[#E7E4DC] flex items-center justify-between">
+                <div className="px-6 py-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between">
                   {ach.isFeatured ? (
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#9F7A34]">
                       <Sparkles className="w-3.5 h-3.5" />

@@ -107,7 +107,7 @@ export function TestimonialsClient({ items }: { items: TestimonialItem[] }) {
                 <FadeUp
                   key={item._id}
                   delay={idx * 0.04}
-                  className="rounded-2xl bg-white border border-[#E7E4DC] p-6 flex flex-col justify-between shadow-xs"
+                  className="rounded-2xl bg-white border border-[#E2E8F0] p-6 flex flex-col justify-between shadow-xs"
                 >
                   <div>
                     <Quote className="w-6 h-6 text-[#C9A45C] mb-3" />
@@ -116,13 +116,13 @@ export function TestimonialsClient({ items }: { items: TestimonialItem[] }) {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#F1EDE3] flex items-center justify-between gap-3">
+                  <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       {item.photoUrl ? (
                         <img
                           src={resolveAssetUrl(item.photoUrl)}
                           alt={item.personName}
-                          className="w-10 h-10 rounded-full object-cover border border-[#E7E4DC]"
+                          className="w-10 h-10 rounded-full object-cover border border-[#E2E8F0]"
                         />
                       ) : (
                         <div className="w-10 h-10 rounded-full bg-[#0B192C] text-[#C9A45C] flex items-center justify-center font-editorial font-bold text-sm">

@@ -43,8 +43,8 @@ export default function AdminSocialLinksPage() {
       {loading || !profile ? (
         <div className="p-8 text-sm text-[#64748B]">Loading social links...</div>
       ) : (
-        <form onSubmit={handleSave} className="max-w-3xl space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
                 Primary LinkedIn Profile URL
@@ -54,7 +54,7 @@ export default function AdminSocialLinksPage() {
                 value={profile.linkedInUrl}
                 onChange={(e) => setProfile({ ...profile, linkedInUrl: e.target.value })}
                 placeholder="https://www.linkedin.com/in/..."
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -73,7 +73,7 @@ export default function AdminSocialLinksPage() {
                     ],
                   })
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-semibold text-[#0B192C] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Link</span>
@@ -83,7 +83,7 @@ export default function AdminSocialLinksPage() {
             {(profile.socialLinks || []).map((link, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] items-center"
+                className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] items-center"
               >
                 <input
                   type="text"
@@ -94,7 +94,7 @@ export default function AdminSocialLinksPage() {
                     next[idx] = { ...link, platform: e.target.value };
                     setProfile({ ...profile, socialLinks: next });
                   }}
-                  className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <input
                   type="text"
@@ -105,7 +105,7 @@ export default function AdminSocialLinksPage() {
                     next[idx] = { ...link, label: e.target.value };
                     setProfile({ ...profile, socialLinks: next });
                   }}
-                  className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <input
                   type="text"
@@ -116,7 +116,7 @@ export default function AdminSocialLinksPage() {
                     next[idx] = { ...link, url: e.target.value };
                     setProfile({ ...profile, socialLinks: next });
                   }}
-                  className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <label className="sm:col-span-1 flex items-center justify-center gap-1 text-xs">
                   <input
@@ -144,14 +144,19 @@ export default function AdminSocialLinksPage() {
             ))}
           </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 cursor-pointer"
-          >
-            <Save className="w-4 h-4" />
-            <span>{saving ? "Saving..." : "Save Social Links"}</span>
-          </button>
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+            <p className="text-xs text-[#64748B] hidden sm:block">
+              Updates LinkedIn and social links across Hero, Contact, and Footer.
+            </p>
+            <button
+              type="submit"
+              disabled={saving}
+              className="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 transition cursor-pointer"
+            >
+              <Save className="w-4 h-4 text-[#C9A45C]" />
+              <span>{saving ? "Saving..." : "Save Social Links"}</span>
+            </button>
+          </div>
         </form>
       )}
     </AdminShell>

@@ -56,8 +56,8 @@ export default function AdminSeoPage() {
       {loading || !form ? (
         <div className="p-8 text-sm text-[#64748B]">Loading SEO settings...</div>
       ) : (
-        <form onSubmit={handleSave} className="max-w-4xl space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
               Global Metadata
             </h2>
@@ -70,7 +70,7 @@ export default function AdminSeoPage() {
                 required
                 value={form.globalTitle}
                 onChange={(e) => setForm({ ...form, globalTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -85,7 +85,7 @@ export default function AdminSeoPage() {
                 onChange={(e) =>
                   setForm({ ...form, globalDescription: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -98,7 +98,7 @@ export default function AdminSeoPage() {
                   type="text"
                   value={keywordsText}
                   onChange={(e) => setKeywordsText(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
@@ -110,7 +110,7 @@ export default function AdminSeoPage() {
                   value={form.twitterHandle}
                   onChange={(e) => setForm({ ...form, twitterHandle: e.target.value })}
                   placeholder="@handle"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function AdminSeoPage() {
           </div>
 
           {/* Per-Page SEO Overrides */}
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
@@ -150,7 +150,7 @@ export default function AdminSeoPage() {
                     ],
                   })
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Page Override</span>
@@ -160,7 +160,7 @@ export default function AdminSeoPage() {
             {(form.pageOverrides || []).map((ov, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] space-y-3"
+                className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                   <input
@@ -172,7 +172,7 @@ export default function AdminSeoPage() {
                       next[idx] = { ...ov, route: e.target.value };
                       setForm({ ...form, pageOverrides: next });
                     }}
-                    className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                    className="sm:col-span-3 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                   />
                   <input
                     type="text"
@@ -183,7 +183,7 @@ export default function AdminSeoPage() {
                       next[idx] = { ...ov, title: e.target.value };
                       setForm({ ...form, pageOverrides: next });
                     }}
-                    className="sm:col-span-8 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                    className="sm:col-span-8 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                   />
                   <button
                     type="button"
@@ -207,7 +207,7 @@ export default function AdminSeoPage() {
                     next[idx] = { ...ov, description: e.target.value };
                     setForm({ ...form, pageOverrides: next });
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <label className="flex items-center gap-2 text-xs text-[#334155]">
                   <input
@@ -225,14 +225,19 @@ export default function AdminSeoPage() {
             ))}
           </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 cursor-pointer"
-          >
-            <Save className="w-4 h-4" />
-            <span>{saving ? "Saving..." : "Save SEO Settings"}</span>
-          </button>
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+            <p className="text-xs text-[#64748B] hidden sm:block">
+              Updates search engine metadata and page overrides.
+            </p>
+            <button
+              type="submit"
+              disabled={saving}
+              className="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 transition cursor-pointer"
+            >
+              <Save className="w-4 h-4 text-[#C9A45C]" />
+              <span>{saving ? "Saving..." : "Save SEO Settings"}</span>
+            </button>
+          </div>
         </form>
       )}
     </AdminShell>

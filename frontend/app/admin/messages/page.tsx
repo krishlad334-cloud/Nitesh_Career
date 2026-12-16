@@ -98,7 +98,7 @@ export default function AdminMessagesPage() {
       description="Review, prioritize, archive, and manage visitor enquiries."
     >
       <div className="space-y-5">
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {[
               { key: "inbox", label: "Active Inbox" },
@@ -114,7 +114,7 @@ export default function AdminMessagesPage() {
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                   statusFilter === tab.key
                     ? "bg-[#0B192C] text-white"
-                    : "bg-[#FAF9F6] border border-[#E7E4DC] text-[#334155]"
+                    : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155]"
                 }`}
               >
                 {tab.label}
@@ -129,14 +129,14 @@ export default function AdminMessagesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search sender or subject..."
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Message List */}
-          <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E7E4DC] divide-y divide-[#F1EDE3] overflow-hidden">
+          <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E2E8F0] divide-y divide-[#E2E8F0] overflow-hidden">
             {loading ? (
               <div className="p-8 text-center text-sm text-[#64748B]">Loading...</div>
             ) : messages.length === 0 ? (
@@ -152,7 +152,7 @@ export default function AdminMessagesPage() {
                   className={`w-full text-left p-4 transition cursor-pointer ${
                     selected?._id === msg._id
                       ? "bg-[#F6EFE0]/60"
-                      : "hover:bg-[#FAF9F6]"
+                      : "hover:bg-[#F8FAFC]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
@@ -179,7 +179,7 @@ export default function AdminMessagesPage() {
           </div>
 
           {/* Detail View */}
-          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E7E4DC] p-6 min-h-[360px]">
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 min-h-[360px]">
             {!selected ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-16 text-[#64748B]">
                 <Mail className="w-10 h-10 mb-3 opacity-40" />
@@ -187,7 +187,7 @@ export default function AdminMessagesPage() {
               </div>
             ) : (
               <div className="space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E7E4DC] pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4">
                   <div>
                     <span className="px-2.5 py-0.5 rounded bg-[#F6EFE0] text-[#9F7A34] text-xs font-semibold">
                       {selected.enquiryType}
@@ -208,7 +208,7 @@ export default function AdminMessagesPage() {
                     <button
                       type="button"
                       onClick={() => updateStatus(selected, { isRead: !selected.isRead })}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-medium cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium cursor-pointer"
                     >
                       {selected.isRead ? (
                         <>
@@ -231,7 +231,7 @@ export default function AdminMessagesPage() {
                       className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ${
                         selected.isImportant
                           ? "bg-amber-50 border-amber-300 text-amber-800"
-                          : "border-[#E7E4DC] text-[#334155]"
+                          : "border-[#E2E8F0] text-[#334155]"
                       }`}
                     >
                       <Star className="w-3.5 h-3.5" />
@@ -243,7 +243,7 @@ export default function AdminMessagesPage() {
                       onClick={() =>
                         updateStatus(selected, { isArchived: !selected.isArchived })
                       }
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-medium cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium cursor-pointer"
                     >
                       {selected.isArchived ? (
                         <>
@@ -269,7 +269,7 @@ export default function AdminMessagesPage() {
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] p-5 text-sm text-[#1E293B] leading-relaxed whitespace-pre-line">
+                <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 text-sm text-[#1E293B] leading-relaxed whitespace-pre-line">
                   {selected.message}
                 </div>
 

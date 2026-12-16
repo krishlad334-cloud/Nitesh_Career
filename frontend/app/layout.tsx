@@ -39,7 +39,7 @@ export default function RootLayout({
       lang="en"
       className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#1E293B]">
+      <body className="min-h-full flex flex-col bg-[#F8FAFC] text-[#1E293B]">
         {children}
         <Toaster richColors position="top-right" />
       </body>

@@ -242,8 +242,29 @@ export function HomeClient({
         </div>
       </section>
 
+      {/* CORE SPECIALIZATIONS STRIP */}
+      <section className="bg-[#081221] border-t border-white/10 text-slate-200 py-4">
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-2 text-xs font-manrope uppercase tracking-[0.16em]">
+            {[
+              "Financial Accounting",
+              "GST & Compliance",
+              "Income Tax & TDS",
+              "MIS & Budgeting",
+              "Tally & ERP Systems",
+              "Statutory Audit Readiness",
+            ].map((item) => (
+              <span key={item} className="inline-flex items-center gap-2 text-slate-300">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C]" />
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2. PROFESSIONAL INTRODUCTION & 4. VERIFIED EXPERIENCE STATISTICS */}
-      <section className="py-16 md:py-20 bg-white border-b border-[#E7E4DC]">
+      <section className="py-16 md:py-20 bg-white border-b border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <FadeUp className="lg:col-span-7 space-y-4">
@@ -270,7 +291,7 @@ export function HomeClient({
                     <HoverCard
                       key={`${stat.label}-${idx}`}
                       delay={idx * 0.07}
-                      className="rounded-xl border border-[#E7E4DC] border-l-4 border-l-[#B8924A] bg-[#FAF9F6] p-5 flex items-start justify-between gap-4"
+                      className="rounded-xl border border-[#E2E8F0] border-l-4 border-l-[#B8924A] bg-[#F8FAFC] p-5 flex items-start justify-between gap-4"
                     >
                       <div>
                         <p className="font-manrope text-xs uppercase tracking-[0.15em] text-[#64748B]">
@@ -295,9 +316,9 @@ export function HomeClient({
       </section>
 
       {/* 3. ABOUT ME PREVIEW */}
-      <section className="py-16 md:py-20 bg-[#FAF9F6]">
+      <section className="py-16 md:py-20 bg-[#F8FAFC]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <FadeUp className="rounded-2xl bg-white border border-[#E7E4DC] p-8 md:p-12 shadow-xs hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <FadeUp className="rounded-2xl bg-white border border-[#E2E8F0] p-8 md:p-12 shadow-xs hover:shadow-md transition-shadow duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center gap-2.5">
                 <span className="h-[2px] w-6 rounded-full bg-[#B8924A]" aria-hidden="true" />
@@ -333,7 +354,7 @@ export function HomeClient({
       </section>
 
       {/* 5. SKILLS AND EXPERTISE PREVIEW */}
-      <section className="py-16 md:py-20 bg-white border-y border-[#E7E4DC]">
+      <section className="py-16 md:py-20 bg-white border-y border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <SectionHeading
@@ -355,7 +376,7 @@ export function HomeClient({
               <HoverCard
                 key={skill._id}
                 delay={idx * 0.05}
-                className="group rounded-2xl border border-[#E7E4DC] bg-[#FAF9F6] p-6 hover:border-[#C9A45C] hover:bg-white transition-colors"
+                className="group rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 hover:border-[#C9A45C] hover:bg-white transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="text-xs font-manrope font-semibold uppercase tracking-[0.15em] text-[#B8924A]">
@@ -378,7 +399,7 @@ export function HomeClient({
       </section>
 
       {/* 6. CAREER JOURNEY PREVIEW */}
-      <section className="py-16 md:py-20 bg-[#FAF9F6]">
+      <section className="py-16 md:py-20 bg-[#F8FAFC]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <SectionHeading
@@ -400,7 +421,7 @@ export function HomeClient({
               <HoverCard
                 key={entry._id}
                 delay={idx * 0.06}
-                className="group rounded-2xl bg-white border border-[#E7E4DC] hover:border-[#C9A45C] p-6 flex flex-col justify-between shadow-xs"
+                className="group rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C9A45C] p-6 flex flex-col justify-between shadow-xs"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -436,7 +457,7 @@ export function HomeClient({
       </section>
 
       {/* 7. EDUCATION PREVIEW & 8. FEATURED ACHIEVEMENTS */}
-      <section className="py-16 md:py-20 bg-white border-y border-[#E7E4DC]">
+      <section className="py-16 md:py-20 bg-white border-y border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div>
             <div className="flex items-center justify-between mb-6">
@@ -460,7 +481,7 @@ export function HomeClient({
                 <HoverCard
                   key={edu._id}
                   delay={idx * 0.05}
-                  className="rounded-xl border border-[#E7E4DC] bg-[#FAF9F6] hover:bg-white hover:border-[#C9A45C] p-5 flex gap-4 transition-colors"
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#C9A45C] p-5 flex gap-4 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
                     <GraduationCap className="w-5 h-5" />
@@ -504,7 +525,7 @@ export function HomeClient({
                 <HoverCard
                   key={ach._id}
                   delay={idx * 0.05}
-                  className="rounded-xl border border-[#E7E4DC] bg-[#FAF9F6] hover:bg-white hover:border-[#C9A45C] p-5 flex gap-4 transition-colors"
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white hover:border-[#C9A45C] p-5 flex gap-4 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-[#F6EFE0] text-[#9F7A34] flex items-center justify-center shrink-0">
                     <Award className="w-5 h-5" />
@@ -530,7 +551,7 @@ export function HomeClient({
       </section>
 
       {/* 9. FEATURED PROFESSIONAL EXPERIENCE */}
-      <section className="py-16 md:py-20 bg-[#FAF9F6]">
+      <section className="py-16 md:py-20 bg-[#F8FAFC]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <SectionHeading
@@ -552,7 +573,7 @@ export function HomeClient({
               <HoverCard
                 key={exp._id}
                 delay={idx * 0.05}
-                className="rounded-2xl bg-white border border-[#E7E4DC] hover:border-[#C9A45C] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors"
+                className="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C9A45C] p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
@@ -610,7 +631,7 @@ export function HomeClient({
       )}
 
       {/* 10. LATEST BLOG ARTICLES */}
-      <section className="py-16 md:py-20 bg-white border-b border-[#E7E4DC]">
+      <section className="py-16 md:py-20 bg-white border-b border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <SectionHeading
@@ -637,7 +658,7 @@ export function HomeClient({
                 <HoverCard
                   key={post._id}
                   delay={idx * 0.05}
-                  className="rounded-2xl border border-[#E7E4DC] bg-[#FAF9F6] overflow-hidden hover:border-[#C9A45C] transition-colors"
+                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] overflow-hidden hover:border-[#C9A45C] transition-colors"
                 >
                   <Link
                     href={`/blog/${post.slug}`}
@@ -684,7 +705,7 @@ export function HomeClient({
 
       {/* 12. TESTIMONIALS PREVIEW */}
       {featuredTestimonials.length > 0 && (
-        <section className="py-16 md:py-20 bg-[#FAF9F6]">
+        <section className="py-16 md:py-20 bg-[#F8FAFC]">
           <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <SectionHeading
@@ -705,7 +726,7 @@ export function HomeClient({
                 <HoverCard
                   key={item._id}
                   delay={idx * 0.05}
-                  className="rounded-2xl bg-white border border-[#E7E4DC] hover:border-[#C9A45C] p-6 flex flex-col justify-between shadow-xs transition-colors"
+                  className="rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#C9A45C] p-6 flex flex-col justify-between shadow-xs transition-colors"
                 >
                   <div>
                     <Quote className="w-6 h-6 text-[#C9A45C] mb-3" />
@@ -713,7 +734,7 @@ export function HomeClient({
                       “{item.content}”
                     </p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-[#F1EDE3]">
+                  <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
                     <p className="font-semibold text-sm text-[#0B192C]">
                       {item.personName}
                     </p>
@@ -730,7 +751,7 @@ export function HomeClient({
       )}
 
       {/* 13. CONTACT CTA */}
-      <section className="py-16 md:py-20 bg-white border-t border-[#E7E4DC]">
+      <section className="py-16 md:py-20 bg-white border-t border-[#E2E8F0]">
         <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
           <FadeUp className="relative overflow-hidden rounded-3xl bg-[#0B192C] text-white p-8 md:p-14 text-center shadow-xl">
             <div

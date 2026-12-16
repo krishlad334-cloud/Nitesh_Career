@@ -27,10 +27,16 @@ const CREDENTIALS_DROPDOWN = [
   { label: "Projects & Case Studies", href: "/projects" },
 ];
 
-const INSIGHTS_LINKS = [
-  { label: "Blog", href: "/blog" },
-  { label: "Life Lessons", href: "/journey" },
-  { label: "Testimonials", href: "/testimonials" },
+const INSIGHTS_DROPDOWN = [
+  { label: "Blog & Articles", href: "/blog" },
+  { label: "Life Lessons & Philosophy", href: "/journey" },
+  { label: "Testimonials & Reviews", href: "/testimonials" },
+];
+
+const ALL_MOBILE_LINKS = [
+  ...PRIMARY_LINKS,
+  ...CREDENTIALS_DROPDOWN,
+  ...INSIGHTS_DROPDOWN,
   { label: "Contact", href: "/contact" },
 ];
 
@@ -43,7 +49,9 @@ export function Navbar({
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState<"credentials" | "insights" | null>(
+    null
+  );
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
 
@@ -73,7 +81,9 @@ export function Navbar({
     .slice(0, 2)
     .toUpperCase();
 
-  const desktopInsightsLinks = INSIGHTS_LINKS.filter((item) => item.href !== "/contact");
+  const mobileLinks = showProjects
+    ? ALL_MOBILE_LINKS
+    : ALL_MOBILE_LINKS.filter((item) => item.href !== "/projects");
 
   return (
     <header
@@ -84,7 +94,7 @@ export function Navbar({
       <div
         className={`w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border backdrop-blur-xl transition-all duration-300 px-4 sm:px-6 ${
           scrolled
-            ? "bg-white/92 border-[#D8D3C5] shadow-[0_14px_38px_rgba(11,25,44,0.14)]"
+            ? "bg-white/92 border-[#CBD5E1] shadow-[0_14px_38px_rgba(11,25,44,0.14)]"
             : "bg-white/88 border-white/60 shadow-[0_8px_30px_rgba(11,25,44,0.12)]"
         }`}
       >
@@ -94,7 +104,7 @@ export function Navbar({
               <img
                 src={logoUrl}
                 alt={siteName}
-                className="w-10 h-10 rounded-xl object-cover border border-[#E7E4DC] shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0"
+                className="w-10 h-10 rounded-xl object-cover border border-[#E2E8F0] shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0"
               />
             ) : (
               <div className="w-10 h-10 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center font-editorial font-bold text-sm tracking-wider shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0">
@@ -125,7 +135,7 @@ export function Navbar({
                   className={`relative px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                     active
                       ? "text-[#0B192C] font-semibold"
-                      : "text-[#475569] hover:text-[#0B192C] hover:bg-[#FAF9F6]/80"
+                      : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F8FAFC]/80"
                   }`}
                 >
                   {active && (
@@ -143,17 +153,19 @@ export function Navbar({
             {/* Dropdown for Credentials & Experience */}
             <div
               className="relative shrink-0"
-              onMouseEnter={() => setDropdownOpen(true)}
-              onMouseLeave={() => setDropdownOpen(false)}
+              onMouseEnter={() => setDropdownOpen("credentials")}
+              onMouseLeave={() => setDropdownOpen(null)}
             >
               <button
                 type="button"
-                onClick={() => setDropdownOpen((v) => !v)}
-                aria-expanded={dropdownOpen}
+                onClick={() =>
+                  setDropdownOpen((v) => (v === "credentials" ? null : "credentials"))
+                }
+                aria-expanded={dropdownOpen === "credentials"}
                 className={`relative inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   credentialLinks.some((c) => isActive(c.href))
                     ? "text-[#0B192C] font-semibold"
-                    : "text-[#475569] hover:text-[#0B192C] hover:bg-[#FAF9F6]/80"
+                    : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F8FAFC]/80"
                 }`}
               >
                 {credentialLinks.some((c) => isActive(c.href)) && (
@@ -166,13 +178,13 @@ export function Navbar({
                 <span className="relative z-10">Credentials</span>
                 <ChevronDown
                   className={`relative z-10 w-4 h-4 shrink-0 transition-transform duration-200 ${
-                    dropdownOpen ? "rotate-180" : ""
+                    dropdownOpen === "credentials" ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               <AnimatePresence>
-                {dropdownOpen && (
+                {dropdownOpen === "credentials" && (
                   <motion.div
                     initial={{ opacity: 0, y: 10, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -180,16 +192,16 @@ export function Navbar({
                     transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute left-0 top-full pt-3 w-64"
                   >
-                    <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E7E4DC] shadow-xl p-2">
+                    <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E2E8F0] shadow-xl p-2">
                       {credentialLinks.map((sub) => (
                         <Link
                           key={sub.href}
                           href={sub.href}
-                          onClick={() => setDropdownOpen(false)}
+                          onClick={() => setDropdownOpen(null)}
                           className={`block px-3.5 py-2.5 rounded-xl text-sm transition ${
                             isActive(sub.href)
                               ? "text-[#0B192C] bg-[#F6EFE0] font-semibold"
-                              : "text-[#334155] hover:bg-[#FAF9F6] hover:text-[#0B192C] hover:translate-x-0.5"
+                              : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0B192C] hover:translate-x-0.5"
                           }`}
                         >
                           {sub.label}
@@ -201,29 +213,79 @@ export function Navbar({
               </AnimatePresence>
             </div>
 
-            {desktopInsightsLinks.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`relative px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
-                    active
-                      ? "text-[#0B192C] font-semibold"
-                      : "text-[#475569] hover:text-[#0B192C] hover:bg-[#FAF9F6]/80"
+            {/* Dropdown for Insights (Blog, Life Lessons, Testimonials) */}
+            <div
+              className="relative shrink-0"
+              onMouseEnter={() => setDropdownOpen("insights")}
+              onMouseLeave={() => setDropdownOpen(null)}
+            >
+              <button
+                type="button"
+                onClick={() =>
+                  setDropdownOpen((v) => (v === "insights" ? null : "insights"))
+                }
+                aria-expanded={dropdownOpen === "insights"}
+                className={`relative inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  INSIGHTS_DROPDOWN.some((c) => isActive(c.href))
+                    ? "text-[#0B192C] font-semibold"
+                    : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F8FAFC]/80"
+                }`}
+              >
+                {INSIGHTS_DROPDOWN.some((c) => isActive(c.href)) && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-[#F6EFE0] border border-[#E6D6B3]/80 -z-10"
+                  />
+                )}
+                <span className="relative z-10">Insights</span>
+                <ChevronDown
+                  className={`relative z-10 w-4 h-4 shrink-0 transition-transform duration-200 ${
+                    dropdownOpen === "insights" ? "rotate-180" : ""
                   }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="navbar-active-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[#F6EFE0] border border-[#E6D6B3]/80 -z-10"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </Link>
-              );
-            })}
+                />
+              </button>
+
+              <AnimatePresence>
+                {dropdownOpen === "insights" && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-0 top-full pt-3 w-64"
+                  >
+                    <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-[#E2E8F0] shadow-xl p-2">
+                      {INSIGHTS_DROPDOWN.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          onClick={() => setDropdownOpen(null)}
+                          className={`block px-3.5 py-2.5 rounded-xl text-sm transition ${
+                            isActive(sub.href)
+                              ? "text-[#0B192C] bg-[#F6EFE0] font-semibold"
+                              : "text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0B192C] hover:translate-x-0.5"
+                          }`}
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <Link
+              href="/blog"
+              className={`relative px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                isActive("/blog")
+                  ? "text-[#0B192C] font-semibold"
+                  : "text-[#475569] hover:text-[#0B192C] hover:bg-[#F8FAFC]/80"
+              }`}
+            >
+              <span className="relative z-10">Blog</span>
+            </Link>
           </nav>
 
           <Link
@@ -237,7 +299,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="xl:hidden p-2.5 rounded-xl border border-[#E7E4DC] bg-white/90 text-[#0B192C] hover:border-[#C9A45C] hover:text-[#9F7A34] transition shrink-0 shadow-xs cursor-pointer"
+            className="xl:hidden p-2.5 rounded-xl border border-[#E2E8F0] bg-white/90 text-[#0B192C] hover:border-[#C9A45C] hover:text-[#9F7A34] transition shrink-0 shadow-xs cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -253,10 +315,10 @@ export function Navbar({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="xl:hidden mt-2 w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border border-[#E7E4DC] bg-white/95 backdrop-blur-xl shadow-2xl overflow-hidden"
+            className="xl:hidden mt-2 w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border border-[#E2E8F0] bg-white/95 backdrop-blur-xl shadow-2xl overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1 max-h-[75vh] overflow-y-auto">
-              {[...PRIMARY_LINKS, ...credentialLinks, ...INSIGHTS_LINKS].map((item) => (
+              {mobileLinks.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -264,7 +326,7 @@ export function Navbar({
                   className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                     isActive(item.href)
                       ? "bg-[#0B192C] text-white"
-                      : "text-[#334155] hover:bg-[#FAF9F6]"
+                      : "text-[#334155] hover:bg-[#F8FAFC]"
                   }`}
                 >
                   {item.label}

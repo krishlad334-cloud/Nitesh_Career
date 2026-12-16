@@ -65,9 +65,9 @@ export default function AdminResumePage() {
       {loading ? (
         <div className="p-8 text-sm text-[#64748B]">Loading resume settings...</div>
       ) : (
-        <form onSubmit={handleSave} className="max-w-3xl space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
-            <div className="flex items-center gap-3 pb-2 border-b border-[#E7E4DC]">
+        <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
+            <div className="flex items-center gap-3 pb-2 border-b border-[#E2E8F0]">
               <FileCheck2 className="w-5 h-5 text-[#B8924A]" />
               <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
                 Resume File & Visibility
@@ -83,7 +83,7 @@ export default function AdminResumePage() {
                 required
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -96,7 +96,7 @@ export default function AdminResumePage() {
                   type="text"
                   value={form.fileName}
                   onChange={(e) => setForm({ ...form, fileName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
@@ -109,7 +109,7 @@ export default function AdminResumePage() {
                   onChange={(e) =>
                     setForm({ ...form, updatedDateLabel: e.target.value })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function AdminResumePage() {
                 rows={3}
                 value={form.summary}
                 onChange={(e) => setForm({ ...form, summary: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -188,17 +188,16 @@ export default function AdminResumePage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex flex-wrap items-center justify-between gap-4">
+            <ResumeDownloadButton label="Test Resume Download" resume={form} />
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 transition cursor-pointer"
             >
-              <Save className="w-4 h-4" />
+              <Save className="w-4 h-4 text-[#C9A45C]" />
               <span>{saving ? "Saving..." : "Save Resume Settings"}</span>
             </button>
-
-            <ResumeDownloadButton label="Test Resume Download" resume={form} />
           </div>
         </form>
       )}

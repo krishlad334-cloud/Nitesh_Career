@@ -28,7 +28,7 @@ export function ConfirmModal({
       onClick={onCancel}
     >
       <div
-        className="max-w-md w-full rounded-2xl bg-white border border-[#E7E4DC] p-6 shadow-2xl"
+        className="max-w-md w-full rounded-2xl bg-white border border-[#E2E8F0] p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 mb-4">
@@ -43,7 +43,7 @@ export function ConfirmModal({
           <button
             type="button"
             onClick={onCancel}
-            className="p-1 rounded-lg text-[#64748B] hover:bg-[#FAF9F6]"
+            className="p-1 rounded-lg text-[#64748B] hover:bg-[#F8FAFC]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -54,7 +54,7 @@ export function ConfirmModal({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="px-4 py-2 rounded-lg border border-[#E7E4DC] text-sm font-medium text-[#334155] hover:bg-[#FAF9F6] cursor-pointer"
+            className="px-4 py-2 rounded-lg border border-[#E2E8F0] text-sm font-medium text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
           >
             Cancel
           </button>

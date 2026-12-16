@@ -46,12 +46,12 @@ export function AboutClient({
         {/* Editorial Top Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14 items-start">
           <FadeUp className="lg:col-span-4">
-            <div className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden shadow-xs sticky top-24">
+            <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden shadow-xs sticky top-24">
               {photoUrl ? (
                 <img
                   src={photoUrl}
                   alt={fullName}
-                  className="w-full aspect-[4/4.3] object-cover"
+                  className="w-full aspect-[4/4.3] object-cover object-top"
                 />
               ) : (
                 <div className="w-full aspect-[4/4] bg-[#0B192C] flex flex-col items-center justify-center p-8 text-center">
@@ -69,7 +69,7 @@ export function AboutClient({
                 </div>
               )}
 
-              <div className="p-6 space-y-3 border-t border-[#E7E4DC]">
+              <div className="p-6 space-y-3 border-t border-[#E2E8F0]">
                 <div className="flex justify-between text-sm">
                   <span className="text-[#64748B]">Experience</span>
                   <span className="font-semibold text-[#0B192C]">
@@ -91,7 +91,7 @@ export function AboutClient({
                   </Link>
                   <Link
                     href="/experience"
-                    className="w-full text-center px-4 py-2.5 rounded-lg border border-[#E7E4DC] text-sm font-medium text-[#1E293B] hover:bg-[#FAF9F6] transition"
+                    className="w-full text-center px-4 py-2.5 rounded-lg border border-[#E2E8F0] text-sm font-medium text-[#1E293B] hover:bg-[#F8FAFC] transition"
                   >
                     View Work Experience
                   </Link>
@@ -113,7 +113,7 @@ export function AboutClient({
                   <FadeUp
                     key={sec.label}
                     delay={idx * 0.03}
-                    className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8"
+                    className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8"
                   >
                     <div className="flex items-center gap-2.5 mb-3">
                       <Icon className="w-4 h-4 text-[#B8924A]" />
@@ -134,7 +134,7 @@ export function AboutClient({
               about.contentBlocks.map((block, idx) => (
                 <FadeUp
                   key={`${block.heading}-${idx}`}
-                  className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 space-y-4"
+                  className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 space-y-4"
                 >
                   <h3 className="font-editorial text-2xl font-bold text-[#0B192C]">
                     {block.heading}
@@ -143,7 +143,7 @@ export function AboutClient({
                     <img
                       src={resolveAssetUrl(block.imageUrl)}
                       alt={block.heading}
-                      className="w-full max-h-80 object-cover rounded-xl border border-[#E7E4DC]"
+                      className="w-full max-h-80 object-cover rounded-xl border border-[#E2E8F0]"
                     />
                   )}
                   <p className="text-[#334155] leading-relaxed whitespace-pre-line">
@@ -171,7 +171,7 @@ export function AboutClient({
 
         {/* Important Milestones */}
         {about?.importantMilestones && about.importantMilestones.length > 0 && (
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-8">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-8">
             <h2 className="font-editorial text-2xl font-bold text-[#0B192C] mb-6">
               Important Personal & Career Milestones
             </h2>
@@ -179,7 +179,7 @@ export function AboutClient({
               {about.importantMilestones.map((m, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#E7E4DC] bg-[#FAF9F6] p-5"
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
                 >
                   <span className="text-xs font-semibold text-[#9F7A34] bg-[#F6EFE0] px-2.5 py-1 rounded-md">
                     {m.year}

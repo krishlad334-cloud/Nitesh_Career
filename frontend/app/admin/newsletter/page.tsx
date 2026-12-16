@@ -66,7 +66,7 @@ export default function AdminNewsletterPage() {
           Subscribers are stored securely in MongoDB. Automated outbound newsletter delivery should only be enabled once an email transport provider (SMTP / Resend / SES) is configured in Website Settings.
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -74,14 +74,14 @@ export default function AdminNewsletterPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search subscriber email..."
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+            className="px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
           >
             <option value="all">All Subscribers</option>
             <option value="subscribed">Active Subscribed</option>
@@ -89,7 +89,7 @@ export default function AdminNewsletterPage() {
           </select>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
           {loading ? (
             <div className="p-8 text-center text-sm text-[#64748B]">Loading...</div>
           ) : subscribers.length === 0 ? (
@@ -100,7 +100,7 @@ export default function AdminNewsletterPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#FAF9F6] border-b border-[#E7E4DC] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
+                <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
                   <tr>
                     <th className="px-5 py-3.5">Email Address</th>
                     <th className="px-5 py-3.5">Status</th>
@@ -108,7 +108,7 @@ export default function AdminNewsletterPage() {
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1EDE3]">
+                <tbody className="divide-y divide-[#E2E8F0]">
                   {subscribers.map((sub) => (
                     <tr key={sub._id}>
                       <td className="px-5 py-4 font-medium text-[#0B192C]">
@@ -132,7 +132,7 @@ export default function AdminNewsletterPage() {
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(sub)}
-                          className="p-2 rounded-lg border border-[#E7E4DC] text-red-600 hover:bg-red-50 cursor-pointer"
+                          className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

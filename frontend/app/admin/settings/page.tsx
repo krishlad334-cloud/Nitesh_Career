@@ -44,8 +44,8 @@ export default function AdminSettingsPage() {
       {loading || !settings ? (
         <div className="p-8 text-sm text-[#64748B]">Loading website settings...</div>
       ) : (
-        <form onSubmit={handleSave} className="max-w-3xl space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
@@ -58,7 +58,7 @@ export default function AdminSettingsPage() {
                   onChange={(e) =>
                     setSettings({ ...settings, siteName: e.target.value })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
@@ -71,7 +71,7 @@ export default function AdminSettingsPage() {
                   onChange={(e) =>
                     setSettings({ ...settings, siteTagline: e.target.value })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             </div>
@@ -142,14 +142,19 @@ export default function AdminSettingsPage() {
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 cursor-pointer"
-          >
-            <Save className="w-4 h-4" />
-            <span>{saving ? "Saving..." : "Save Website Settings"}</span>
-          </button>
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+            <p className="text-xs text-[#64748B] hidden sm:block">
+              Updates site branding, navigation, and newsletter toggles.
+            </p>
+            <button
+              type="submit"
+              disabled={saving}
+              className="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 transition cursor-pointer"
+            >
+              <Save className="w-4 h-4 text-[#C9A45C]" />
+              <span>{saving ? "Saving..." : "Save Website Settings"}</span>
+            </button>
+          </div>
         </form>
       )}
     </AdminShell>

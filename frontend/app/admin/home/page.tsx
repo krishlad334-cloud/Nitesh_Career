@@ -44,7 +44,7 @@ export default function AdminHomePage() {
         <div className="p-8 text-sm text-[#64748B]">Loading homepage content...</div>
       ) : (
         <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
               Hero Section
             </h2>
@@ -57,7 +57,7 @@ export default function AdminHomePage() {
                 required
                 value={form.heroHeadline}
                 onChange={(e) => setForm({ ...form, heroHeadline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <div>
@@ -69,7 +69,7 @@ export default function AdminHomePage() {
                 required
                 value={form.heroSubheadline}
                 onChange={(e) => setForm({ ...form, heroSubheadline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -81,7 +81,7 @@ export default function AdminHomePage() {
                   type="text"
                   value={form.heroPrimaryCtaLabel}
                   onChange={(e) => setForm({ ...form, heroPrimaryCtaLabel: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
@@ -92,7 +92,7 @@ export default function AdminHomePage() {
                   type="text"
                   value={form.heroResumeCtaLabel}
                   onChange={(e) => setForm({ ...form, heroResumeCtaLabel: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
@@ -103,13 +103,13 @@ export default function AdminHomePage() {
                   type="text"
                   value={form.heroSecondaryCtaLabel}
                   onChange={(e) => setForm({ ...form, heroSecondaryCtaLabel: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
               Introduction, Quote & Contact CTA
             </h2>
@@ -121,7 +121,7 @@ export default function AdminHomePage() {
                 type="text"
                 value={form.introSectionTitle}
                 onChange={(e) => setForm({ ...form, introSectionTitle: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <div>
@@ -132,7 +132,7 @@ export default function AdminHomePage() {
                 rows={3}
                 value={form.introSectionDescription}
                 onChange={(e) => setForm({ ...form, introSectionDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -144,7 +144,7 @@ export default function AdminHomePage() {
                   type="text"
                   value={form.aboutPreviewTitle}
                   onChange={(e) => setForm({ ...form, aboutPreviewTitle: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
@@ -155,7 +155,7 @@ export default function AdminHomePage() {
                   type="text"
                   value={form.philosophyAttribution}
                   onChange={(e) => setForm({ ...form, philosophyAttribution: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function AdminHomePage() {
                 rows={2}
                 value={form.aboutPreviewSummary}
                 onChange={(e) => setForm({ ...form, aboutPreviewSummary: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <div>
@@ -178,7 +178,7 @@ export default function AdminHomePage() {
                 rows={2}
                 value={form.philosophyQuote}
                 onChange={(e) => setForm({ ...form, philosophyQuote: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -190,7 +190,7 @@ export default function AdminHomePage() {
                   type="text"
                   value={form.contactCtaTitle}
                   onChange={(e) => setForm({ ...form, contactCtaTitle: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
               <div>
@@ -201,7 +201,7 @@ export default function AdminHomePage() {
                   type="text"
                   value={form.contactCtaButtonLabel}
                   onChange={(e) => setForm({ ...form, contactCtaButtonLabel: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             </div>
@@ -213,7 +213,7 @@ export default function AdminHomePage() {
                 rows={2}
                 value={form.contactCtaDescription}
                 onChange={(e) => setForm({ ...form, contactCtaDescription: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <label className="flex items-center gap-2 text-sm font-medium text-[#1E293B]">
@@ -229,7 +229,7 @@ export default function AdminHomePage() {
             </label>
           </div>
 
-          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E7E4DC] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
             <p className="text-xs text-[#64748B] hidden sm:block">
               Updates the live Home Page hero, quote, and CTA immediately.
             </p>

@@ -71,7 +71,7 @@ export default function AdminBlogsPage() {
       description={`Manage articles, drafts, scheduled publications (${categories.length} categories).`}
     >
       <div className="space-y-6">
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[200px]">
               <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -83,7 +83,7 @@ export default function AdminBlogsPage() {
                   setPage(1);
                 }}
                 placeholder="Search articles..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -93,7 +93,7 @@ export default function AdminBlogsPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             >
               <option value="all">All Statuses</option>
               <option value="published">Published</option>
@@ -111,7 +111,7 @@ export default function AdminBlogsPage() {
           </Link>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
           {loading ? (
             <div className="p-10 text-center text-sm text-[#64748B]">Loading articles...</div>
           ) : blogs.length === 0 ? (
@@ -121,7 +121,7 @@ export default function AdminBlogsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-[#FAF9F6] border-b border-[#E7E4DC] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
+                <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
                   <tr>
                     <th className="px-5 py-3.5">Title</th>
                     <th className="px-5 py-3.5">Category</th>
@@ -130,14 +130,14 @@ export default function AdminBlogsPage() {
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1EDE3]">
+                <tbody className="divide-y divide-[#E2E8F0]">
                   {blogs.map((blog) => {
                     const catName =
                       typeof blog.category === "object" && blog.category
                         ? blog.category.name
                         : "—";
                     return (
-                      <tr key={blog._id} className="hover:bg-[#FAF9F6]/60">
+                      <tr key={blog._id} className="hover:bg-[#F8FAFC]/60">
                         <td className="px-5 py-4">
                           <p className="font-semibold text-[#0B192C]">{blog.title}</p>
                           <p className="text-xs text-[#64748B] mt-0.5">/blog/{blog.slug}</p>
@@ -167,7 +167,7 @@ export default function AdminBlogsPage() {
                               <Link
                                 href={`/blog/${blog.slug}`}
                                 target="_blank"
-                                className="p-2 rounded-lg border border-[#E7E4DC] text-[#64748B] hover:text-[#0B192C]"
+                                className="p-2 rounded-lg border border-[#E2E8F0] text-[#64748B] hover:text-[#0B192C]"
                                 title="View Live"
                               >
                                 <ExternalLink className="w-4 h-4" />
@@ -175,7 +175,7 @@ export default function AdminBlogsPage() {
                             )}
                             <Link
                               href={`/admin/blogs/${blog._id}`}
-                              className="p-2 rounded-lg border border-[#E7E4DC] text-[#0B192C] hover:border-[#B8924A]"
+                              className="p-2 rounded-lg border border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A]"
                               title="Edit"
                             >
                               <Edit3 className="w-4 h-4" />
@@ -183,7 +183,7 @@ export default function AdminBlogsPage() {
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(blog)}
-                              className="p-2 rounded-lg border border-[#E7E4DC] text-red-600 hover:bg-red-50 cursor-pointer"
+                              className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer"
                               title="Delete"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -205,7 +205,7 @@ export default function AdminBlogsPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="px-3.5 py-1.5 rounded-lg border border-[#E7E4DC] bg-white text-xs font-medium disabled:opacity-40"
+              className="px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium disabled:opacity-40"
             >
               Previous
             </button>
@@ -216,7 +216,7 @@ export default function AdminBlogsPage() {
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="px-3.5 py-1.5 rounded-lg border border-[#E7E4DC] bg-white text-xs font-medium disabled:opacity-40"
+              className="px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium disabled:opacity-40"
             >
               Next
             </button>

@@ -109,7 +109,7 @@ export function BlogListClient({
         )}
 
         {/* Search & Category Filter */}
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] p-5 mb-10 space-y-4">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 mb-10 space-y-4">
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -118,7 +118,7 @@ export function BlogListClient({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search articles by title, topic, or tag..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
               />
             </div>
             <button
@@ -134,7 +134,7 @@ export function BlogListClient({
                   setSearchInput("");
                   router.push("/blog");
                 }}
-                className="px-4 py-2.5 rounded-lg border border-[#E7E4DC] text-sm text-[#475569] hover:bg-[#FAF9F6] cursor-pointer"
+                className="px-4 py-2.5 rounded-lg border border-[#E2E8F0] text-sm text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 Reset
               </button>
@@ -148,7 +148,7 @@ export function BlogListClient({
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                 currentCategory === "all"
                   ? "bg-[#0B192C] text-white"
-                  : "bg-[#FAF9F6] border border-[#E7E4DC] text-[#334155] hover:border-[#B8924A]"
+                  : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] hover:border-[#B8924A]"
               }`}
             >
               All Categories
@@ -161,7 +161,7 @@ export function BlogListClient({
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   currentCategory === cat.slug
                     ? "bg-[#0B192C] text-white"
-                    : "bg-[#FAF9F6] border border-[#E7E4DC] text-[#334155] hover:border-[#B8924A]"
+                    : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#334155] hover:border-[#B8924A]"
                 }`}
               >
                 {cat.name}
@@ -198,7 +198,7 @@ export function BlogListClient({
                   return (
                     <article
                       key={post._id}
-                      className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#C9A45C] transition"
+                      className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden flex flex-col justify-between shadow-xs hover:border-[#C9A45C] transition"
                     >
                       <div>
                         <Link href={`/blog/${post.slug}`} className="block">
@@ -234,7 +234,7 @@ export function BlogListClient({
                           </p>
                         </div>
                       </div>
-                      <div className="px-6 py-4 bg-[#FAF9F6] border-t border-[#E7E4DC] flex items-center justify-between text-xs text-[#64748B]">
+                      <div className="px-6 py-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B]">
                         <span>{post.authorName}</span>
                         <span>{formatDate(post.publishedAt || post.createdAt)}</span>
                       </div>
@@ -251,7 +251,7 @@ export function BlogListClient({
                   type="button"
                   disabled={meta.page <= 1}
                   onClick={() => pushParams({ page: String(meta.page - 1) })}
-                  className="px-4 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
                 >
                   Previous
                 </button>
@@ -262,7 +262,7 @@ export function BlogListClient({
                   type="button"
                   disabled={meta.page >= meta.totalPages}
                   onClick={() => pushParams({ page: String(meta.page + 1) })}
-                  className="px-4 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm font-medium disabled:opacity-40 cursor-pointer"
                 >
                   Next
                 </button>
@@ -273,7 +273,7 @@ export function BlogListClient({
           {/* Sidebar: Popular by real readership + Categories + Tags */}
           <aside className="lg:col-span-4 space-y-6">
             {popularBlogs.some((b) => b.viewsCount > 0) && (
-              <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6">
+              <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6">
                 <div className="flex items-center gap-2 mb-4">
                   <TrendingUp className="w-4 h-4 text-[#B8924A]" />
                   <h3 className="font-manrope text-xs font-semibold uppercase tracking-[0.18em] text-[#0B192C]">
@@ -302,7 +302,7 @@ export function BlogListClient({
               </div>
             )}
 
-            <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6">
+            <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6">
               <h3 className="font-manrope text-xs font-semibold uppercase tracking-[0.18em] text-[#0B192C] mb-4">
                 Topics & Tags
               </h3>
@@ -312,7 +312,7 @@ export function BlogListClient({
                     key={tag}
                     type="button"
                     onClick={() => pushParams({ tag })}
-                    className="px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E7E4DC] text-xs text-[#334155] hover:border-[#B8924A] cursor-pointer"
+                    className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#334155] hover:border-[#B8924A] cursor-pointer"
                   >
                     #{tag}
                   </button>

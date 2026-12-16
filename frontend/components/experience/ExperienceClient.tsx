@@ -41,7 +41,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.35, delay: idx * 0.04 }}
-                  className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300"
+                  className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300"
                 >
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                     <div className="flex items-start gap-4">
@@ -49,7 +49,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                         <img
                           src={resolveAssetUrl(exp.companyLogoUrl)}
                           alt={exp.companyName}
-                          className="w-14 h-14 rounded-xl object-contain border border-[#E7E4DC] bg-white p-1.5 shrink-0"
+                          className="w-14 h-14 rounded-xl object-contain border border-[#E2E8F0] bg-white p-1.5 shrink-0"
                         />
                       ) : (
                         <div className="w-14 h-14 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
@@ -91,7 +91,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                     <button
                       type="button"
                       onClick={() => toggle(exp._id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E7E4DC] text-xs font-semibold text-[#0B192C] hover:bg-[#FAF9F6] cursor-pointer self-start"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:bg-[#F8FAFC] cursor-pointer self-start"
                     >
                       <span>{isOpen ? "Hide Details" : "View Responsibilities"}</span>
                       {isOpen ? (
@@ -113,7 +113,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                       {exp.skillsUsed.map((skill, i) => (
                         <span
                           key={i}
-                          className="px-2.5 py-1 rounded-md bg-[#FAF9F6] border border-[#E7E4DC] text-xs font-medium text-[#334155]"
+                          className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#334155]"
                         >
                           {skill}
                         </span>
@@ -130,7 +130,7 @@ export function ExperienceClient({ items }: { items: ExperienceItem[] }) {
                         transition={{ duration: 0.22 }}
                         className="overflow-hidden"
                       >
-                        <div className="mt-6 pt-6 border-t border-[#E7E4DC] grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="mt-6 pt-6 border-t border-[#E2E8F0] grid grid-cols-1 md:grid-cols-2 gap-6">
                           {exp.responsibilities.length > 0 && (
                             <div>
                               <h4 className="font-manrope text-xs font-semibold uppercase tracking-[0.15em] text-[#9F7A34] mb-2">

@@ -43,8 +43,8 @@ export default function AdminFooterPage() {
       {loading || !settings ? (
         <div className="p-8 text-sm text-[#64748B]">Loading footer settings...</div>
       ) : (
-        <form onSubmit={handleSave} className="max-w-4xl space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+        <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
                 Footer Short Bio
@@ -55,7 +55,7 @@ export default function AdminFooterPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, footerBio: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -69,7 +69,7 @@ export default function AdminFooterPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, copyrightText: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -88,7 +88,7 @@ export default function AdminFooterPage() {
                     ],
                   })
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Link</span>
@@ -98,7 +98,7 @@ export default function AdminFooterPage() {
             {(settings.footerQuickLinks || []).map((link, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] items-center"
+                className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] items-center"
               >
                 <input
                   type="text"
@@ -109,7 +109,7 @@ export default function AdminFooterPage() {
                     next[idx] = { ...link, label: e.target.value };
                     setSettings({ ...settings, footerQuickLinks: next });
                   }}
-                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <input
                   type="text"
@@ -120,7 +120,7 @@ export default function AdminFooterPage() {
                     next[idx] = { ...link, href: e.target.value };
                     setSettings({ ...settings, footerQuickLinks: next });
                   }}
-                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <label className="sm:col-span-1 flex items-center justify-center gap-1 text-xs">
                   <input
@@ -152,7 +152,7 @@ export default function AdminFooterPage() {
             ))}
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
               Legal Pages Content
             </h2>
@@ -166,7 +166,7 @@ export default function AdminFooterPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, privacyPolicyContent: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
             <div>
@@ -179,19 +179,24 @@ export default function AdminFooterPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, termsContent: e.target.value })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 cursor-pointer"
-          >
-            <Save className="w-4 h-4" />
-            <span>{saving ? "Saving..." : "Save Footer & Legal Settings"}</span>
-          </button>
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+            <p className="text-xs text-[#64748B] hidden sm:block">
+              Updates footer navigation, bio, and legal pages.
+            </p>
+            <button
+              type="submit"
+              disabled={saving}
+              className="ml-auto inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-semibold hover:bg-[#102542] disabled:opacity-60 transition cursor-pointer"
+            >
+              <Save className="w-4 h-4 text-[#C9A45C]" />
+              <span>{saving ? "Saving..." : "Save Footer & Legal Settings"}</span>
+            </button>
+          </div>
         </form>
       )}
     </AdminShell>

@@ -22,7 +22,7 @@ export default async function PublicLayout({
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <ScrollProgressBar />
       <Navbar profile={profile} settings={settings} />
       <PublicMain>{children}</PublicMain>

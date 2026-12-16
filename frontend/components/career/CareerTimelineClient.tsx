@@ -54,7 +54,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
 
         {/* Year & Stage Navigation Controls */}
         {entries.length > 0 && (
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-5 mb-10 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 mb-10 space-y-4">
             <div>
               <p className="text-xs font-manrope font-semibold uppercase tracking-[0.15em] text-[#64748B] mb-2">
                 Jump by Year
@@ -68,7 +68,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                       selectedYear === yr
                         ? "bg-[#0B192C] text-white"
-                        : "bg-[#FAF9F6] text-[#334155] border border-[#E7E4DC] hover:border-[#B8924A]"
+                        : "bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] hover:border-[#B8924A]"
                     }`}
                   >
                     {yr}
@@ -90,7 +90,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
                       selectedStage === stage
                         ? "bg-[#B8924A] text-white"
-                        : "bg-[#FAF9F6] text-[#475569] border border-[#E7E4DC] hover:border-[#B8924A]"
+                        : "bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] hover:border-[#B8924A]"
                     }`}
                   >
                     {stage}
@@ -107,7 +107,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
             description="No milestones match the selected filter, or timeline entries have not been added yet."
           />
         ) : (
-          <div className="relative pl-6 md:pl-10 border-l-2 border-[#E7E4DC] space-y-8">
+          <div className="relative pl-6 md:pl-10 border-l-2 border-[#E2E8F0] space-y-8">
             {filtered.map((entry, idx) => {
               const isExpanded = Boolean(expandedIds[entry._id]);
               return (
@@ -126,7 +126,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                     }`}
                   />
 
-                  <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300">
+                  <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 shadow-xs hover:shadow-md hover:border-[#C9A45C]/80 transition-all duration-300">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
@@ -169,7 +169,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                       <button
                         type="button"
                         onClick={() => toggleExpand(entry._id)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E7E4DC] text-xs font-semibold text-[#0B192C] hover:bg-[#FAF9F6] transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:bg-[#F8FAFC] transition cursor-pointer"
                       >
                         <span>{isExpanded ? "Collapse" : "Read Details"}</span>
                         {isExpanded ? (
@@ -193,7 +193,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                           transition={{ duration: 0.25 }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-6 pt-6 border-t border-[#E7E4DC] grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="mt-6 pt-6 border-t border-[#E2E8F0] grid grid-cols-1 md:grid-cols-2 gap-6">
                             {entry.responsibilities.length > 0 && (
                               <div>
                                 <h4 className="font-manrope text-xs font-semibold uppercase tracking-[0.15em] text-[#9F7A34] mb-2">
@@ -254,7 +254,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                                   key={i}
                                   src={resolveAssetUrl(img)}
                                   alt={`${entry.title} visual ${i + 1}`}
-                                  className="w-full h-44 object-cover rounded-xl border border-[#E7E4DC]"
+                                  className="w-full h-44 object-cover rounded-xl border border-[#E2E8F0]"
                                 />
                               ))}
                             </div>
@@ -268,7 +268,7 @@ export function CareerTimelineClient({ entries }: { entries: CareerTimelineItem[
                                   href={resolveAssetUrl(doc.url)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#FAF9F6] border border-[#E7E4DC] text-xs font-medium text-[#0B192C] hover:border-[#B8924A]"
+                                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#0B192C] hover:border-[#B8924A]"
                                 >
                                   <FileText className="w-3.5 h-3.5 text-[#B8924A]" />
                                   <span>{doc.label}</span>

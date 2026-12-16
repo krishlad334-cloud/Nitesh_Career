@@ -203,7 +203,7 @@ export function CrudManager<T extends { _id: string }>({
   return (
     <div className="space-y-6">
       {/* Toolbar */}
-      <div className="rounded-2xl bg-white border border-[#E7E4DC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-1 flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -215,7 +215,7 @@ export function CrudManager<T extends { _id: string }>({
                 setPage(1);
               }}
               placeholder={`Search ${itemLabel.toLowerCase()}...`}
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#B8924A]"
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm focus:outline-none focus:border-[#B8924A]"
             />
           </div>
           {filterOptions && (
@@ -225,7 +225,7 @@ export function CrudManager<T extends { _id: string }>({
                 setFilterValue(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             >
               <option value="all">All Categories</option>
               {filterOptions.map((opt) => (
@@ -248,7 +248,7 @@ export function CrudManager<T extends { _id: string }>({
       </div>
 
       {/* Table */}
-      <div className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden">
+      <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
         {loading ? (
           <div className="p-10 text-center text-sm text-[#64748B]">Loading...</div>
         ) : items.length === 0 ? (
@@ -258,7 +258,7 @@ export function CrudManager<T extends { _id: string }>({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FAF9F6] border-b border-[#E7E4DC] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
+              <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
                 <tr>
                   <th className="px-5 py-3.5">Title / Name</th>
                   {badgeField && <th className="px-5 py-3.5">Category / Stage</th>}
@@ -266,13 +266,13 @@ export function CrudManager<T extends { _id: string }>({
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1EDE3]">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {items.map((item) => {
                   const isVisible = Boolean(
                     (item as unknown as Record<string, unknown>)[String(visibilityField)]
                   );
                   return (
-                    <tr key={item._id} className="hover:bg-[#FAF9F6]/60">
+                    <tr key={item._id} className="hover:bg-[#F8FAFC]/60">
                       <td className="px-5 py-4">
                         <p className="font-semibold text-[#0B192C]">
                           {String(item[titleField] || "")}
@@ -313,7 +313,7 @@ export function CrudManager<T extends { _id: string }>({
                           <button
                             type="button"
                             onClick={() => openEdit(item)}
-                            className="p-2 rounded-lg border border-[#E7E4DC] text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
+                            className="p-2 rounded-lg border border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
                             title="Edit"
                           >
                             <Edit3 className="w-4 h-4" />
@@ -321,7 +321,7 @@ export function CrudManager<T extends { _id: string }>({
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(item)}
-                            className="p-2 rounded-lg border border-[#E7E4DC] text-red-600 hover:bg-red-50 cursor-pointer"
+                            className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer"
                             title="Delete"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -343,7 +343,7 @@ export function CrudManager<T extends { _id: string }>({
             type="button"
             disabled={page <= 1}
             onClick={() => setPage((p) => p - 1)}
-            className="px-3.5 py-1.5 rounded-lg border border-[#E7E4DC] bg-white text-xs font-medium disabled:opacity-40"
+            className="px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium disabled:opacity-40"
           >
             Previous
           </button>
@@ -354,7 +354,7 @@ export function CrudManager<T extends { _id: string }>({
             type="button"
             disabled={page >= totalPages}
             onClick={() => setPage((p) => p + 1)}
-            className="px-3.5 py-1.5 rounded-lg border border-[#E7E4DC] bg-white text-xs font-medium disabled:opacity-40"
+            className="px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium disabled:opacity-40"
           >
             Next
           </button>
@@ -368,7 +368,7 @@ export function CrudManager<T extends { _id: string }>({
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="max-w-2xl w-full bg-white rounded-2xl border border-[#E7E4DC] max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl"
+            className="max-w-2xl w-full bg-white rounded-2xl border border-[#E2E8F0] max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-6">
@@ -378,7 +378,7 @@ export function CrudManager<T extends { _id: string }>({
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-[#FAF9F6]"
+                className="p-1.5 rounded-lg hover:bg-[#F8FAFC]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -436,7 +436,7 @@ export function CrudManager<T extends { _id: string }>({
                         onChange={(e) =>
                           setFormState((prev) => ({ ...prev, [f.name]: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                       >
                         {(f.options || []).map((opt) => (
                           <option key={opt} value={opt}>
@@ -465,7 +465,7 @@ export function CrudManager<T extends { _id: string }>({
                         onChange={(e) =>
                           setFormState((prev) => ({ ...prev, [f.name]: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                       />
                     </div>
                   );
@@ -484,17 +484,17 @@ export function CrudManager<T extends { _id: string }>({
                       onChange={(e) =>
                         setFormState((prev) => ({ ...prev, [f.name]: e.target.value }))
                       }
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                     />
                   </div>
                 );
               })}
 
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#E7E4DC]">
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#E2E8F0]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2.5 rounded-lg border border-[#E7E4DC] text-sm font-medium text-[#334155] cursor-pointer"
+                  className="px-4 py-2.5 rounded-lg border border-[#E2E8F0] text-sm font-medium text-[#334155] cursor-pointer"
                 >
                   Cancel
                 </button>

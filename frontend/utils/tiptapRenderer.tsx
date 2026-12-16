@@ -83,7 +83,7 @@ function renderNode(node: TiptapNode, key: string): React.ReactNode {
     case "hardBreak":
       return <br key={key} />;
     case "horizontalRule":
-      return <hr key={key} className="my-8 border-[#E7E4DC]" />;
+      return <hr key={key} className="my-8 border-[#E2E8F0]" />;
     case "image": {
       const src = resolveAssetUrl(String(node.attrs?.src || ""));
       const alt = String(node.attrs?.alt || "Article illustration");
@@ -91,7 +91,7 @@ function renderNode(node: TiptapNode, key: string): React.ReactNode {
       if (!src) return null;
       return (
         <figure key={key} className="my-6">
-          <img src={src} alt={alt} className="w-full rounded-xl border border-[#E7E4DC]" />
+          <img src={src} alt={alt} className="w-full rounded-xl border border-[#E2E8F0]" />
           {(title || alt) && (
             <figcaption className="mt-2 text-center text-xs text-[#64748B]">
               {title || alt}

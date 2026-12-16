@@ -27,7 +27,7 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
               <FadeUp
                 key={proj._id}
                 delay={idx * 0.04}
-                className="rounded-2xl bg-white border border-[#E7E4DC] p-7 md:p-10 shadow-xs space-y-6"
+                className="rounded-2xl bg-white border border-[#E2E8F0] p-7 md:p-10 shadow-xs space-y-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
@@ -54,7 +54,7 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
                   {proj.problemStatement && (
-                    <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] p-5">
+                    <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5">
                       <h3 className="font-manrope text-xs font-semibold uppercase tracking-[0.15em] text-[#9F7A34] mb-2">
                         Problem Statement
                       </h3>
@@ -64,7 +64,7 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
                     </div>
                   )}
                   {proj.approach && (
-                    <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] p-5">
+                    <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5">
                       <h3 className="font-manrope text-xs font-semibold uppercase tracking-[0.15em] text-[#9F7A34] mb-2">
                         Approach
                       </h3>
@@ -74,7 +74,7 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
                     </div>
                   )}
                   {proj.solution && (
-                    <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] p-5">
+                    <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5">
                       <h3 className="font-manrope text-xs font-semibold uppercase tracking-[0.15em] text-[#9F7A34] mb-2">
                         Solution
                       </h3>
@@ -120,7 +120,7 @@ export function ProjectsClient({ projects }: { projects: ProjectItem[] }) {
                         href={resolveAssetUrl(d.url)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E7E4DC] text-xs font-semibold text-[#0B192C] hover:border-[#B8924A]"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:border-[#B8924A]"
                       >
                         <FileText className="w-3.5 h-3.5 text-[#B8924A]" />
                         <span>{d.label}</span>

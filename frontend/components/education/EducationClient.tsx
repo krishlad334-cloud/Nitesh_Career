@@ -46,7 +46,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   activeCategory === cat
                     ? "bg-[#0B192C] text-white"
-                    : "bg-white border border-[#E7E4DC] text-[#334155] hover:border-[#B8924A]"
+                    : "bg-white border border-[#E2E8F0] text-[#334155] hover:border-[#B8924A]"
                 }`}
               >
                 {cat}
@@ -66,7 +66,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
               <FadeUp
                 key={edu._id}
                 delay={idx * 0.04}
-                className="rounded-2xl bg-white border border-[#E7E4DC] p-6 md:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#C9A45C] transition-all duration-300"
+                className="rounded-2xl bg-white border border-[#E2E8F0] p-6 md:p-8 flex flex-col md:flex-row md:items-start justify-between gap-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 hover:border-[#C9A45C] transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-[#0B192C] text-[#C9A45C] flex items-center justify-center shrink-0">
@@ -112,7 +112,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
                       <button
                         type="button"
                         onClick={() => setPreviewItem(edu)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E7E4DC] text-xs font-semibold text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E2E8F0] text-xs font-semibold text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Preview Certificate</span>
@@ -146,7 +146,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
               {withCertificates.map((cert) => (
                 <div
                   key={`gal-${cert._id}`}
-                  className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden shadow-xs"
+                  className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden shadow-xs"
                 >
                   {cert.certificateImageUrl ? (
                     <img
@@ -156,7 +156,7 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
                       onClick={() => setPreviewItem(cert)}
                     />
                   ) : (
-                    <div className="w-full h-40 bg-[#FAF9F6] flex items-center justify-center text-[#B8924A]">
+                    <div className="w-full h-40 bg-[#F8FAFC] flex items-center justify-center text-[#B8924A]">
                       <FileText className="w-10 h-10" />
                     </div>
                   )}
@@ -183,20 +183,20 @@ export function EducationClient({ items }: { items: EducationItem[] }) {
             className="max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 border-b border-[#E7E4DC] flex items-center justify-between">
+            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
               <h3 className="font-editorial text-lg font-bold text-[#0B192C]">
                 {previewItem.qualificationName}
               </h3>
               <button
                 type="button"
                 onClick={() => setPreviewItem(null)}
-                className="p-1.5 rounded-lg hover:bg-[#FAF9F6]"
+                className="p-1.5 rounded-lg hover:bg-[#F8FAFC]"
                 aria-label="Close certificate preview"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-4 bg-[#FAF9F6] max-h-[80vh] overflow-auto">
+            <div className="p-4 bg-[#F8FAFC] max-h-[80vh] overflow-auto">
               <img
                 src={resolveAssetUrl(previewItem.certificateImageUrl)}
                 alt={previewItem.qualificationName}

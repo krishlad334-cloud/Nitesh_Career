@@ -95,7 +95,7 @@ export default function AdminMediaPage() {
       description="Upload, preview, search, and manage images and PDF documents."
     >
       <div className="space-y-6">
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[200px]">
               <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -104,14 +104,14 @@ export default function AdminMediaPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search filenames or alt text..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="px-3 py-2 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             >
               <option value="all">All Categories</option>
               <option value="general">General</option>
@@ -142,7 +142,7 @@ export default function AdminMediaPage() {
         {loading ? (
           <div className="p-10 text-center text-sm text-[#64748B]">Loading media...</div>
         ) : items.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-12 text-center text-sm text-[#64748B]">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-12 text-center text-sm text-[#64748B]">
             No media files uploaded yet.
           </div>
         ) : (
@@ -150,14 +150,14 @@ export default function AdminMediaPage() {
             {items.map((item) => (
               <div
                 key={item._id}
-                className="rounded-2xl bg-white border border-[#E7E4DC] overflow-hidden flex flex-col justify-between"
+                className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden flex flex-col justify-between"
               >
                 {item.resourceType === "raw" ? (
                   <a
                     href={resolveAssetUrl(item.url)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-44 bg-[#FAF9F6] flex flex-col items-center justify-center text-[#9F7A34] p-4"
+                    className="h-44 bg-[#F8FAFC] flex flex-col items-center justify-center text-[#9F7A34] p-4"
                   >
                     <FileText className="w-10 h-10 mb-2" />
                     <span className="text-xs font-semibold">Open PDF</span>
@@ -166,7 +166,7 @@ export default function AdminMediaPage() {
                   <img
                     src={resolveAssetUrl(item.url)}
                     alt={item.altText || item.filename}
-                    className="w-full h-44 object-cover border-b border-[#E7E4DC]"
+                    className="w-full h-44 object-cover border-b border-[#E2E8F0]"
                   />
                 )}
                 <div className="p-4 space-y-2">

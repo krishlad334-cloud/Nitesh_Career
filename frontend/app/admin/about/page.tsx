@@ -59,7 +59,7 @@ export default function AdminAboutPage() {
         <div className="p-8 text-sm text-[#64748B]">Loading About Me content...</div>
       ) : (
         <form onSubmit={handleSave} className="max-w-5xl mx-auto space-y-6">
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
                 Editorial Headline *
@@ -69,7 +69,7 @@ export default function AdminAboutPage() {
                 required
                 value={form.headline}
                 onChange={(e) => setForm({ ...form, headline: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
 
@@ -94,7 +94,7 @@ export default function AdminAboutPage() {
                   rows={3}
                   value={String(form[field.key] || "")}
                   onChange={(e) => setForm({ ...form, [field.key]: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
                 />
               </div>
             ))}
@@ -115,13 +115,13 @@ export default function AdminAboutPage() {
                       .filter(Boolean),
                   })
                 }
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
               />
             </div>
           </div>
 
           {/* Dynamic Content Blocks */}
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
                 Editorial Content Blocks
@@ -137,7 +137,7 @@ export default function AdminAboutPage() {
                     ],
                   })
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Block</span>
@@ -147,7 +147,7 @@ export default function AdminAboutPage() {
             {(form.contentBlocks || []).map((block, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-[#FAF9F6] border border-[#E7E4DC] space-y-3"
+                className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <input
@@ -159,7 +159,7 @@ export default function AdminAboutPage() {
                       next[idx] = { ...block, heading: e.target.value };
                       setForm({ ...form, contentBlocks: next });
                     }}
-                    className="flex-1 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                    className="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                   />
                   <button
                     type="button"
@@ -183,7 +183,7 @@ export default function AdminAboutPage() {
                     next[idx] = { ...block, body: e.target.value };
                     setForm({ ...form, contentBlocks: next });
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <MediaUploadButton
                   value={block.imageUrl || ""}
@@ -200,7 +200,7 @@ export default function AdminAboutPage() {
           </div>
 
           {/* Important Milestones */}
-          <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4">
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
                 Important Milestones
@@ -216,7 +216,7 @@ export default function AdminAboutPage() {
                     ],
                   })
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Milestone</span>
@@ -226,7 +226,7 @@ export default function AdminAboutPage() {
             {(form.importantMilestones || []).map((m, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 rounded-xl bg-[#FAF9F6] border border-[#E7E4DC]"
+                className="grid grid-cols-1 sm:grid-cols-12 gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
               >
                 <input
                   type="text"
@@ -237,7 +237,7 @@ export default function AdminAboutPage() {
                     next[idx] = { ...m, year: e.target.value };
                     setForm({ ...form, importantMilestones: next });
                   }}
-                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <input
                   type="text"
@@ -248,7 +248,7 @@ export default function AdminAboutPage() {
                     next[idx] = { ...m, title: e.target.value };
                     setForm({ ...form, importantMilestones: next });
                   }}
-                  className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-4 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <input
                   type="text"
@@ -259,7 +259,7 @@ export default function AdminAboutPage() {
                     next[idx] = { ...m, summary: e.target.value };
                     setForm({ ...form, importantMilestones: next });
                   }}
-                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-sm"
+                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-sm"
                 />
                 <button
                   type="button"
@@ -277,7 +277,7 @@ export default function AdminAboutPage() {
             ))}
           </div>
 
-          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E7E4DC] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
             <p className="text-xs text-[#64748B] hidden sm:block">
               Updates your About Me page narrative and milestones immediately.
             </p>

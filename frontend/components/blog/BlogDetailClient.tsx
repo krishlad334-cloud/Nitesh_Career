@@ -43,6 +43,11 @@ export function BlogDetailClient({
     );
   };
 
+  const shareToWhatsApp = () => {
+    const text = encodeURIComponent(`${blog.title} — ${window.location.href}`);
+    window.open(`https://wa.me/?text=${text}`, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <article className="py-12 md:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -79,7 +84,7 @@ export function BlogDetailClient({
             </p>
           )}
 
-          <div className="pt-4 border-t border-[#E7E4DC] flex flex-wrap items-center justify-between gap-4 text-sm text-[#64748B]">
+          <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-4 text-sm text-[#64748B]">
             <div>
               By <span className="font-semibold text-[#0B192C]">{blog.authorName}</span>
               {blog.updatedAt && (
@@ -89,19 +94,26 @@ export function BlogDetailClient({
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={shareToLinkedIn}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] bg-white text-xs font-medium text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
-                <span>Share on LinkedIn</span>
+                <span>LinkedIn</span>
+              </button>
+              <button
+                type="button"
+                onClick={shareToWhatsApp}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0B192C] hover:border-emerald-500 cursor-pointer"
+              >
+                <span>WhatsApp</span>
               </button>
               <button
                 type="button"
                 onClick={copyShareLink}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E7E4DC] bg-white text-xs font-medium text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0B192C] hover:border-[#B8924A] cursor-pointer"
               >
                 <span>Copy Link</span>
               </button>
@@ -110,7 +122,7 @@ export function BlogDetailClient({
         </header>
 
         {blog.featuredImage && (
-          <div className="mb-10 rounded-2xl overflow-hidden border border-[#E7E4DC] bg-white">
+          <div className="mb-10 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white">
             <img
               src={resolveAssetUrl(blog.featuredImage)}
               alt={blog.featuredImageAlt || blog.title}
@@ -119,17 +131,17 @@ export function BlogDetailClient({
           </div>
         )}
 
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6 sm:p-10 md:p-12 shadow-xs">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-10 md:p-12 shadow-xs">
           <TiptapContentRenderer contentJson={blog.contentJson} />
 
           {blog.tags && blog.tags.length > 0 && (
-            <div className="mt-10 pt-6 border-t border-[#E7E4DC] flex flex-wrap items-center gap-2">
+            <div className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-wrap items-center gap-2">
               <Tag className="w-4 h-4 text-[#B8924A]" />
               {blog.tags.map((tag) => (
                 <Link
                   key={tag}
                   href={`/blog?tag=${encodeURIComponent(tag)}`}
-                  className="px-3 py-1 rounded-md bg-[#FAF9F6] border border-[#E7E4DC] text-xs font-medium text-[#334155] hover:border-[#B8924A]"
+                  className="px-3 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#334155] hover:border-[#B8924A]"
                 >
                   #{tag}
                 </Link>
@@ -144,7 +156,7 @@ export function BlogDetailClient({
             {previous ? (
               <Link
                 href={`/blog/${previous.slug}`}
-                className="rounded-xl bg-white border border-[#E7E4DC] p-5 hover:border-[#B8924A] transition"
+                className="rounded-xl bg-white border border-[#E2E8F0] p-5 hover:border-[#B8924A] transition"
               >
                 <span className="inline-flex items-center gap-1 text-xs text-[#64748B]">
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -160,7 +172,7 @@ export function BlogDetailClient({
             {next && (
               <Link
                 href={`/blog/${next.slug}`}
-                className="rounded-xl bg-white border border-[#E7E4DC] p-5 text-right hover:border-[#B8924A] transition"
+                className="rounded-xl bg-white border border-[#E2E8F0] p-5 text-right hover:border-[#B8924A] transition"
               >
                 <span className="inline-flex items-center justify-end gap-1 text-xs text-[#64748B]">
                   Next Article
@@ -185,7 +197,7 @@ export function BlogDetailClient({
                 <Link
                   key={item._id}
                   href={`/blog/${item.slug}`}
-                  className="rounded-xl bg-white border border-[#E7E4DC] p-5 hover:border-[#C9A45C] transition"
+                  className="rounded-xl bg-white border border-[#E2E8F0] p-5 hover:border-[#C9A45C] transition"
                 >
                   <p className="text-xs text-[#9F7A34] font-semibold mb-1.5">
                     {item.readingTimeMinutes} min read

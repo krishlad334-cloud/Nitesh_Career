@@ -34,7 +34,7 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { clearAdminToken } from "@/lib/api";
-import { authService } from "@/services";
+import { analyticsService, authService } from "@/services";
 import type { AdminUser } from "@/types";
 
 const SIDEBAR_GROUPS = [
@@ -102,6 +102,7 @@ export function AdminShell({
   const [checking, setChecking] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuQuery, setMenuQuery] = useState("");
+  const [unreadCount, setUnreadCount] = useState<number>(0);
 
   useEffect(() => {
     let active = true;
@@ -111,6 +112,12 @@ export function AdminShell({
         if (!active) return;
         setAdmin(res.data.data);
         setChecking(false);
+        analyticsService
+          .getDashboard()
+          .then((dash) => {
+            if (active) setUnreadCount(dash.data?.data?.counts?.unreadMessages ?? 0);
+          })
+          .catch(() => undefined);
       })
       .catch(() => {
         if (!active) return;
@@ -145,9 +152,9 @@ export function AdminShell({
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 rounded-full border-2 border-[#E7E4DC] border-t-[#0B192C] animate-spin mx-auto" />
+          <div className="w-10 h-10 rounded-full border-2 border-[#E2E8F0] border-t-[#0B192C] animate-spin mx-auto" />
           <p className="text-xs font-manrope uppercase tracking-[0.2em] text-[#64748B]">
             Verifying Admin Session...
           </p>
@@ -250,7 +257,20 @@ export function AdminShell({
                       />
                       <span className="truncate">{item.label}</span>
                     </span>
-                    {active && <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-90" />}
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      {item.href === "/admin/messages" && unreadCount > 0 && (
+                        <span
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
+                            active
+                              ? "bg-white text-[#0B192C]"
+                              : "bg-[#B8924A] text-white"
+                          }`}
+                        >
+                          {unreadCount}
+                        </span>
+                      )}
+                      {active && <ChevronRight className="w-3.5 h-3.5 opacity-90" />}
+                    </span>
                   </Link>
                 );
               })}
@@ -283,7 +303,7 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F6F5F0]">
+    <div className="min-h-screen flex bg-[#F8FAFC]">
       {/* Desktop Sidebar (fixed full viewport height) */}
       <aside className="hidden lg:block fixed inset-y-0 left-0 z-40 w-72">
         {sidebarContent}
@@ -303,13 +323,13 @@ export function AdminShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col lg:pl-72">
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E4DC] px-4 sm:px-6 lg:px-8 py-3.5 shadow-[0_2px_10px_rgba(11,25,44,0.03)]">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-3.5 shadow-[0_2px_10px_rgba(11,25,44,0.03)]">
           <div className="w-full max-w-[1320px] mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden p-2 rounded-xl border border-[#E7E4DC] bg-[#FAF9F6] text-[#0B192C] hover:border-[#B8924A] cursor-pointer shrink-0"
+                className="lg:hidden p-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0B192C] hover:border-[#B8924A] cursor-pointer shrink-0"
                 aria-label="Open admin menu"
               >
                 <Menu className="w-5 h-5" />

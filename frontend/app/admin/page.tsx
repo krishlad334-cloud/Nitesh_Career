@@ -4,6 +4,7 @@ import {
   Award,
   BookOpen,
   Briefcase,
+  CheckCircle2,
   Compass,
   FileCheck2,
   FileEdit,
@@ -67,10 +68,10 @@ export default function AdminDashboardPage() {
     >
       {loading ? (
         <div className="space-y-6">
-          <div className="h-24 rounded-2xl bg-white border border-[#E7E4DC] animate-pulse" />
+          <div className="h-24 rounded-2xl bg-white border border-[#E2E8F0] animate-pulse" />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-24 rounded-2xl bg-white border border-[#E7E4DC] animate-pulse" />
+              <div key={i} className="h-24 rounded-2xl bg-white border border-[#E2E8F0] animate-pulse" />
             ))}
           </div>
         </div>
@@ -129,7 +130,7 @@ export default function AdminDashboardPage() {
                   className={`group rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md hover:border-[#B8924A] ${
                     card.highlight
                       ? "bg-[#0B192C] text-white border-[#0B192C]"
-                      : "bg-white border-[#E7E4DC]"
+                      : "bg-white border-[#E2E8F0]"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -156,9 +157,70 @@ export default function AdminDashboardPage() {
             })}
           </div>
 
+          {/* Portfolio Launch Readiness */}
+          <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 className="font-editorial text-lg font-bold text-[#0B192C]">
+                  Portfolio Launch Readiness
+                </h2>
+                <p className="text-xs text-[#64748B]">
+                  Quick checklist before sharing your portfolio publicly
+                </p>
+              </div>
+              <span className="text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#9F7A34] bg-[#F6EFE0] px-2.5 py-1 rounded-full">
+                Action Guide
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                {
+                  title: "Update Account Password",
+                  hint: "Replace default Admin@123456",
+                  href: "/admin/account",
+                  done: false,
+                },
+                {
+                  title: "Verify Profile & Portrait",
+                  hint: "Upload portrait & real phone",
+                  href: "/admin/profile",
+                  done: false,
+                },
+                {
+                  title: "Replace Demo Content",
+                  hint: "Edit [Demo Placeholder] entries",
+                  href: "/admin/about",
+                  done: (counts?.publishedBlogs ?? 0) > 1,
+                },
+                {
+                  title: "Official Resume PDF",
+                  hint: "Upload PDF or test fallback",
+                  href: "/admin/resume",
+                  done: (counts?.experienceRecords ?? 0) > 0,
+                },
+              ].map((step) => (
+                <Link
+                  key={step.title}
+                  href={step.href}
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 hover:border-[#B8924A] hover:bg-white transition flex items-start gap-2.5"
+                >
+                  <CheckCircle2
+                    className={`w-4 h-4 shrink-0 mt-0.5 ${
+                      step.done ? "text-emerald-600" : "text-[#B8924A]"
+                    }`}
+                  />
+                  <div>
+                    <p className="text-xs font-semibold text-[#0B192C]">{step.title}</p>
+                    <p className="text-[11px] text-[#64748B] mt-0.5">{step.hint}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Content Summary Chart & Recent Activities */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E7E4DC] p-6">
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6">
               <h2 className="font-editorial text-xl font-bold text-[#0B192C] mb-1">
                 Content Distribution Across Modules
               </h2>
@@ -168,7 +230,7 @@ export default function AdminDashboardPage() {
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data?.contentDistribution || []}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E7E4DC" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                     <XAxis dataKey="module" tick={{ fontSize: 11 }} />
                     <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                     <Tooltip />
@@ -178,7 +240,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E7E4DC] p-6">
+            <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E2E8F0] p-6">
               <h2 className="font-editorial text-xl font-bold text-[#0B192C] mb-4">
                 Recent Admin Activities
               </h2>
@@ -187,7 +249,7 @@ export default function AdminDashboardPage() {
                   {data.recentActivities.map((act) => (
                     <div
                       key={act._id}
-                      className="rounded-lg bg-[#FAF9F6] border border-[#E7E4DC] px-3.5 py-2.5"
+                      className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-3.5 py-2.5"
                     >
                       <div className="flex items-center justify-between text-[11px] text-[#64748B]">
                         <span className="font-semibold text-[#9F7A34]">
@@ -207,7 +269,7 @@ export default function AdminDashboardPage() {
 
           {/* Recent Contact Enquiries & Latest Published Blogs */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6">
+            <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
                   Recent Contact Enquiries
@@ -225,7 +287,7 @@ export default function AdminDashboardPage() {
                     <Link
                       key={msg._id}
                       href="/admin/messages"
-                      className="block rounded-xl border border-[#E7E4DC] p-3.5 hover:border-[#B8924A] transition"
+                      className="block rounded-xl border border-[#E2E8F0] p-3.5 hover:border-[#B8924A] transition"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <p className="font-semibold text-sm text-[#0B192C]">
@@ -248,7 +310,7 @@ export default function AdminDashboardPage() {
               )}
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#E7E4DC] p-6">
+            <div className="rounded-2xl bg-white border border-[#E2E8F0] p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
                   Latest Published Blogs
@@ -266,7 +328,7 @@ export default function AdminDashboardPage() {
                     <Link
                       key={blog._id}
                       href={`/admin/blogs/${blog._id}`}
-                      className="block rounded-xl border border-[#E7E4DC] p-3.5 hover:border-[#B8924A] transition"
+                      className="block rounded-xl border border-[#E2E8F0] p-3.5 hover:border-[#B8924A] transition"
                     >
                       <p className="font-semibold text-sm text-[#0B192C]">
                         {blog.title}

@@ -85,7 +85,7 @@ export function MediaUploadButton({
         <button
           type="button"
           onClick={() => setLibraryOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E7E4DC] bg-white text-xs font-medium text-[#334155] hover:border-[#B8924A] cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#334155] hover:border-[#B8924A] cursor-pointer"
         >
           <FolderOpen className="w-3.5 h-3.5" />
           <span>Choose from Library</span>
@@ -103,7 +103,7 @@ export function MediaUploadButton({
       </div>
 
       {value && (
-        <div className="flex items-center gap-3 p-2 rounded-lg bg-[#FAF9F6] border border-[#E7E4DC]">
+        <div className="flex items-center gap-3 p-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
           {value.toLowerCase().endsWith(".pdf") ? (
             <span className="text-xs font-medium text-[#0B192C] truncate">
               PDF: {value}
@@ -113,7 +113,7 @@ export function MediaUploadButton({
               <img
                 src={resolveAssetUrl(value)}
                 alt="Uploaded preview"
-                className="w-12 h-12 rounded object-cover border border-[#E7E4DC]"
+                className="w-12 h-12 rounded object-cover border border-[#E2E8F0]"
               />
               <span className="text-xs text-[#64748B] truncate flex-1">{value}</span>
             </>
@@ -127,7 +127,7 @@ export function MediaUploadButton({
           onClick={() => setLibraryOpen(false)}
         >
           <div
-            className="max-w-3xl w-full bg-white rounded-2xl border border-[#E7E4DC] p-6 max-h-[80vh] overflow-y-auto"
+            className="max-w-3xl w-full bg-white rounded-2xl border border-[#E2E8F0] p-6 max-h-[80vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
@@ -137,7 +137,7 @@ export function MediaUploadButton({
               <button
                 type="button"
                 onClick={() => setLibraryOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-[#FAF9F6]"
+                className="p-1.5 rounded-lg hover:bg-[#F8FAFC]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -156,10 +156,10 @@ export function MediaUploadButton({
                       onChange(item.url);
                       setLibraryOpen(false);
                     }}
-                    className="rounded-xl border border-[#E7E4DC] p-2 text-left hover:border-[#B8924A] transition cursor-pointer"
+                    className="rounded-xl border border-[#E2E8F0] p-2 text-left hover:border-[#B8924A] transition cursor-pointer"
                   >
                     {item.resourceType === "raw" ? (
-                      <div className="h-24 rounded bg-[#FAF9F6] flex items-center justify-center text-xs font-semibold text-[#9F7A34]">
+                      <div className="h-24 rounded bg-[#F8FAFC] flex items-center justify-center text-xs font-semibold text-[#9F7A34]">
                         PDF Document
                       </div>
                     ) : (

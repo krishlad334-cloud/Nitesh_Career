@@ -69,10 +69,10 @@ export default function AdminAccountPage() {
       title="Admin Account Settings"
       description="Manage your administrator credentials and security password."
     >
-      <div className="max-w-2xl space-y-6">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <form
           onSubmit={handleUpdateAccount}
-          className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4"
+          className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4"
         >
           <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
             Account Details
@@ -86,7 +86,7 @@ export default function AdminAccountPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             />
           </div>
           <div>
@@ -98,7 +98,7 @@ export default function AdminAccountPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             />
           </div>
           <button
@@ -113,7 +113,7 @@ export default function AdminAccountPage() {
 
         <form
           onSubmit={handleChangePassword}
-          className="rounded-2xl bg-white border border-[#E7E4DC] p-6 space-y-4"
+          className="rounded-2xl bg-white border border-[#E2E8F0] p-6 space-y-4"
         >
           <h2 className="font-editorial text-xl font-bold text-[#0B192C]">
             Change Password
@@ -127,7 +127,7 @@ export default function AdminAccountPage() {
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             />
           </div>
           <div>
@@ -140,7 +140,7 @@ export default function AdminAccountPage() {
               minLength={8}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             />
           </div>
           <div>
@@ -153,7 +153,7 @@ export default function AdminAccountPage() {
               minLength={8}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7E4DC] bg-[#FAF9F6] text-sm"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
             />
           </div>
           <button

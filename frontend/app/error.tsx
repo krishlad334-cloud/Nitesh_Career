@@ -11,8 +11,8 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-6 py-20 bg-[#FAF9F6]">
-      <div className="max-w-md w-full bg-white border border-[#E7E4DC] rounded-2xl p-8 text-center shadow-sm">
+    <div className="min-h-[70vh] flex items-center justify-center px-6 py-20 bg-[#F8FAFC]">
+      <div className="max-w-md w-full bg-white border border-[#E2E8F0] rounded-2xl p-8 text-center shadow-sm">
         <div className="w-12 h-12 rounded-full bg-amber-50 text-[#B8924A] flex items-center justify-center mx-auto mb-4">
           <AlertTriangle className="w-6 h-6" />
         </div>
@@ -32,7 +32,7 @@ export default function GlobalError({
           </button>
           <Link
             href="/"
-            className="inline-flex items-center px-5 py-2.5 rounded-lg border border-[#E7E4DC] text-sm font-medium text-[#1E293B] hover:bg-[#FAF9F6] transition"
+            className="inline-flex items-center px-5 py-2.5 rounded-lg border border-[#E2E8F0] text-sm font-medium text-[#1E293B] hover:bg-[#F8FAFC] transition"
           >
             Back Home
           </Link>

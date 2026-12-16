@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-6 py-24 bg-[#FAF9F6]">
+    <div className="min-h-[75vh] flex items-center justify-center px-6 py-24 bg-[#F8FAFC]">
       <div className="max-w-lg text-center">
         <p className="text-xs font-manrope uppercase tracking-[0.25em] text-[#B8924A] font-semibold mb-3">
           404 — Page Not Found

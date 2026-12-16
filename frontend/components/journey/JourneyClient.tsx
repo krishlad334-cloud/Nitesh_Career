@@ -47,7 +47,7 @@ export function JourneyClient({ stories }: { stories: LifeLessonItem[] }) {
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   selectedCategory === cat
                     ? "bg-[#0B192C] text-white"
-                    : "bg-white border border-[#E7E4DC] text-[#334155] hover:border-[#B8924A]"
+                    : "bg-white border border-[#E2E8F0] text-[#334155] hover:border-[#B8924A]"
                 }`}
               >
                 {cat}
@@ -75,7 +75,7 @@ export function JourneyClient({ stories }: { stories: LifeLessonItem[] }) {
                       className={`w-full text-left rounded-2xl border p-5 transition cursor-pointer ${
                         isSelected
                           ? "bg-[#0B192C] text-white border-[#0B192C] shadow-md"
-                          : "bg-white text-[#0B192C] border-[#E7E4DC] hover:border-[#C9A45C]"
+                          : "bg-white text-[#0B192C] border-[#E2E8F0] hover:border-[#C9A45C]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-xs mb-2">
@@ -110,7 +110,7 @@ export function JourneyClient({ stories }: { stories: LifeLessonItem[] }) {
 
             {/* Long-form Editorial Story View */}
             {activeStory && (
-              <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E7E4DC] p-7 md:p-10 shadow-xs space-y-6">
+              <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-7 md:p-10 shadow-xs space-y-6">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="px-3 py-1 rounded-full bg-[#F6EFE0] text-[#9F7A34] font-semibold">
                     {activeStory.category}
@@ -134,12 +134,12 @@ export function JourneyClient({ stories }: { stories: LifeLessonItem[] }) {
                   <img
                     src={resolveAssetUrl(activeStory.imageUrl)}
                     alt={activeStory.title}
-                    className="w-full max-h-80 object-cover rounded-xl border border-[#E7E4DC]"
+                    className="w-full max-h-80 object-cover rounded-xl border border-[#E2E8F0]"
                   />
                 )}
 
                 {activeStory.featuredQuote && (
-                  <blockquote className="rounded-xl bg-[#FAF9F6] border-l-4 border-[#B8924A] p-5 flex gap-3 items-start">
+                  <blockquote className="rounded-xl bg-[#F8FAFC] border-l-4 border-[#B8924A] p-5 flex gap-3 items-start">
                     <Quote className="w-5 h-5 text-[#B8924A] shrink-0 mt-1" />
                     <p className="font-editorial text-lg italic text-[#0B192C]">
                       “{activeStory.featuredQuote}”

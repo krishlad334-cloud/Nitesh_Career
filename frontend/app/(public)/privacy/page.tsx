@@ -17,7 +17,7 @@ export default async function PrivacyPage() {
     <div className="py-12 md:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow="Legal" title="Privacy Policy" />
-        <div className="rounded-2xl bg-white border border-[#E7E4DC] p-8 md:p-10 text-[#334155] leading-relaxed whitespace-pre-line">
+        <div className="rounded-2xl bg-white border border-[#E2E8F0] p-8 md:p-10 text-[#334155] leading-relaxed whitespace-pre-line">
           {settings?.privacyPolicyContent ||
             "Contact enquiries and newsletter email addresses submitted on this website are used solely to respond to your messages or share requested updates."}
         </div>

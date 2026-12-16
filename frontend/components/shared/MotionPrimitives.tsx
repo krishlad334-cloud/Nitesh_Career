@@ -168,7 +168,7 @@ export function EmptyState({
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3 }}
-      className="rounded-2xl border border-dashed border-[#D6D1C4] bg-white/80 p-10 text-center"
+      className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white/80 p-10 text-center"
     >
       <p className="font-editorial text-xl font-semibold text-[#0B192C] mb-2">
         {title}
