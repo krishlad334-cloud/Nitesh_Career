@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
 import rateLimit from 'express-rate-limit';
 import { ZodSchema } from 'zod';
 import { ROLES } from '../constants';
@@ -118,6 +119,7 @@ router.get('/health', (_req, res) => {
   res.status(200).json({
     success: true,
     status: 'ok',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString(),
   });
 });

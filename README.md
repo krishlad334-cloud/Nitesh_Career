@@ -76,7 +76,7 @@ Copy the example environment files and populate your credentials:
 ```env
 PORT=5000
 NODE_ENV=development
-MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/nitesh_portfolio
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.wty297g.mongodb.net/nitesh_portfolio?retryWrites=true&w=majority
 JWT_SECRET=replace-with-a-strong-random-secret-at-least-32-chars
 FRONTEND_URL=http://localhost:3000
 CLOUDINARY_CLOUD_NAME=
@@ -150,7 +150,7 @@ npm start
 
 ### Backend on Render
 1. Create a **Web Service** on Render pointing to the repository with **Root Directory** set to `backend` (or import `render.yaml`).
-2. **Build Command**: `npm install && npm run build`
+2. **Build Command**: `npm install --include=dev && npm run build`
 3. **Start Command**: `npm start`
 4. **Health Check Path**: `/api/health`
 5. Add environment variables: `NODE_ENV=production`, `PORT=5000`, `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL` (your Vercel domain), and Cloudinary keys.
