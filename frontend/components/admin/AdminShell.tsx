@@ -99,7 +99,6 @@ export function AdminShell({
   const pathname = usePathname();
   const router = useRouter();
   const [admin, setAdmin] = useState<AdminUser | null>(null);
-  const [checking, setChecking] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuQuery, setMenuQuery] = useState("");
   const [unreadCount, setUnreadCount] = useState<number>(0);
@@ -120,7 +119,6 @@ export function AdminShell({
       .then((res) => {
         if (!active) return;
         setAdmin(res.data.data);
-        setChecking(false);
         analyticsService
           .getDashboard()
           .then((dash) => {
@@ -158,19 +156,6 @@ export function AdminShell({
       items: grp.items.filter((item) => item.label.toLowerCase().includes(q)),
     })).filter((grp) => grp.items.length > 0);
   }, [menuQuery]);
-
-  if (checking) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
-        <div className="text-center space-y-3">
-          <div className="w-10 h-10 rounded-full border-2 border-[#E2E8F0] border-t-[#0B192C] animate-spin mx-auto" />
-          <p className="text-xs font-manrope uppercase tracking-[0.2em] text-[#64748B]">
-            Verifying Admin Session...
-          </p>
-        </div>
-      </div>
-    );
-  }
 
   const adminInitials = (admin?.name || "NM")
     .split(" ")
@@ -332,7 +317,7 @@ export function AdminShell({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col lg:pl-72">
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-3.5 shadow-[0_2px_10px_rgba(11,25,44,0.03)]">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 shadow-[0_2px_10px_rgba(11,25,44,0.03)]">
           <div className="w-full max-w-[1320px] mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <button
@@ -370,7 +355,7 @@ export function AdminShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8">
           <motion.div
             key={pathname}
             initial={{ opacity: 0, y: 8 }}
@@ -382,6 +367,69 @@ export function AdminShell({
           </motion.div>
         </main>
       </div>
+
+      {/* Mobile Admin App Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile Admin Navigation"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B192C]/96 backdrop-blur-xl border-t border-[#1B365D] shadow-[0_-8px_28px_rgba(8,18,33,0.35)] pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-5 items-center h-16 px-1.5">
+          {[
+            { label: "Home", href: "/admin", icon: LayoutDashboard, exact: true },
+            { label: "Profile", href: "/admin/profile", icon: User, exact: false },
+            { label: "Blogs", href: "/admin/blogs", icon: BookOpen, exact: false },
+            { label: "Inbox", href: "/admin/messages", icon: Mail, exact: false },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = tab.exact
+              ? pathname === tab.href
+              : pathname.startsWith(tab.href);
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                className={`relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition-all active:scale-95 ${
+                  active ? "text-[#C9A45C]" : "text-slate-300 hover:text-white"
+                }`}
+              >
+                <span
+                  className={`relative w-10 h-6 rounded-full flex items-center justify-center transition-colors ${
+                    active ? "bg-[#B8924A]/20 text-[#C9A45C]" : "bg-transparent"
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.3 : 1.9} />
+                  {tab.href === "/admin/messages" && unreadCount > 0 && (
+                    <span className="absolute -top-0.5 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-[#B8924A] text-white text-[9px] font-bold flex items-center justify-center leading-none">
+                      {unreadCount > 9 ? "9+" : unreadCount}
+                    </span>
+                  )}
+                </span>
+                <span
+                  className={`text-[10px] leading-none font-manrope ${
+                    active ? "font-bold text-[#C9A45C]" : "font-medium"
+                  }`}
+                >
+                  {tab.label}
+                </span>
+              </Link>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-300 hover:text-white transition-all active:scale-95 cursor-pointer"
+            aria-label="All admin modules"
+          >
+            <span className="w-10 h-6 rounded-full flex items-center justify-center">
+              <Menu className="w-[18px] h-[18px]" strokeWidth={2} />
+            </span>
+            <span className="text-[10px] leading-none font-manrope font-medium">
+              Menu
+            </span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }

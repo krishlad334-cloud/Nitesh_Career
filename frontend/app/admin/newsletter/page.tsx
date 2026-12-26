@@ -98,25 +98,16 @@ export default function AdminNewsletterPage() {
               <span>No newsletter subscribers found.</span>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
-                  <tr>
-                    <th className="px-5 py-3.5">Email Address</th>
-                    <th className="px-5 py-3.5">Status</th>
-                    <th className="px-5 py-3.5">Subscribed Date</th>
-                    <th className="px-5 py-3.5 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
-                  {subscribers.map((sub) => (
-                    <tr key={sub._id}>
-                      <td className="px-5 py-4 font-medium text-[#0B192C]">
-                        {sub.email}
-                      </td>
-                      <td className="px-5 py-4">
+            <>
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-[#E2E8F0]">
+                {subscribers.map((sub) => (
+                  <div key={`mob-${sub._id}`} className="p-4 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-medium text-sm text-[#0B192C] truncate">{sub.email}</p>
+                      <div className="flex items-center gap-2 mt-1">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${
                             sub.status === "subscribed"
                               ? "bg-emerald-50 text-emerald-700"
                               : "bg-slate-100 text-slate-600"
@@ -124,24 +115,69 @@ export default function AdminNewsletterPage() {
                         >
                           {sub.status}
                         </span>
-                      </td>
-                      <td className="px-5 py-4 text-xs text-[#64748B]">
-                        {formatDate(sub.subscribedAt)}
-                      </td>
-                      <td className="px-5 py-4 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(sub)}
-                          className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </td>
+                        <span className="text-[11px] text-[#64748B]">
+                          {formatDate(sub.subscribedAt)}
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(sub)}
+                      className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer shrink-0"
+                      aria-label={`Remove ${sub.email}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
+                    <tr>
+                      <th className="px-5 py-3.5">Email Address</th>
+                      <th className="px-5 py-3.5">Status</th>
+                      <th className="px-5 py-3.5">Subscribed Date</th>
+                      <th className="px-5 py-3.5 text-right">Actions</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0]">
+                    {subscribers.map((sub) => (
+                      <tr key={sub._id}>
+                        <td className="px-5 py-4 font-medium text-[#0B192C]">
+                          {sub.email}
+                        </td>
+                        <td className="px-5 py-4">
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${
+                              sub.status === "subscribed"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-slate-100 text-slate-600"
+                            }`}
+                          >
+                            {sub.status}
+                          </span>
+                        </td>
+                        <td className="px-5 py-4 text-xs text-[#64748B]">
+                          {formatDate(sub.subscribedAt)}
+                        </td>
+                        <td className="px-5 py-4 text-right">
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(sub)}
+                            className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </div>

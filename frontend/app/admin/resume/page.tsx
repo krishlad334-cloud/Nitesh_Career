@@ -188,7 +188,7 @@ export default function AdminResumePage() {
             </div>
           </div>
 
-          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex flex-wrap items-center justify-between gap-4">
+          <div className="sticky bottom-20 lg:bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex flex-wrap items-center justify-between gap-4">
             <ResumeDownloadButton label="Test Resume Download" resume={form} />
             <button
               type="submit"

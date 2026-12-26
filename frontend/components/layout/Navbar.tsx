@@ -77,16 +77,16 @@ export function Navbar({
     <header
       className={`${
         isSticky ? "fixed" : "absolute"
-      } top-0 left-0 right-0 z-40 px-3 sm:px-6 lg:px-10 pt-3 pb-1 pointer-events-none`}
+      } top-0 left-0 right-0 z-40 px-2.5 sm:px-6 lg:px-10 pt-2 sm:pt-3 pb-1 pointer-events-none`}
     >
       <div
         className={`w-full max-w-[1380px] mx-auto pointer-events-auto rounded-2xl border backdrop-blur-xl transition-all duration-300 px-3 sm:px-6 ${
           scrolled
-            ? "bg-white/92 border-[#CBD5E1] shadow-[0_14px_38px_rgba(11,25,44,0.14)]"
-            : "bg-white/88 border-white/60 shadow-[0_8px_30px_rgba(11,25,44,0.12)]"
+            ? "bg-white/94 border-[#CBD5E1] shadow-[0_14px_38px_rgba(11,25,44,0.14)]"
+            : "bg-white/90 border-white/60 shadow-[0_8px_30px_rgba(11,25,44,0.12)]"
         }`}
       >
-        <div className="relative min-h-[64px] sm:min-h-[68px] py-2 flex items-center justify-between gap-2.5 sm:gap-4">
+        <div className="relative min-h-[56px] sm:min-h-[68px] py-1.5 sm:py-2 flex items-center justify-between gap-2.5 sm:gap-4">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-none">
             {logoUrl ? (
               <img

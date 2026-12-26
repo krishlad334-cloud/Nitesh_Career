@@ -101,31 +101,31 @@ export default function AdminDashboardPage() {
                 Manage your portfolio & insights
               </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
               <Link
                 href="/admin/blogs/new"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B8924A] text-white text-xs font-semibold hover:bg-[#9F7A34] transition"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-[#B8924A] text-white text-xs font-semibold hover:bg-[#9F7A34] transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Write Article</span>
               </Link>
               <Link
                 href="/admin/profile"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
               >
                 <User className="w-3.5 h-3.5 text-[#C9A45C]" />
                 <span>Edit Profile</span>
               </Link>
               <Link
                 href="/admin/resume"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
               >
                 <FileCheck2 className="w-3.5 h-3.5 text-[#C9A45C]" />
                 <span>Resume</span>
               </Link>
               <Link
                 href="/admin/messages"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-medium text-slate-200 hover:border-[#C9A45C] hover:text-white transition"
               >
                 <Mail className="w-3.5 h-3.5 text-[#C9A45C]" />
                 <span>Inbox ({counts?.unreadMessages ?? 0})</span>
@@ -189,22 +189,22 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {[
                 {
-                  title: "Update Account Password",
-                  hint: "Replace default Admin@123456",
+                  title: "Manage Account Security",
+                  hint: "Update login credentials anytime",
                   href: "/admin/account",
-                  done: false,
+                  done: true,
                 },
                 {
                   title: "Verify Profile & Portrait",
-                  hint: "Upload portrait & real phone",
+                  hint: "Edit intro text, tags & photo",
                   href: "/admin/profile",
-                  done: false,
+                  done: true,
                 },
                 {
-                  title: "Replace Demo Content",
-                  hint: "Edit [Demo Placeholder] entries",
+                  title: "About Me & Story",
+                  hint: "Update biography & milestones",
                   href: "/admin/about",
-                  done: (counts?.publishedBlogs ?? 0) > 1,
+                  done: (counts?.publishedBlogs ?? 0) > 0,
                 },
                 {
                   title: "Official Resume PDF",

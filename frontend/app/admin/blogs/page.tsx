@@ -119,83 +119,150 @@ export default function AdminBlogsPage() {
               No blog articles found.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
-                  <tr>
-                    <th className="px-5 py-3.5">Title</th>
-                    <th className="px-5 py-3.5">Category</th>
-                    <th className="px-5 py-3.5">Status</th>
-                    <th className="px-5 py-3.5">Date</th>
-                    <th className="px-5 py-3.5 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
-                  {blogs.map((blog) => {
-                    const catName =
-                      typeof blog.category === "object" && blog.category
-                        ? blog.category.name
-                        : "—";
-                    return (
-                      <tr key={blog._id} className="hover:bg-[#F8FAFC]/60">
-                        <td className="px-5 py-4">
-                          <p className="font-semibold text-[#0B192C]">{blog.title}</p>
-                          <p className="text-xs text-[#64748B] mt-0.5">/blog/{blog.slug}</p>
-                        </td>
-                        <td className="px-5 py-4 text-xs font-medium text-[#334155]">
+            <>
+              {/* Mobile App Card List */}
+              <div className="md:hidden divide-y divide-[#E2E8F0]">
+                {blogs.map((blog) => {
+                  const catName =
+                    typeof blog.category === "object" && blog.category
+                      ? blog.category.name
+                      : "—";
+                  return (
+                    <div key={`mob-${blog._id}`} className="p-4 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded-md bg-[#F6EFE0] text-[#9F7A34] text-[11px] font-semibold">
                           {catName}
-                        </td>
-                        <td className="px-5 py-4">
-                          <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${
-                              blog.status === "published"
-                                ? "bg-emerald-50 text-emerald-700"
-                                : blog.status === "scheduled"
-                                  ? "bg-amber-50 text-amber-800"
-                                  : "bg-slate-100 text-slate-600"
-                            }`}
-                          >
-                            {blog.status}
-                          </span>
-                        </td>
-                        <td className="px-5 py-4 text-xs text-[#64748B]">
+                        </span>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize ${
+                            blog.status === "published"
+                              ? "bg-emerald-50 text-emerald-700"
+                              : blog.status === "scheduled"
+                                ? "bg-amber-50 text-amber-800"
+                                : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {blog.status}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-sm text-[#0B192C] leading-snug">
+                          {blog.title}
+                        </p>
+                        <p className="text-[11px] text-[#64748B] mt-0.5">
                           {formatDate(blog.publishedAt || blog.scheduledAt || blog.updatedAt)}
-                        </td>
-                        <td className="px-5 py-4 text-right">
-                          <div className="inline-flex items-center gap-2">
-                            {blog.status === "published" && (
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-end gap-2 pt-1">
+                        {blog.status === "published" && (
+                          <Link
+                            href={`/blog/${blog.slug}`}
+                            target="_blank"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium text-[#475569]"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            <span>View</span>
+                          </Link>
+                        )}
+                        <Link
+                          href={`/admin/blogs/${blog._id}`}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B192C] text-white text-xs font-medium"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                          <span>Edit</span>
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(blog)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium text-red-600 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-manrope uppercase tracking-wider text-[#64748B]">
+                    <tr>
+                      <th className="px-5 py-3.5">Title</th>
+                      <th className="px-5 py-3.5">Category</th>
+                      <th className="px-5 py-3.5">Status</th>
+                      <th className="px-5 py-3.5">Date</th>
+                      <th className="px-5 py-3.5 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8F0]">
+                    {blogs.map((blog) => {
+                      const catName =
+                        typeof blog.category === "object" && blog.category
+                          ? blog.category.name
+                          : "—";
+                      return (
+                        <tr key={blog._id} className="hover:bg-[#F8FAFC]/60">
+                          <td className="px-5 py-4">
+                            <p className="font-semibold text-[#0B192C]">{blog.title}</p>
+                            <p className="text-xs text-[#64748B] mt-0.5">/blog/{blog.slug}</p>
+                          </td>
+                          <td className="px-5 py-4 text-xs font-medium text-[#334155]">
+                            {catName}
+                          </td>
+                          <td className="px-5 py-4">
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${
+                                blog.status === "published"
+                                  ? "bg-emerald-50 text-emerald-700"
+                                  : blog.status === "scheduled"
+                                    ? "bg-amber-50 text-amber-800"
+                                    : "bg-slate-100 text-slate-600"
+                              }`}
+                            >
+                              {blog.status}
+                            </span>
+                          </td>
+                          <td className="px-5 py-4 text-xs text-[#64748B]">
+                            {formatDate(blog.publishedAt || blog.scheduledAt || blog.updatedAt)}
+                          </td>
+                          <td className="px-5 py-4 text-right">
+                            <div className="inline-flex items-center gap-2">
+                              {blog.status === "published" && (
+                                <Link
+                                  href={`/blog/${blog.slug}`}
+                                  target="_blank"
+                                  className="p-2 rounded-lg border border-[#E2E8F0] text-[#64748B] hover:text-[#0B192C]"
+                                  title="View Live"
+                                >
+                                  <ExternalLink className="w-4 h-4" />
+                                </Link>
+                              )}
                               <Link
-                                href={`/blog/${blog.slug}`}
-                                target="_blank"
-                                className="p-2 rounded-lg border border-[#E2E8F0] text-[#64748B] hover:text-[#0B192C]"
-                                title="View Live"
+                                href={`/admin/blogs/${blog._id}`}
+                                className="p-2 rounded-lg border border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A]"
+                                title="Edit"
                               >
-                                <ExternalLink className="w-4 h-4" />
+                                <Edit3 className="w-4 h-4" />
                               </Link>
-                            )}
-                            <Link
-                              href={`/admin/blogs/${blog._id}`}
-                              className="p-2 rounded-lg border border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A]"
-                              title="Edit"
-                            >
-                              <Edit3 className="w-4 h-4" />
-                            </Link>
-                            <button
-                              type="button"
-                              onClick={() => setDeleteTarget(blog)}
-                              className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer"
-                              title="Delete"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                              <button
+                                type="button"
+                                onClick={() => setDeleteTarget(blog)}
+                                className="p-2 rounded-lg border border-[#E2E8F0] text-red-600 hover:bg-red-50 cursor-pointer"
+                                title="Delete"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
 

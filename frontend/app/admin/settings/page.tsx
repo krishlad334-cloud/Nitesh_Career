@@ -142,7 +142,7 @@ export default function AdminSettingsPage() {
             </div>
           </div>
 
-          <div className="sticky bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
+          <div className="sticky bottom-20 lg:bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md border border-[#E2E8F0] px-5 py-3.5 shadow-lg flex items-center justify-between gap-4">
             <p className="text-xs text-[#64748B] hidden sm:block">
               Updates site branding, navigation, and newsletter toggles.
             </p>

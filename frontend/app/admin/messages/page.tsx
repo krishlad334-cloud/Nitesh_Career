@@ -2,6 +2,7 @@
 
 import {
   Archive,
+  ArrowLeft,
   Check,
   Mail,
   MailOpen,
@@ -122,21 +123,25 @@ export default function AdminMessagesPage() {
             ))}
           </div>
 
-          <div className="relative min-w-[240px]">
+          <div className="relative flex-1 sm:flex-initial sm:min-w-[240px]">
             <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search sender or subject..."
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-base sm:text-sm"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Message List */}
-          <div className="lg:col-span-5 rounded-2xl bg-white border border-[#E2E8F0] divide-y divide-[#E2E8F0] overflow-hidden">
+          <div
+            className={`lg:col-span-5 rounded-2xl bg-white border border-[#E2E8F0] divide-y divide-[#E2E8F0] overflow-hidden ${
+              selected ? "hidden lg:block" : "block"
+            }`}
+          >
             {loading ? (
               <div className="p-8 text-center text-sm text-[#64748B]">Loading...</div>
             ) : messages.length === 0 ? (
@@ -179,7 +184,23 @@ export default function AdminMessagesPage() {
           </div>
 
           {/* Detail View */}
-          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-6 min-h-[360px]">
+          <div
+            className={`lg:col-span-7 rounded-2xl bg-white border border-[#E2E8F0] p-5 sm:p-6 min-h-[360px] ${
+              selected ? "block" : "hidden lg:block"
+            }`}
+          >
+            {selected && (
+              <div className="lg:hidden mb-4 pb-3 border-b border-[#E2E8F0]">
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B192C] hover:text-[#9F7A34] cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to Inbox</span>
+                </button>
+              </div>
+            )}
             {!selected ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-16 text-[#64748B]">
                 <Mail className="w-10 h-10 mb-3 opacity-40" />

@@ -2,6 +2,7 @@
 
 import { ExternalLink, Mail, MapPin, Send, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import { toast } from "sonner";
 import { resolveAssetUrl } from "@/lib/api";
@@ -16,8 +17,14 @@ export function Footer({
   profile: Profile | null;
   settings: WebsiteSettings | null;
 }) {
+  const pathname = usePathname();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  // Only show the footer section on the landing page (/)
+  if (pathname !== "/") {
+    return null;
+  }
 
   const currentYear = new Date().getFullYear();
   const fullName = profile?.fullName || settings?.siteName || "Nitesh Malviya";

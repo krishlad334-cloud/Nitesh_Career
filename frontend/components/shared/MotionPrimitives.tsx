@@ -17,7 +17,7 @@ export function PublicMain({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   return (
-    <main className={`flex-1 pb-2 md:pb-0 ${isHome ? "" : "pt-24 sm:pt-28"}`}>
+    <main className={`flex-1 ${isHome ? "" : "pt-24 sm:pt-28 pb-24 md:pb-10"}`}>
       {children}
     </main>
   );

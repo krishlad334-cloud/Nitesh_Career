@@ -32,12 +32,18 @@ export function MobileAppBar() {
             <Link
               key={tab.href}
               href={tab.href}
-              className={`flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition-all active:scale-95 ${
+              className={`relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition-all active:scale-95 ${
                 active
                   ? "text-[#0B192C]"
                   : "text-[#64748B] hover:text-[#0B192C]"
               }`}
             >
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-0.5 w-6 h-0.5 rounded-full bg-[#B8924A]"
+                />
+              )}
               <span
                 className={`w-10 h-6 rounded-full flex items-center justify-center transition-colors ${
                   active ? "bg-[#F6EFE0] text-[#9F7A34]" : "bg-transparent"
