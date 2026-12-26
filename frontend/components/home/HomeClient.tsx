@@ -102,7 +102,7 @@ export function HomeClient({
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(#C9A45C_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"
         />
-        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 relative">
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 pt-7 pb-12 sm:pt-10 sm:pb-16 md:pt-36 md:pb-24 relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 24 }}

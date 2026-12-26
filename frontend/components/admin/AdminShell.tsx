@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Award,
   BookOpen,
@@ -303,34 +303,151 @@ export function AdminShell({
         {sidebarContent}
       </aside>
 
-      {/* Mobile Sidebar Drawer */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        >
-          <div className="w-72 h-full" onClick={(e) => e.stopPropagation()}>
-            {sidebarContent}
-          </div>
-        </div>
-      )}
+      {/* Mobile Admin All-Modules Bottom Sheet */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="lg:hidden fixed inset-0 z-40 bg-[#081221]/60 backdrop-blur-xs"
+              aria-hidden="true"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              role="dialog"
+              aria-label="Admin Modules Menu"
+              className="lg:hidden fixed bottom-[calc(4.35rem+env(safe-area-inset-bottom))] left-2.5 right-2.5 z-50 rounded-3xl bg-[#0B192C] text-slate-200 border border-[#1B365D] shadow-2xl overflow-hidden flex flex-col max-h-[75dvh]"
+            >
+              {/* Top User + Close Bar */}
+              <div className="px-4 py-3 border-b border-[#1B365D] bg-[#081221]/80 flex items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#102542] border border-[#C9A45C]/40 text-[#C9A45C] flex items-center justify-center text-xs font-bold shrink-0">
+                    {adminInitials}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-editorial text-sm font-bold text-white truncate">
+                      {admin?.name || "Admin Console"}
+                    </p>
+                    <p className="text-[10px] font-manrope uppercase tracking-[0.14em] text-[#C9A45C] truncate">
+                      All CMS Modules
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  className="p-2 rounded-xl bg-[#102542] border border-[#1B365D] text-slate-200 hover:text-white cursor-pointer shrink-0"
+                  aria-label="Close admin menu"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Search Filter */}
+              <div className="px-4 pt-3 pb-2 shrink-0">
+                <div className="relative">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={menuQuery}
+                    onChange={(e) => setMenuQuery(e.target.value)}
+                    placeholder="Quick find module..."
+                    className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-base sm:text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-[#C9A45C]"
+                  />
+                  {menuQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setMenuQuery("")}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
+                      aria-label="Clear filter"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Scrollable Grouped Modules */}
+              <div className="flex-1 overflow-y-auto overscroll-contain admin-scrollbar px-3 pb-3 space-y-4">
+                {filteredGroups.map((section) => (
+                  <div key={`mob-${section.group}`}>
+                    <p className="px-2.5 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      {section.group}
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                      {section.items.map((item) => {
+                        const Icon = item.icon;
+                        const active =
+                          item.href === "/admin"
+                            ? pathname === "/admin"
+                            : pathname.startsWith(item.href);
+
+                        return (
+                          <Link
+                            key={`mob-${item.href}`}
+                            href={item.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+                              active
+                                ? "bg-[#B8924A] text-white font-semibold"
+                                : "text-slate-200 hover:bg-[#102542]"
+                            }`}
+                          >
+                            <span className="flex items-center gap-2.5 min-w-0">
+                              <Icon
+                                className={`w-4 h-4 shrink-0 ${
+                                  active ? "text-white" : "text-[#C9A45C]"
+                                }`}
+                              />
+                              <span className="truncate">{item.label}</span>
+                            </span>
+                            {item.href === "/admin/messages" && unreadCount > 0 && (
+                              <span className="px-1.5 py-0.5 rounded-full bg-white text-[#0B192C] text-[10px] font-bold">
+                                {unreadCount}
+                              </span>
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Mobile Sign Out Footer */}
+              <div className="px-4 py-3 border-t border-[#1B365D] bg-[#081221]/90 flex items-center justify-between gap-3 shrink-0">
+                <p className="text-xs text-slate-400 truncate min-w-0">
+                  {admin?.email}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#102542] border border-[#1B365D] text-xs font-semibold text-red-300 hover:border-red-400/70 transition cursor-pointer shrink-0"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col lg:pl-72">
         <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 shadow-[0_2px_10px_rgba(11,25,44,0.03)]">
           <div className="w-full max-w-[1320px] mx-auto flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 min-w-0">
-              <button
-                type="button"
-                onClick={() => setMobileOpen(true)}
-                className="lg:hidden p-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0B192C] hover:border-[#B8924A] cursor-pointer shrink-0"
-                aria-label="Open admin menu"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
+            <div className="flex items-center gap-3 min-w-0">
               <span
                 aria-hidden="true"
-                className="hidden sm:block w-1 h-10 rounded-full bg-gradient-to-b from-[#C9A45C] to-[#9F7A34] shrink-0"
+                className="w-1 h-8 sm:h-10 rounded-full bg-gradient-to-b from-[#C9A45C] to-[#9F7A34] shrink-0"
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-[10px] font-manrope uppercase tracking-[0.18em] text-[#9F7A34] font-semibold">
@@ -417,14 +534,41 @@ export function AdminShell({
 
           <button
             type="button"
-            onClick={() => setMobileOpen(true)}
-            className="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-slate-300 hover:text-white transition-all active:scale-95 cursor-pointer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            className={`relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl transition-all active:scale-95 cursor-pointer ${
+              mobileOpen ||
+              (pathname !== "/admin" &&
+                !pathname.startsWith("/admin/profile") &&
+                !pathname.startsWith("/admin/blogs") &&
+                !pathname.startsWith("/admin/messages"))
+                ? "text-[#C9A45C]"
+                : "text-slate-300 hover:text-white"
+            }`}
             aria-label="All admin modules"
           >
-            <span className="w-10 h-6 rounded-full flex items-center justify-center">
-              <Menu className="w-[18px] h-[18px]" strokeWidth={2} />
+            <span
+              className={`w-10 h-6 rounded-full flex items-center justify-center transition-colors ${
+                mobileOpen ||
+                (pathname !== "/admin" &&
+                  !pathname.startsWith("/admin/profile") &&
+                  !pathname.startsWith("/admin/blogs") &&
+                  !pathname.startsWith("/admin/messages"))
+                  ? "bg-[#B8924A]/20 text-[#C9A45C]"
+                  : "bg-transparent"
+              }`}
+            >
+              {mobileOpen ? (
+                <X className="w-[18px] h-[18px]" strokeWidth={2.2} />
+              ) : (
+                <Menu className="w-[18px] h-[18px]" strokeWidth={2} />
+              )}
             </span>
-            <span className="text-[10px] leading-none font-manrope font-medium">
+            <span
+              className={`text-[10px] leading-none font-manrope ${
+                mobileOpen ? "font-bold text-[#C9A45C]" : "font-medium"
+              }`}
+            >
               Menu
             </span>
           </button>

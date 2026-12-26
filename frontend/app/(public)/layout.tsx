@@ -29,7 +29,10 @@ export default async function PublicLayout({
       <PublicMain>{children}</PublicMain>
       <Footer profile={profile} settings={settings} />
       <FloatingWhatsAppButton phone={profile?.phone} fullName={profile?.fullName} />
-      <MobileAppBar />
+      <MobileAppBar
+        showProjects={settings?.showProjectsNav !== false}
+        siteName={profile?.fullName || settings?.siteName || "Nitesh Malviya"}
+      />
     </div>
   );
 }

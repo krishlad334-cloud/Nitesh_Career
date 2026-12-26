@@ -75,7 +75,7 @@ export function Navbar({
 
   return (
     <header
-      className={`${
+      className={`hidden md:block ${
         isSticky ? "fixed" : "absolute"
       } top-0 left-0 right-0 z-40 px-2.5 sm:px-6 lg:px-10 pt-2 sm:pt-3 pb-1 pointer-events-none`}
     >
