@@ -11,12 +11,14 @@ export const API_BASE_URL = (
 
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
-const ADMIN_TOKEN_KEY = "nm_admin_token";
+export const ADMIN_TOKEN_KEY = "nm_admin_tab_token";
 
 export function getAdminToken(): string | null {
   if (typeof window === "undefined") return null;
   try {
-    return window.localStorage.getItem(ADMIN_TOKEN_KEY);
+    // Clear any legacy cross-tab localStorage token so each tab stays strictly isolated
+    window.localStorage.removeItem("nm_admin_token");
+    return window.sessionStorage.getItem(ADMIN_TOKEN_KEY);
   } catch {
     return null;
   }
@@ -25,7 +27,8 @@ export function getAdminToken(): string | null {
 export function setAdminToken(token?: string | null): void {
   if (typeof window === "undefined" || !token) return;
   try {
-    window.localStorage.setItem(ADMIN_TOKEN_KEY, token);
+    window.localStorage.removeItem("nm_admin_token");
+    window.sessionStorage.setItem(ADMIN_TOKEN_KEY, token);
   } catch {
     // Ignore storage errors
   }
@@ -34,7 +37,8 @@ export function setAdminToken(token?: string | null): void {
 export function clearAdminToken(): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.removeItem(ADMIN_TOKEN_KEY);
+    window.localStorage.removeItem("nm_admin_token");
+    window.sessionStorage.removeItem(ADMIN_TOKEN_KEY);
   } catch {
     // Ignore storage errors
   }
@@ -42,7 +46,7 @@ export function clearAdminToken(): void {
 
 export const apiClient = axios.create({
   baseURL: typeof window !== "undefined" ? "/api-proxy" : API_BASE_URL,
-  withCredentials: true,
+  withCredentials: false,
   headers: {
     "Content-Type": "application/json",
   },

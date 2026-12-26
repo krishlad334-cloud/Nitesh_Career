@@ -114,12 +114,43 @@ export function HomeClient({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.08 }}
-                className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5 rounded-full bg-[#102542]/90 border border-[#C9A45C]/30 text-[10px] sm:text-xs font-manrope uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#C9A45C]"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] animate-pulse shrink-0" />
-                <span>{experienceYears} Experience</span>
-                <span className="w-1 h-1 rounded-full bg-[#C9A45C]/60" />
-                <span>{designation}</span>
+                {/* Mobile View: Single-Line Running Pill Ticker */}
+                <div className="md:hidden relative flex items-center w-full max-w-full rounded-full bg-[#102542]/90 border border-[#C9A45C]/30 px-3 py-1.5 overflow-hidden text-[10px] font-manrope uppercase tracking-[0.12em] text-[#C9A45C]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] animate-pulse shrink-0 mr-2 relative z-10" />
+                  <div className="relative flex-1 min-w-0 overflow-hidden">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-3 z-10 bg-gradient-to-r from-[#102542] to-transparent"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 right-0 w-5 z-10 bg-gradient-to-l from-[#102542] to-transparent"
+                    />
+                    <div className="animate-marquee-pill">
+                      {[0, 1].map((dupIndex) => (
+                        <div
+                          key={dupIndex}
+                          aria-hidden={dupIndex === 1}
+                          className="inline-flex items-center gap-2.5 pr-4 whitespace-nowrap shrink-0"
+                        >
+                          <span>{experienceYears} Experience</span>
+                          <span className="w-1 h-1 rounded-full bg-[#C9A45C]/60 shrink-0" />
+                          <span>{designation}</span>
+                          <span className="w-1 h-1 rounded-full bg-[#C9A45C]/60 shrink-0" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Desktop / Tablet View: Crisp Full Pill */}
+                <div className="hidden md:inline-flex items-center gap-x-2.5 px-3.5 py-1.5 rounded-full bg-[#102542]/90 border border-[#C9A45C]/30 text-xs font-manrope uppercase tracking-[0.16em] text-[#C9A45C]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] animate-pulse shrink-0" />
+                  <span>{experienceYears} Experience</span>
+                  <span className="w-1 h-1 rounded-full bg-[#C9A45C]/60" />
+                  <span>{designation}</span>
+                </div>
               </motion.div>
 
               <div className="space-y-2.5 sm:space-y-3">
@@ -253,25 +284,63 @@ export function HomeClient({
       </section>
 
       {/* CORE SPECIALIZATIONS STRIP */}
-      <section className="bg-[#081221] border-t border-white/10 text-slate-200 py-4 sm:py-4">
-        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-between gap-2.5 sm:gap-x-8 sm:gap-y-2 text-[10px] sm:text-xs font-manrope uppercase tracking-[0.12em] sm:tracking-[0.16em]">
-            {[
-              "Financial Accounting",
-              "GST & Compliance",
-              "Income Tax & TDS",
-              "MIS & Budgeting",
-              "Tally & ERP Systems",
-              "Statutory Audit Readiness",
-            ].map((item) => (
-              <span key={item} className="inline-flex items-center gap-2 text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] shrink-0" />
-                <span className="truncate">{item}</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
+      {(() => {
+        const coreSpecializations = [
+          "Financial Accounting",
+          "GST & Compliance",
+          "Income Tax & TDS",
+          "MIS & Budgeting",
+          "Tally & ERP Systems",
+          "Statutory Audit Readiness",
+        ];
+
+        return (
+          <section className="bg-[#081221] border-t border-white/10 text-slate-200 py-3.5 sm:py-4 overflow-hidden">
+            {/* Mobile View: Automatic One-by-One Running Ticker */}
+            <div className="md:hidden relative w-full overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-7 z-10 bg-gradient-to-r from-[#081221] to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-7 z-10 bg-gradient-to-l from-[#081221] to-transparent"
+              />
+              <div className="animate-marquee-mobile text-[11px] font-manrope uppercase tracking-[0.14em]">
+                {[0, 1].map((dupIndex) => (
+                  <div
+                    key={dupIndex}
+                    aria-hidden={dupIndex === 1}
+                    className="flex items-center gap-7 pr-7 shrink-0"
+                  >
+                    {coreSpecializations.map((item) => (
+                      <span
+                        key={`${dupIndex}-${item}`}
+                        className="inline-flex items-center gap-2 text-slate-300 whitespace-nowrap shrink-0"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] shrink-0" />
+                        <span>{item}</span>
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Desktop / Tablet View: Clean Full Strip */}
+            <div className="hidden md:block w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+              <div className="flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-2 text-xs font-manrope uppercase tracking-[0.16em]">
+                {coreSpecializations.map((item) => (
+                  <span key={item} className="inline-flex items-center gap-2 text-slate-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C9A45C] shrink-0" />
+                    <span>{item}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* 2. PROFESSIONAL INTRODUCTION & 4. VERIFIED EXPERIENCE STATISTICS */}
       <section className="py-12 md:py-20 bg-white border-b border-[#E2E8F0]">
@@ -289,8 +358,34 @@ export function HomeClient({
                   "Thirteen Years of Grounded Financial Perspective"}
               </h2>
               <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed">
-                {home?.introSectionDescription || profile?.shortIntroduction}
+                {profile?.shortIntroduction || home?.introSectionDescription}
               </p>
+
+              {/* Editable Professional Introduction Tags */}
+              {(() => {
+                const introTags =
+                  profile?.introTags && profile.introTags.length > 0
+                    ? profile.introTags
+                    : [
+                        "Years of Experience",
+                        "Founder of Accounting",
+                        "Clarity and Ethics",
+                        "GST & Tax Compliance",
+                      ];
+                return (
+                  <div className="pt-2 flex flex-wrap gap-2">
+                    {introTags.map((tag, idx) => (
+                      <span
+                        key={`${tag}-${idx}`}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6EFE0] border border-[#E6D6B3] text-xs font-semibold text-[#0B192C] shadow-2xs"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B8924A] shrink-0" />
+                        <span>{tag}</span>
+                      </span>
+                    ))}
+                  </div>
+                );
+              })()}
             </FadeUp>
 
             {home?.showExperienceStats !== false &&

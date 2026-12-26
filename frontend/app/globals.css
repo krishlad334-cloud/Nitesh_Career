@@ -176,3 +176,41 @@ body {
 .admin-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(201, 164, 92, 0.5);
 }
+
+/* Smooth continuous ticker for Mobile Core Specializations strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-mobile {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-pill {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 14s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-mobile:hover,
+.animate-marquee-mobile:active,
+.animate-marquee-pill:hover,
+.animate-marquee-pill:active {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-mobile,
+  .animate-marquee-pill {
+    animation: none;
+  }
+}

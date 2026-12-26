@@ -1,5 +1,6 @@
 import React from "react";
 import { Footer } from "@/components/layout/Footer";
+import { MobileAppBar } from "@/components/layout/MobileAppBar";
 import { Navbar } from "@/components/layout/Navbar";
 import {
   FloatingWhatsAppButton,
@@ -28,6 +29,7 @@ export default async function PublicLayout({
       <PublicMain>{children}</PublicMain>
       <Footer profile={profile} settings={settings} />
       <FloatingWhatsAppButton phone={profile?.phone} fullName={profile?.fullName} />
+      <MobileAppBar />
     </div>
   );
 }

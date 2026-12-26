@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { clearAdminToken } from "@/lib/api";
+import { clearAdminToken, getAdminToken } from "@/lib/api";
 import { authService } from "@/services";
 
 function AdminAuthGate({ children }: { children: React.ReactNode }) {
@@ -11,6 +11,15 @@ function AdminAuthGate({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    const tabToken = getAdminToken();
+    if (!tabToken) {
+      clearAdminToken();
+      router.replace("/admin/login");
+      return () => {
+        active = false;
+      };
+    }
+
     authService
       .me()
       .then(() => {

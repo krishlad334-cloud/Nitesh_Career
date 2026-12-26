@@ -33,7 +33,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { clearAdminToken } from "@/lib/api";
+import { clearAdminToken, getAdminToken } from "@/lib/api";
 import { analyticsService, authService } from "@/services";
 import type { AdminUser } from "@/types";
 
@@ -106,6 +106,15 @@ export function AdminShell({
 
   useEffect(() => {
     let active = true;
+    const tabToken = getAdminToken();
+    if (!tabToken) {
+      clearAdminToken();
+      router.replace("/admin/login");
+      return () => {
+        active = false;
+      };
+    }
+
     authService
       .me()
       .then((res) => {

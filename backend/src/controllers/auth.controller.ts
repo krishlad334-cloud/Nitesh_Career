@@ -9,14 +9,6 @@ import { ApiError } from '../utils/ApiError';
 import { sendResponse } from '../utils/ApiResponse';
 import { asyncHandler } from '../utils/asyncHandler';
 
-const getCookieOptions = () => ({
-  httpOnly: true,
-  secure: env.NODE_ENV === 'production',
-  sameSite: (env.NODE_ENV === 'production' ? 'none' : 'lax') as 'none' | 'lax',
-  maxAge: 7 * 24 * 60 * 60 * 1000,
-  path: '/',
-});
-
 export const login = asyncHandler(async (req: Request, res: Response) => {
   const { email, password } = req.body as { email: string; password: string };
 
@@ -39,7 +31,13 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
     { expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'] }
   );
 
-  res.cookie('admin_token', token, getCookieOptions());
+  // Clear any legacy shared cross-tab cookie so admin sessions remain strictly per-tab
+  res.clearCookie('admin_token', {
+    httpOnly: true,
+    secure: env.NODE_ENV === 'production',
+    sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
+    path: '/',
+  });
 
   await logAdminActivity({
     adminId: admin._id,

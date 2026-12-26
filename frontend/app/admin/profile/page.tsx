@@ -3,6 +3,7 @@
 import {
   Award,
   CheckCircle2,
+  FileText,
   Mail,
   MapPin,
   Phone,
@@ -10,6 +11,7 @@ import {
   Save,
   Trash2,
   User,
+  X,
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -37,15 +39,34 @@ export default function AdminProfilePage() {
     linkedInUrl: "",
     socialLinks: [],
     verifiedStats: [],
+    introTags: [],
   });
+  const [newTag, setNewTag] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  const addIntroTag = (raw: string) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+    const current = form.introTags || [];
+    if (current.some((t) => t.toLowerCase() === trimmed.toLowerCase())) {
+      setNewTag("");
+      return;
+    }
+    setForm({ ...form, introTags: [...current, trimmed] });
+    setNewTag("");
+  };
 
   useEffect(() => {
     singletonService
       .getProfile()
       .then((res) => {
-        if (res.data.data) setForm(res.data.data);
+        if (res.data.data) {
+          setForm({
+            ...res.data.data,
+            introTags: res.data.data.introTags || [],
+          });
+        }
       })
       .catch(() => toast.error("Failed to load profile"))
       .finally(() => setLoading(false));
@@ -194,18 +215,6 @@ export default function AdminProfilePage() {
 
               <div>
                 <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
-                  Short Professional Introduction
-                </label>
-                <textarea
-                  rows={3}
-                  value={form.shortIntroduction}
-                  onChange={(e) => setForm({ ...form, shortIntroduction: e.target.value })}
-                  className={INPUT_CLASS}
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
                   Profile Photograph
                 </label>
                 <MediaUploadButton
@@ -215,6 +224,116 @@ export default function AdminProfilePage() {
                   category="profile"
                   accept="image/jpeg,image/png,image/webp,image/avif"
                 />
+              </div>
+            </section>
+
+            {/* Personal Introduction Text & Highlight Tags */}
+            <section className="rounded-2xl bg-white border border-[#E2E8F0] p-6 sm:p-7 shadow-xs space-y-5">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#E2E8F0]">
+                <div className="w-9 h-9 rounded-xl bg-[#F6EFE0] text-[#9F7A34] flex items-center justify-center">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="font-editorial text-lg font-bold text-[#0B192C]">
+                    Personal &amp; Professional Introduction &amp; Tags
+                  </h2>
+                  <p className="text-xs text-[#64748B]">
+                    Displayed in the Professional Introduction section right below your Hero profile and on your profile cards.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569] mb-1.5">
+                  Personal / Professional Introduction Text
+                </label>
+                <textarea
+                  rows={4}
+                  value={form.shortIntroduction}
+                  onChange={(e) => setForm({ ...form, shortIntroduction: e.target.value })}
+                  placeholder="Write your personal & professional introduction..."
+                  className={INPUT_CLASS}
+                />
+              </div>
+
+              <div className="space-y-3">
+                <label className="block text-[11px] font-manrope font-semibold uppercase tracking-wider text-[#475569]">
+                  Introduction Highlight Tags
+                </label>
+
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={newTag}
+                    onChange={(e) => setNewTag(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        addIntroTag(newTag);
+                      }
+                    }}
+                    placeholder="Add a tag (e.g., Years of Experience, Founder of Accounting)..."
+                    className={INPUT_CLASS}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => addIntroTag(newTag)}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0B192C] text-white text-xs font-semibold hover:bg-[#102542] transition shrink-0 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add Tag</span>
+                  </button>
+                </div>
+
+                {/* Quick-Add Recommended Tags */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] text-[#64748B] mr-1">Quick add:</span>
+                  {[
+                    "Years of Experience",
+                    "Founder of Accounting",
+                    "Clarity and Ethics",
+                    "GST & Tax Compliance",
+                    "Financial Advisory",
+                  ].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => addIntroTag(preset)}
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:border-[#B8924A] hover:text-[#0B192C] transition cursor-pointer"
+                    >
+                      + {preset}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Active Tags List */}
+                {(form.introTags || []).length === 0 ? (
+                  <p className="text-xs text-[#64748B] py-3 text-center border border-dashed border-[#E2E8F0] rounded-xl">
+                    No introduction tags added yet. Add tags above or click Quick add.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {(form.introTags || []).map((tag, idx) => (
+                      <span
+                        key={`${tag}-${idx}`}
+                        className="inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-[#F6EFE0] border border-[#E6D6B3] text-xs font-semibold text-[#0B192C]"
+                      >
+                        <span>{tag}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = (form.introTags || []).filter((_, i) => i !== idx);
+                            setForm({ ...form, introTags: next });
+                          }}
+                          aria-label={`Remove ${tag}`}
+                          className="p-0.5 rounded-full hover:bg-[#0B192C]/10 text-[#9F7A34] cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </section>
 
@@ -423,6 +542,19 @@ export default function AdminProfilePage() {
                   <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
                     {form.shortIntroduction}
                   </p>
+                )}
+
+                {form.introTags && form.introTags.length > 0 && (
+                  <div className="flex flex-wrap justify-center gap-1.5 pt-1">
+                    {form.introTags.map((tag, idx) => (
+                      <span
+                        key={`${tag}-${idx}`}
+                        className="px-2.5 py-0.5 rounded-full bg-[#102542] border border-[#C9A45C]/35 text-[10px] font-medium text-[#C9A45C]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 )}
 
                 <div className="pt-3 border-t border-[#1B365D] space-y-2 text-left text-xs text-slate-300">

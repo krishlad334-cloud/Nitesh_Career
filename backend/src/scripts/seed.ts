@@ -69,6 +69,13 @@ const seed = async () => {
         { label: 'Founded Venture', value: 'TimePe Accounting', helperText: 'Services & cloud software (timepeservice.com)' },
         { label: 'Approach', value: 'Clarity & Ethics', helperText: 'Structured financial stewardship' },
       ],
+      introTags: [
+        '13+ Years of Experience',
+        'Founder of Accounting',
+        'Clarity and Ethics',
+        'GST & Tax Compliance',
+        'Financial Reporting',
+      ],
     });
   }
 

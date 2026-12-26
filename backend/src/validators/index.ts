@@ -46,6 +46,7 @@ export const profileSchema = z.object({
       })
     )
     .optional(),
+  introTags: z.array(z.string().trim().min(1)).optional(),
 });
 
 export const homePageSchema = z.object({

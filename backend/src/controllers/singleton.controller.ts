@@ -59,6 +59,13 @@ export const profileHandlers = createSingletonHandlers(Profile, 'Profile', () =>
   email: 'acneo51@gmail.com',
   phone: '+91 8141001515',
   linkedInUrl: 'https://www.linkedin.com/in/nitesh-malviya-2b7615177',
+  introTags: [
+    'Years of Experience',
+    'Founder of Accounting',
+    'Clarity and Ethics',
+    'GST & Compliance',
+    'Financial Advisory',
+  ],
   verifiedStats: [
     {
       label: 'Professional Experience',

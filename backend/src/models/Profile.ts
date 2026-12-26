@@ -27,6 +27,7 @@ export interface IProfile extends Document {
   linkedInUrl: string;
   socialLinks: ISocialLink[];
   verifiedStats: IVerifiedStat[];
+  introTags: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -65,6 +66,7 @@ const profileSchema = new Schema<IProfile>(
     linkedInUrl: { type: String, trim: true, default: '' },
     socialLinks: { type: [socialLinkSchema], default: [] },
     verifiedStats: { type: [verifiedStatSchema], default: [] },
+    introTags: { type: [String], default: [] },
   },
   { timestamps: true, collection: 'Profiles' }
 );

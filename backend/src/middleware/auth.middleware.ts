@@ -15,9 +15,6 @@ interface JwtPayload {
 }
 
 const extractToken = (req: Request): string | null => {
-  if (req.cookies?.admin_token && typeof req.cookies.admin_token === 'string') {
-    return req.cookies.admin_token;
-  }
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith('Bearer ')) {
     return authHeader.slice(7).trim();

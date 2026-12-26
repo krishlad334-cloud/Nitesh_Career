@@ -8,10 +8,17 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#0B192C",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "Nitesh Malviya",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Nitesh Malviya",
+  },
   title: {
     default: "Nitesh Malviya | Founder of TimePe Accounting Services",
     template: "%s | Nitesh Malviya",

@@ -50,6 +50,7 @@ export interface Profile {
   linkedInUrl: string;
   socialLinks: SocialLink[];
   verifiedStats: VerifiedStat[];
+  introTags?: string[];
 }
 
 export interface HomePageContent {
