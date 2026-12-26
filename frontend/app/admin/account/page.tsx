@@ -4,6 +4,7 @@ import { KeyRound, Save } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { PasswordInput } from "@/components/admin/PasswordInput";
 import { authService } from "@/services";
 
 export default function AdminAccountPage() {
@@ -122,9 +123,9 @@ export default function AdminAccountPage() {
             <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
               Current Password *
             </label>
-            <input
-              type="password"
+            <PasswordInput
               required
+              autoComplete="current-password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
@@ -134,10 +135,10 @@ export default function AdminAccountPage() {
             <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
               New Password (min 8 characters) *
             </label>
-            <input
-              type="password"
+            <PasswordInput
               required
               minLength={8}
+              autoComplete="new-password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"
@@ -147,10 +148,10 @@ export default function AdminAccountPage() {
             <label className="block text-xs font-semibold uppercase text-[#334155] mb-1">
               Confirm New Password *
             </label>
-            <input
-              type="password"
+            <PasswordInput
               required
               minLength={8}
+              autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-sm"

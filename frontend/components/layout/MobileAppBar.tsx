@@ -2,11 +2,18 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Award,
   BookOpen,
+  Briefcase,
   Compass,
+  FolderKanban,
+  GraduationCap,
   Home,
+  Layers,
   LayoutGrid,
+  Lightbulb,
   Mail,
+  MessageSquareQuote,
   User,
   X,
 } from "lucide-react";
@@ -15,16 +22,16 @@ import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 
 const CREDENTIALS_LINKS = [
-  { label: "Education & Certifications", href: "/education" },
-  { label: "Skills & Expertise", href: "/expertise" },
-  { label: "Professional Experience", href: "/experience" },
-  { label: "Achievements & Milestones", href: "/achievements" },
-  { label: "Projects & Case Studies", href: "/projects" },
+  { label: "Education & Certifications", href: "/education", icon: GraduationCap },
+  { label: "Skills & Expertise", href: "/expertise", icon: Layers },
+  { label: "Professional Experience", href: "/experience", icon: Briefcase },
+  { label: "Achievements & Milestones", href: "/achievements", icon: Award },
+  { label: "Projects & Case Studies", href: "/projects", icon: FolderKanban },
 ];
 
 const INSIGHTS_LINKS = [
-  { label: "Life Lessons & Philosophy", href: "/journey" },
-  { label: "Testimonials & Reviews", href: "/testimonials" },
+  { label: "Life Lessons & Philosophy", href: "/journey", icon: Lightbulb },
+  { label: "Testimonials & Reviews", href: "/testimonials", icon: MessageSquareQuote },
 ];
 
 const APP_TABS = [
@@ -97,54 +104,84 @@ export function MobileAppBar({
                 </button>
               </div>
 
-              <div className="p-4 space-y-4 max-h-[65dvh] overflow-y-auto overscroll-contain">
+              <div className="p-4 space-y-4 max-h-[68dvh] overflow-y-auto overscroll-contain">
                 <div>
-                  <p className="px-2 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#9F7A34]">
+                  <p className="px-1 mb-2 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#9F7A34]">
                     Credentials
                   </p>
-                  <div className="grid grid-cols-1 gap-1">
-                    {credentialLinks.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMenuOpen(false)}
-                        className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
-                          isActive(item.href)
-                            ? "bg-[#F6EFE0] text-[#0B192C] font-semibold border border-[#E6D6B3]"
-                            : "text-[#334155] hover:bg-[#F8FAFC]"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
+                  <div className="grid grid-cols-2 gap-2">
+                    {credentialLinks.map((item) => {
+                      const Icon = item.icon;
+                      const active = isActive(item.href);
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className={`rounded-2xl border p-3 flex flex-col justify-between gap-2 min-h-[74px] transition active:scale-[0.98] ${
+                            active
+                              ? "bg-[#F6EFE0] border-[#C9A45C] text-[#0B192C]"
+                              : "bg-[#F8FAFC] border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A]"
+                          }`}
+                        >
+                          <span
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center ${
+                              active
+                                ? "bg-[#0B192C] text-[#C9A45C]"
+                                : "bg-white border border-[#E2E8F0] text-[#9F7A34]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <span className="text-xs font-semibold leading-snug line-clamp-2">
+                            {item.label}
+                          </span>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
 
                 <div>
-                  <p className="px-2 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#9F7A34]">
+                  <p className="px-1 mb-2 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#9F7A34]">
                     Insights &amp; Connect
                   </p>
-                  <div className="grid grid-cols-1 gap-1">
-                    {INSIGHTS_LINKS.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMenuOpen(false)}
-                        className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
-                          isActive(item.href)
-                            ? "bg-[#F6EFE0] text-[#0B192C] font-semibold border border-[#E6D6B3]"
-                            : "text-[#334155] hover:bg-[#F8FAFC]"
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
+                  <div className="grid grid-cols-2 gap-2">
+                    {INSIGHTS_LINKS.map((item) => {
+                      const Icon = item.icon;
+                      const active = isActive(item.href);
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className={`rounded-2xl border p-3 flex flex-col justify-between gap-2 min-h-[74px] transition active:scale-[0.98] ${
+                            active
+                              ? "bg-[#F6EFE0] border-[#C9A45C] text-[#0B192C]"
+                              : "bg-[#F8FAFC] border-[#E2E8F0] text-[#0B192C] hover:border-[#B8924A]"
+                          }`}
+                        >
+                          <span
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center ${
+                              active
+                                ? "bg-[#0B192C] text-[#C9A45C]"
+                                : "bg-white border border-[#E2E8F0] text-[#9F7A34]"
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <span className="text-xs font-semibold leading-snug line-clamp-2">
+                            {item.label}
+                          </span>
+                        </Link>
+                      );
+                    })}
                     <Link
                       href="/contact"
                       onClick={() => setMenuOpen(false)}
-                      className={`flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
+                      className={`col-span-2 flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs font-semibold transition active:scale-[0.98] ${
                         isActive("/contact")
-                          ? "bg-[#F6EFE0] text-[#0B192C] border border-[#E6D6B3]"
+                          ? "bg-[#F6EFE0] text-[#0B192C] border border-[#C9A45C]"
                           : "bg-[#0B192C] text-white"
                       }`}
                     >

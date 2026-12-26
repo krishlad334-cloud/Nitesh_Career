@@ -214,3 +214,9 @@ body {
     animation: none;
   }
 }
+
+/* Hide Edge/IE built-in password reveal icon so custom eye toggle stays clean */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}

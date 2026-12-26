@@ -374,14 +374,14 @@ export function AdminShell({
                 </div>
               </div>
 
-              {/* Scrollable Grouped Modules */}
-              <div className="flex-1 overflow-y-auto overscroll-contain admin-scrollbar px-3 pb-3 space-y-4">
+              {/* Scrollable Box-Grid Modules (2 Boxes Per Row) */}
+              <div className="flex-1 overflow-y-auto overscroll-contain admin-scrollbar px-3.5 pb-3.5 space-y-4">
                 {filteredGroups.map((section) => (
                   <div key={`mob-${section.group}`}>
-                    <p className="px-2.5 mb-1.5 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-slate-400">
+                    <p className="px-1 mb-2 text-[10px] font-manrope font-semibold uppercase tracking-[0.18em] text-[#C9A45C]">
                       {section.group}
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                    <div className="grid grid-cols-2 gap-2">
                       {section.items.map((item) => {
                         const Icon = item.icon;
                         const active =
@@ -394,25 +394,37 @@ export function AdminShell({
                             key={`mob-${item.href}`}
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+                            className={`rounded-2xl border p-3 flex flex-col justify-between gap-2.5 min-h-[78px] transition active:scale-[0.98] ${
                               active
-                                ? "bg-[#B8924A] text-white font-semibold"
-                                : "text-slate-200 hover:bg-[#102542]"
+                                ? "bg-[#B8924A] border-[#C9A45C] text-white shadow-sm"
+                                : "bg-[#102542]/80 border-[#1B365D] text-slate-200 hover:border-[#C9A45C]/50 hover:bg-[#102542]"
                             }`}
                           >
-                            <span className="flex items-center gap-2.5 min-w-0">
-                              <Icon
-                                className={`w-4 h-4 shrink-0 ${
-                                  active ? "text-white" : "text-[#C9A45C]"
+                            <div className="flex items-center justify-between gap-2 w-full">
+                              <span
+                                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                                  active
+                                    ? "bg-white/20 text-white"
+                                    : "bg-[#0B192C] border border-[#1B365D] text-[#C9A45C]"
                                 }`}
-                              />
-                              <span className="truncate">{item.label}</span>
-                            </span>
-                            {item.href === "/admin/messages" && unreadCount > 0 && (
-                              <span className="px-1.5 py-0.5 rounded-full bg-white text-[#0B192C] text-[10px] font-bold">
-                                {unreadCount}
+                              >
+                                <Icon className="w-4 h-4" />
                               </span>
-                            )}
+                              {item.href === "/admin/messages" && unreadCount > 0 && (
+                                <span
+                                  className={`px-2 py-0.5 rounded-full text-[10px] font-bold leading-none ${
+                                    active
+                                      ? "bg-white text-[#0B192C]"
+                                      : "bg-[#B8924A] text-white"
+                                  }`}
+                                >
+                                  {unreadCount}
+                                </span>
+                              )}
+                            </div>
+                            <span className="text-xs font-semibold leading-snug line-clamp-2">
+                              {item.label}
+                            </span>
                           </Link>
                         );
                       })}

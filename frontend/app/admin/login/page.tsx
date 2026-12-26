@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { toast } from "sonner";
+import { PasswordInput } from "@/components/admin/PasswordInput";
 import { setAdminToken } from "@/lib/api";
 import { authService } from "@/services";
 
@@ -66,9 +67,9 @@ export default function AdminLoginPage() {
             <label className="block text-xs font-manrope font-semibold uppercase tracking-wider text-[#334155] mb-1.5">
               Password
             </label>
-            <input
-              type="password"
+            <PasswordInput
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
